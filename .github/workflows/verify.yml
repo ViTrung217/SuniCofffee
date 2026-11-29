@@ -31,6 +31,8 @@ jobs:
           cache: maven
       - name: Verify frozen chatbot baseline
         run: python3 scripts/verify-chatbot-baseline.py
+      - name: Verify frozen chatbot v2
+        run: python3 scripts/verify-chatbot-v2.py
       - name: Verify local SePay configuration helper
         run: python3 scripts/test-configure-sepay.py
       - name: Verify Google configuration helper
