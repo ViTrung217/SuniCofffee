@@ -2,7 +2,9 @@
 
 **Chủ dự án đã chốt sử dụng bộ dữ liệu triển khai ngày 28/10/2026.** Nguồn gốc biên soạn bên dưới được giữ để truy xuất; lượt tối ưu giao diện không thay tên, giá, tồn hoặc lịch sử.
 
-Bản dữ liệu hiện tại: **28/10/2026**, tệp [products-demo.json](products-demo.json). Gồm **50 sản phẩm / 4 nhóm**.
+Bản dữ liệu hiện tại: **29/11/2026**, tệp [products.json](products.json). Gồm **50 sản phẩm / 4 nhóm**, giữ nội dung danh mục chốt ngày 28/10 và chuẩn hóa mã ngày 29/11.
+
+SKU dùng dạng `CF-001`, `MC-001`, `BR-001`, `OD-001`. Flyway V13 bỏ chuỗi `demo` không phân biệt hoa/thường trong SKU sản phẩm và chi tiết đơn hàng, đồng thời kiểm tra mã trùng hoặc rỗng trước khi ghi. ID số và các khóa ngoại giữ nguyên. Ảnh dùng tên tương ứng như `cf-001.png`. Việc đổi mã không thay đổi nguồn gốc mô phỏng của dữ liệu.
 
 | Nhóm | Số lượng | Nội dung bổ sung |
 | --- | ---: | --- |
@@ -17,7 +19,7 @@ Bản dữ liệu hiện tại: **28/10/2026**, tệp [products-demo.json](produ
 
 Đây là **dữ liệu do dự án biên soạn để mô phỏng danh mục**, không phải kết quả khảo sát cửa hàng hoặc catalogue của nhà sản xuất. `source_ref` trỏ về tài liệu này; `source_url` để `null` vì chưa có nguồn sản phẩm thực tế. Không coi đường dẫn này là chứng cứ xác minh thông số hãng.
 
-Tên, giá, tồn ban đầu và thuộc tính của các SKU `DEMO-*` là giả lập. Quy cách mới (khối lượng, dung tích, số món) được ghi rõ là giả lập; các thông số chưa biết như công suất, áp suất, khả năng giữ nhiệt, tính tương thích, xuất xứ và bảo hành được ghi là chưa xác minh. Không gán các SKU này cho Wacaco, HARIO hoặc thương hiệu thật.
+Tên, giá, tồn ban đầu và thuộc tính của các SKU trong danh mục này là giả lập. Quy cách mới (khối lượng, dung tích, số món) được ghi rõ là giả lập; các thông số chưa biết như công suất, áp suất, khả năng giữ nhiệt, tính tương thích, xuất xứ và bảo hành được ghi là chưa xác minh. Không gán các SKU này cho Wacaco, HARIO hoặc thương hiệu thật.
 
 Mỗi mô tả có phần giới thiệu, quy cách/thông tin, gợi ý sử dụng và bảo quản/lưu ý. Nguồn được lưu trong `source_ref`. Gợi ý chung không thay thế tài liệu đúng model. Toàn bộ 50 sản phẩm có ảnh AI riêng; SVG theo nhóm chỉ còn là tài nguyên dự phòng. Mô tả luôn được xuất bằng `th:text`, không chạy HTML nhập vào.
 

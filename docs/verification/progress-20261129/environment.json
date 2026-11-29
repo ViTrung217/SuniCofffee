@@ -1,0 +1,32 @@
+{
+  "verified_at": "2026-11-29T23:00:38.579030+07:00",
+  "os": "macOS 26.0.1 (25A362), aarch64",
+  "build_java": "openjdk version \"25.0.1\" 2025-10-21\nOpenJDK Runtime Environment (build 25.0.1+8-27)\nOpenJDK 64-Bit Server VM (build 25.0.1+8-27, mixed mode, sharing)",
+  "runtime_java": "openjdk version \"21.0.13\" 2026-10-20 LTS\nOpenJDK Runtime Environment Temurin-21.0.13+9 (build 21.0.13+9-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.13+9 (build 21.0.13+9-LTS, mixed mode, sharing)",
+  "maven": "3.9.9",
+  "spring_boot": "3.5.16",
+  "java_release": 21,
+  "mysql": "8.4.13",
+  "docker_engine": "29.2.1",
+  "profile": "mysql",
+  "app_url": "http://127.0.0.1:8080",
+  "database_port": 3307,
+  "test_database_port": 13306,
+  "baseline_commit": "74c27bb1a102e18d635c2612adf7b500454bce29",
+  "update_tag": "progress-2026-11-29",
+  "canonical_repository": "https://github.com/ViTrung217/SuniCofffee",
+  "artifact": "target/sunicoffee-1.0.0.jar",
+  "artifact_sha256": "f2800c9779b215453c8a9b6b55a8b3d7224645defed5f89a0070cd82a5ade789",
+  "backup": ".backups/before-sku-normalization-20261129.sql",
+  "backup_sha256": "30512c6ed963b33c233f68bd16fd032f8a73474d797dc4da74eaefbd2daa5d63",
+  "frozen_chatbot_baseline": {
+    "command": "python3 scripts/verify-chatbot-baseline.py",
+    "passed": true,
+    "knowledge_entries": 55,
+    "sources": 14,
+    "questions": 30,
+    "sha256_locks": 10
+  },
+  "remote_update_pushed": false,
+  "report_submitted": false
+}

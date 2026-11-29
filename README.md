@@ -1,5 +1,9 @@
 # SuniCoffee 1.0.0
 
+**Repository canonical:** https://github.com/ViTrung217/SuniCofffee (nhánh `main`). URL clone: `https://github.com/ViTrung217/SuniCofffee.git`. Dùng đúng cách viết này trong báo cáo và liên kết bàn giao; tên cũ `SunniCofffee` hiện chuyển hướng về cùng repository.
+
+**Cập nhật 29/11/2026, hạn báo cáo 05/12/2026:** [Báo cáo cập nhật tiến độ](docs/26-cap-nhat-tien-do-20261129.md). SKU đã bỏ chuỗi `DEMO`, ví dụ `DEMO-CF-001` → `CF-001`; Flyway V13 chuyển cả sản phẩm và mã chụp trong chi tiết đơn hàng, giữ nguyên ID số, giá, tồn kho và liên kết dữ liệu.
+
 Ứng dụng bán cà phê và dụng cụ pha chế, bản chạy local để bàn giao và bảo vệ đồ án. Bao gồm cửa hàng, quản trị, kho, vận chuyển COD và chatbot Gemini có nguồn tham chiếu, cửa sổ chat ở góc dưới bên phải.
 
 **Dữ liệu đã được chủ dự án chốt triển khai ngày 28/10/2026.** Các thay đổi giao diện giữ nguyên danh mục, giá, tồn kho và lịch sử hiện có; profile MySQL không tự nạp thêm hoạt động mẫu. Xem [đánh giá cuối cùng](docs/21-danh-gia-cuoi-cung-20261028.md) và [lịch sử tình trạng dự án](docs/16-tinh-trang-du-an.md).
@@ -52,6 +56,8 @@ Bộ [30 câu đánh giá](evaluation/chatbot/v1/QUESTIONS.md) được khóa tr
 
 ## Tài liệu bàn giao
 
+- [Báo cáo cập nhật tiến độ — 29/11/2026, hạn 05/12](docs/26-cap-nhat-tien-do-20261129.md)
+- [Báo cáo tổng kết dự án — 28/10/2026](docs/24-bao-cao-tong-ket-du-an.md)
 - [Phát hành local, khởi động và tài khoản mới](docs/13-phat-hanh-va-ban-giao.md)
 - [MySQL Docker, dữ liệu đã chuyển và MySQL Workbench](docs/23-mysql-docker.md)
 - [Mở rộng danh mục lên 50 sản phẩm và ảnh mới](docs/22-danh-muc-50-san-pham.md)

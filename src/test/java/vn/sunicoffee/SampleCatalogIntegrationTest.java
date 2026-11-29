@@ -37,7 +37,7 @@ class SampleCatalogIntegrationTest {
         for(String query:new String[]{"máy pha cà phê","may pha ca phe","máy pha cà phee","  MÁY   PHA  ","cà phê máy pha"}) {
             var result=searchService.search(query,null,0);
             assertThat(result.getTotalElements()).as(query).isEqualTo(8);
-            assertThat(result.getContent()).allMatch(p->p.getSku().startsWith("DEMO-MC-"));
+            assertThat(result.getContent()).allMatch(p->p.getSku().startsWith("MC-"));
         }
         mvc.perform(get("/products").param("q","máy pha cà phê")).andExpect(status().isOk())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("Máy pha cầm tay Suni A")));
@@ -46,13 +46,13 @@ class SampleCatalogIntegrationTest {
     }
     @Test void searchKeepsCategoryVisibilityAndAllQueryWords() throws Exception {
         importer.refresh();
-        var hidden=products.findBySku("DEMO-MC-001").orElseThrow();hidden.setActive(false);products.saveAndFlush(hidden);
+        var hidden=products.findBySku("MC-001").orElseThrow();hidden.setActive(false);products.saveAndFlush(hidden);
         assertThat(searchService.search("máy pha cà phê",null,0).getTotalElements()).isEqualTo(7);
         Long coffee=categories.findByCode("COFFEE").orElseThrow().getId();
         assertThat(searchService.search("máy pha cà phê",coffee,0)).isEmpty();
         assertThat(searchService.search("máy pha khôngtồntại",null,0)).isEmpty();
         assertThat(searchService.search("%_",null,0)).isEmpty();
-        assertThat(searchService.search("DEMO-MC-002",null,0).getContent()).extracting(Product::getSku).containsExactly("DEMO-MC-002");
+        assertThat(searchService.search("MC-002",null,0).getContent()).extracting(Product::getSku).containsExactly("MC-002");
         assertThat(searchService.search("máy pha cầm tay",null,0).getTotalElements()).isEqualTo(1);
     }
     @Test void normalizedSearchPaginatesWithoutDuplicatesAndHandlesLargePage() throws Exception {
@@ -67,9 +67,9 @@ class SampleCatalogIntegrationTest {
     }
     @Test void relatedProductsAreSameCategoryVisibleAndRankedByAvailabilityThenPrice() throws Exception {
         importer.refresh();
-        var current=products.findBySku("DEMO-CF-004").orElseThrow();
-        var hidden=products.findBySku("DEMO-CF-005").orElseThrow();hidden.setActive(false);
-        var out=products.findBySku("DEMO-CF-006").orElseThrow();out.setStock(0);out.setPrice(current.getPrice());
+        var current=products.findBySku("CF-004").orElseThrow();
+        var hidden=products.findBySku("CF-005").orElseThrow();hidden.setActive(false);
+        var out=products.findBySku("CF-006").orElseThrow();out.setStock(0);out.setPrice(current.getPrice());
         products.saveAndFlush(hidden);products.saveAndFlush(out);
         var expected=products.findAll().stream()
             .filter(p->p.isActive() && !p.getId().equals(current.getId()) && p.getCategory().getId().equals(current.getCategory().getId()))
@@ -87,7 +87,7 @@ class SampleCatalogIntegrationTest {
     }
     @Test void hidesRelatedSectionWhenCategoryHasNoOtherVisibleProducts() throws Exception {
         importer.refresh();
-        var current=products.findBySku("DEMO-MC-001").orElseThrow();
+        var current=products.findBySku("MC-001").orElseThrow();
         for(var p:products.findAll()) if(!p.getId().equals(current.getId()) && p.getCategory().getId().equals(current.getCategory().getId())) {
             p.setActive(false);products.save(p);
         }
@@ -102,13 +102,14 @@ class SampleCatalogIntegrationTest {
             assertThat(p.getDescription()).contains("Quy cách", "Gợi ý sử dụng", "Bảo quản");
             assertThat(p.getDescription().length()).isLessThanOrEqualTo(2000);
             assertThat(new ClassPathResource("static"+p.getImageUrl()).exists()).isTrue();
-            assertThat(p.getImageUrl()).doesNotContain("sample-", "placeholder");
+            assertThat(p.getImageUrl()).doesNotContain("demo", "sample-", "placeholder");
+            assertThat(p.getSku().toLowerCase(java.util.Locale.ROOT)).doesNotContain("demo");
             assertThat(jdbc.queryForObject("SELECT COALESCE(SUM(quantity_delta),0) FROM stock_movements WHERE product_id=?",Integer.class,p.getId())).isEqualTo(p.getStock());
         }
     }
     @Test void refreshChangesOnlySampleDescriptionsAndAddsNoDuplicateStock() throws Exception {
         importer.refresh();
-        var p=products.findBySku("DEMO-CF-001").orElseThrow(); long id=p.getId();
+        var p=products.findBySku("CF-001").orElseThrow(); long id=p.getId();
         p.setDescription("Mô tả cũ"); p.setName("Tên đã chỉnh"); p.setPrice(new BigDecimal("123456")); p.setStock(7);p.setActive(false);products.saveAndFlush(p);
         var other=new Product();other.setSku("STORE-CUSTOM");other.setName("Hàng nhập riêng");other.setDescription("Mô tả của cửa hàng");other.setPrice(new BigDecimal("100000"));other.setStock(0);other.setActive(true);other.setSalesUnit("túi");other.setCategory(p.getCategory());products.saveAndFlush(other);
         int movements=jdbc.queryForObject("SELECT COUNT(*) FROM stock_movements",Integer.class);
@@ -123,7 +124,7 @@ class SampleCatalogIntegrationTest {
     }
     @Test void publicCatalogueShowsNewItemsAndFullMultilineDescription() throws Exception {
         importer.refresh();
-        var p=products.findBySku("DEMO-BR-004").orElseThrow();
+        var p=products.findBySku("BR-004").orElseThrow();
         mvc.perform(get("/products").param("q","French press")).andExpect(status().isOk())
             .andExpect(content().string(org.hamcrest.Matchers.containsString("Bình French press 350 ml")));
         mvc.perform(get("/products/"+p.getId())).andExpect(status().isOk())
@@ -133,16 +134,16 @@ class SampleCatalogIntegrationTest {
     }
     @Test void addingMissingProductsPreservesFinalizedDataAndIsIdempotent() throws Exception {
         importer.refresh();
-        var existing=products.findBySku("DEMO-CF-001").orElseThrow();
+        var existing=products.findBySku("CF-001").orElseThrow();
         long id=existing.getId();
         existing.setName("Tên cửa hàng đã chốt");
         existing.setDescription("Mô tả riêng đã chốt");
         existing.setPrice(new BigDecimal("123456"));
         existing.setStock(7); existing.setHasImage(true); existing.setActive(false);
         products.saveAndFlush(existing);
-        var additions=java.util.List.of("DEMO-CF-011","DEMO-CF-012","DEMO-CF-013","DEMO-CF-014",
-            "DEMO-MC-007","DEMO-MC-008","DEMO-BR-013","DEMO-BR-014","DEMO-BR-015","DEMO-BR-016","DEMO-BR-017",
-            "DEMO-OD-009","DEMO-OD-010","DEMO-OD-011");
+        var additions=java.util.List.of("CF-011","CF-012","CF-013","CF-014",
+            "MC-007","MC-008","BR-013","BR-014","BR-015","BR-016","BR-017",
+            "OD-009","OD-010","OD-011");
         // Reconstruct the previously finalized 36-SKU database without retaining
         // managed opening-ledger entities that reference the removed fixtures.
         entityManager.flush(); entityManager.clear();

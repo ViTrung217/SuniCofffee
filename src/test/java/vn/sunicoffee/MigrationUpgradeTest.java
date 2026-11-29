@@ -15,7 +15,7 @@ class MigrationUpgradeTest {
         }
         var flyway=Flyway.configure().dataSource(url,"sa","").load();flyway.migrate();flyway.migrate();
         try(var c=DriverManager.getConnection(url,"sa","");var s=c.createStatement()) {
-            try(var r=s.executeQuery("SELECT description,price,stock FROM products WHERE sku='DEMO-CF-001'")) {
+            try(var r=s.executeQuery("SELECT description,price,stock FROM products WHERE sku='CF-001'")) {
                 r.next();assertThat(r.getString(1)).isEqualTo("Mô tả riêng. Nguồn dữ liệu: danh mục.");
                 assertThat(r.getBigDecimal(2)).isEqualByComparingTo("123000");assertThat(r.getInt(3)).isEqualTo(7);
             }

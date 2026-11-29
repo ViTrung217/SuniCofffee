@@ -30,16 +30,16 @@ public class SampleCatalogService {
     }
     private ImportResult importCatalog(boolean updateDescriptions) throws java.io.IOException {
         com.fasterxml.jackson.databind.JsonNode data;
-        try (var in=new ClassPathResource("seed/products-demo.json").getInputStream()) { data=mapper.readTree(in); }
+        try (var in=new ClassPathResource("seed/products.json").getInputStream()) { data=mapper.readTree(in); }
         Set<String> codes=new HashSet<>(), skus=new HashSet<>();
-        if (!"synthetic_demo".equals(data.path("dataset_type").asText())) throw new IllegalArgumentException("Expected sample catalogue");
+        if (!"synthetic_sample".equals(data.path("dataset_type").asText())) throw new IllegalArgumentException("Expected sample catalogue");
         for (var c:data.path("categories")) {
             if(c.path("code").asText().isBlank() || !codes.add(c.path("code").asText()) || c.path("name").asText().isBlank())
                 throw new IllegalArgumentException("Invalid sample category");
         }
         for (var item:data.path("products")) {
             String sku=item.path("sku").asText(), description=item.path("description").asText();
-            if (!sku.startsWith("DEMO-") || sku.length()>50 || !skus.add(sku) || !codes.contains(item.path("category_code").asText())
+            if (!sku.matches("(CF|MC|BR|OD)-[0-9]{3}") || !skus.add(sku) || !codes.contains(item.path("category_code").asText())
                 || item.path("name").asText().isBlank() || item.path("name").asText().length()>160
                 || description.isBlank() || description.length()>2000 || item.path("source_ref").asText().isBlank()
                 || !item.path("price_vnd").isIntegralNumber() || item.path("price_vnd").asLong(-1)<0

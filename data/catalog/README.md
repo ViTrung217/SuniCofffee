@@ -11,7 +11,7 @@ Mẫu cố ý không có giá, tồn kho hoặc thông số bịa. Mẫu chưa �
 | Trường | Cách thu thập / nhập |
 | --- | --- |
 | categories | Mã, tên, mô tả; nhập ở Quản trị → Danh mục trước |
-| sku / name / category_code | Mã nội bộ duy nhất và mẫu cụ thể; không đổi SKU DEMO thành SKU thật |
+| sku / name / category_code | Mã nội bộ duy nhất và mẫu cụ thể; không coi việc đổi mã danh mục mô phỏng là xác minh sản phẩm thật |
 | description | Thông số đúng mẫu từ hãng/tài liệu có nguồn; không gán thông số từ sản phẩm tương tự |
 | price_vnd | Giá bán VND nguyên, được người phụ trách xác nhận |
 | opening_stock / stock_counted_on | Tồn đếm thực tế và ngày kiểm kê; chỉ nhập tồn đầu khi tạo sản phẩm mới |

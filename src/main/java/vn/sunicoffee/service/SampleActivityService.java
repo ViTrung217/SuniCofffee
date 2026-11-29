@@ -21,7 +21,8 @@ public class SampleActivityService {
     public boolean populate() {
         var done=db.queryForObject("SELECT completed_at FROM activity_seed_runs WHERE seed_key='store-history-v1' FOR UPDATE",(r,n)->r.getObject(1));
         if(done!=null) return false;
-        var products=db.query("SELECT id,name,sku,price,stock FROM products WHERE active=TRUE AND sku LIKE 'DEMO-%' ORDER BY sku",(r,n)->new Item(r.getLong(1),r.getString(2),r.getString(3),r.getBigDecimal(4),r.getInt(5)));
+        var catalogSkus=vn.sunicoffee.domain.Product.sampleCatalogSkus();
+        var products=db.query("SELECT id,name,sku,price,stock FROM products WHERE active=TRUE ORDER BY sku",(r,n)->new Item(r.getLong(1),r.getString(2),r.getString(3),r.getBigDecimal(4),r.getInt(5))).stream().filter(p -> catalogSkus.contains(p.sku())).toList();
         if(products.size()<12) {
             org.slf4j.LoggerFactory.getLogger(getClass()).warn("Chưa tạo lịch sử: cần ít nhất 12 sản phẩm danh mục đang bán.");
             return false;

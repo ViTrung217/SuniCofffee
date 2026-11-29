@@ -1,8 +1,8 @@
 [
   {
-    "sku": "DEMO-CF-011",
+    "sku": "CF-011",
     "name": "Cà phê Arabica rang đậm 500 g",
-    "file": "src/main/resources/static/images/products/demo-cf-011.jpg",
+    "file": "src/main/resources/static/images/products/cf-011.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one cream resealable 500g whole-bean coffee bag with a forest-green rectangular label reading SUNI, ARABICA, DARK ROAST, 500 g. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -12,9 +12,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-CF-012",
+    "sku": "CF-012",
     "name": "Cà phê phối trộn pha espresso 1 kg",
-    "file": "src/main/resources/static/images/products/demo-cf-012.jpg",
+    "file": "src/main/resources/static/images/products/cf-012.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one large cream resealable 1kg coffee bag with a forest-green rectangular label reading SUNI, ESPRESSO BLEND, 1 kg. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -24,9 +24,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-CF-013",
+    "sku": "CF-013",
     "name": "Cà phê xay pha cold brew 500 g",
-    "file": "src/main/resources/static/images/products/demo-cf-013.jpg",
+    "file": "src/main/resources/static/images/products/cf-013.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one cream resealable 500g ground-coffee bag with a muted terracotta and forest-green label reading SUNI, COLD BREW, 500 g. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -36,9 +36,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-CF-014",
+    "sku": "CF-014",
     "name": "Cà phê túi lọc treo 10 g × 20 túi",
-    "file": "src/main/resources/static/images/products/demo-cf-014.jpg",
+    "file": "src/main/resources/static/images/products/cf-014.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one cream retail carton of hanging drip coffee with a forest-green label reading SUNI, DRIP COFFEE, 20 PACKS, and one individual matching sealed sachet standing beside it. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -48,9 +48,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-MC-007",
+    "sku": "MC-007",
     "name": "Máy pha espresso di động Suni G",
-    "file": "src/main/resources/static/images/products/demo-mc-007.jpg",
+    "file": "src/main/resources/static/images/products/mc-007.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one compact portable cylindrical espresso brewer in matte forest green with a black integrated small drinking cup at its base, a discreet metal pressure-release detail and a simple SUNI wordmark, complete assembled product, no separate accessories. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -60,9 +60,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-MC-008",
+    "sku": "MC-008",
     "name": "Máy pha nhỏ giọt mini Suni H",
-    "file": "src/main/resources/static/images/products/demo-mc-008.jpg",
+    "file": "src/main/resources/static/images/products/mc-008.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one miniature single-serve drip coffee machine in matte forest green and warm cream, compact upright body, small top water chamber and conical filter housing above one matching ceramic cup included as part of the product composition, simple SUNI wordmark, no display claims. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -72,9 +72,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-BR-013",
+    "sku": "BR-013",
     "name": "Bình pha pour over thủy tinh 600 ml",
-    "file": "src/main/resources/static/images/products/demo-br-013.jpg",
+    "file": "src/main/resources/static/images/products/br-013.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one clear glass hourglass-shaped pour-over coffee carafe, 600ml size, with a simple pale oak collar and dark green leather tie, clean empty glass, no paper filter or coffee inside. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -84,9 +84,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-BR-014",
+    "sku": "BR-014",
     "name": "Phễu lọc cà phê inox 2 lớp",
-    "file": "src/main/resources/static/images/products/demo-br-014.jpg",
+    "file": "src/main/resources/static/images/products/br-014.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one reusable stainless-steel cone coffee dripper with clearly visible fine double-layer metal mesh, a polished circular support base and one small side handle, complete isolated product. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -96,9 +96,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-BR-015",
+    "sku": "BR-015",
     "name": "Ấm pha moka 3 tách",
-    "file": "src/main/resources/static/images/products/demo-br-015.jpg",
+    "file": "src/main/resources/static/images/products/br-015.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one classic three-cup octagonal moka coffee pot in brushed silver aluminum, matte forest-green angular handle and matching green lid knob, lid closed, assembled complete product, no stove. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -108,9 +108,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-BR-016",
+    "sku": "BR-016",
     "name": "Tay nén cà phê espresso 51 mm",
-    "file": "src/main/resources/static/images/products/demo-br-016.jpg",
+    "file": "src/main/resources/static/images/products/br-016.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one espresso coffee tamper with a flat polished stainless-steel 51mm circular base and sculpted dark walnut wooden handle, upright centered product, no coffee grounds or portafilter. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -120,9 +120,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-BR-017",
+    "sku": "BR-017",
     "name": "Bộ chia hạt cà phê 6 ống",
-    "file": "src/main/resources/static/images/products/demo-br-017.jpg",
+    "file": "src/main/resources/static/images/products/br-017.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one wooden coffee bean dosing rack holding exactly six clear glass cylindrical tubes in a single row, each with an olive-green cap, the six tubes contain a small amount of coffee beans, light oak rack, complete set visible. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -132,9 +132,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-OD-009",
+    "sku": "OD-009",
     "name": "Túi cuộn dụng cụ pha cà phê",
-    "file": "src/main/resources/static/images/products/demo-od-009.jpg",
+    "file": "src/main/resources/static/images/products/od-009.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one empty olive-green canvas coffee tool roll bag laid open flat at a slight three-quarter angle, five stitched vertical pockets, tan leather tie straps extending neatly to the side, no tools inside, fabric texture and complete outline visible. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -144,9 +144,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-OD-010",
+    "sku": "OD-010",
     "name": "Bình rót dã ngoại 350 ml",
-    "file": "src/main/resources/static/images/products/demo-od-010.jpg",
+    "file": "src/main/resources/static/images/products/od-010.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one small 350ml outdoor gooseneck pouring kettle in matte forest green, short curved fine spout, warm tan wood side handle and matching small lid knob, compact rounded body, lid closed, no stove or flame. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",
@@ -156,9 +156,9 @@
     "height": 1200
   },
   {
-    "sku": "DEMO-OD-011",
+    "sku": "OD-011",
     "name": "Hộp đựng giấy lọc di động",
-    "file": "src/main/resources/static/images/products/demo-od-011.jpg",
+    "file": "src/main/resources/static/images/products/od-011.jpg",
     "prompt": "Use case: product-mockup. Asset type: individual SuniCoffee ecommerce catalog product photograph. Square 1:1 photorealistic studio photograph on a seamless warm ivory cream background, soft light from upper left, grounded subtle shadows, premium calm forest-green, cream and natural wood palette. Entire product centered, fills about 70 percent of frame with generous margins, three-quarter front view, crisp realistic materials. Subject: one slim olive-green metal travel case for cone coffee filters, rounded fan-shaped triangular profile with a hinged lid slightly open to show a clean empty interior, no filters inside, one simple SUNI wordmark. No third-party brands, no humans, no hands, no extra decorative props, no price badges, no watermark, no collage. Product proportions must be physically plausible. This is one distinct product image, not a contact sheet.",
     "generator": "built-in image_gen",
     "date": "2026-10-28",

@@ -1,0 +1,261 @@
+{
+  "checks": {
+    "catalog_unchanged_except_skus_image_paths_and_dataset_metadata": true,
+    "50_unique_skus": true,
+    "no_demo_in_catalog_identifiers": true,
+    "all_50_image_contents_preserved": true
+  },
+  "passed": true,
+  "assets": [
+    {
+      "sku": "CF-001",
+      "image_url": "/images/products/cf-001.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-002",
+      "image_url": "/images/products/cf-002.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-003",
+      "image_url": "/images/products/cf-003.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "MC-001",
+      "image_url": "/images/products/mc-001.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "MC-002",
+      "image_url": "/images/products/mc-002.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "MC-003",
+      "image_url": "/images/products/mc-003.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-001",
+      "image_url": "/images/products/br-001.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-002",
+      "image_url": "/images/products/br-002.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-003",
+      "image_url": "/images/products/br-003.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-001",
+      "image_url": "/images/products/od-001.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-002",
+      "image_url": "/images/products/od-002.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-003",
+      "image_url": "/images/products/od-003.png",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-004",
+      "image_url": "/images/products/cf-004.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-005",
+      "image_url": "/images/products/cf-005.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-006",
+      "image_url": "/images/products/cf-006.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-007",
+      "image_url": "/images/products/cf-007.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-008",
+      "image_url": "/images/products/cf-008.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-009",
+      "image_url": "/images/products/cf-009.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-010",
+      "image_url": "/images/products/cf-010.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "MC-004",
+      "image_url": "/images/products/mc-004.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "MC-005",
+      "image_url": "/images/products/mc-005.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "MC-006",
+      "image_url": "/images/products/mc-006.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-004",
+      "image_url": "/images/products/br-004.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-005",
+      "image_url": "/images/products/br-005.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-006",
+      "image_url": "/images/products/br-006.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-007",
+      "image_url": "/images/products/br-007.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-008",
+      "image_url": "/images/products/br-008.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-009",
+      "image_url": "/images/products/br-009.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-010",
+      "image_url": "/images/products/br-010.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-011",
+      "image_url": "/images/products/br-011.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-012",
+      "image_url": "/images/products/br-012.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-004",
+      "image_url": "/images/products/od-004.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-005",
+      "image_url": "/images/products/od-005.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-006",
+      "image_url": "/images/products/od-006.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-007",
+      "image_url": "/images/products/od-007.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-008",
+      "image_url": "/images/products/od-008.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-011",
+      "image_url": "/images/products/cf-011.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-012",
+      "image_url": "/images/products/cf-012.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-013",
+      "image_url": "/images/products/cf-013.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "CF-014",
+      "image_url": "/images/products/cf-014.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "MC-007",
+      "image_url": "/images/products/mc-007.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "MC-008",
+      "image_url": "/images/products/mc-008.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-013",
+      "image_url": "/images/products/br-013.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-014",
+      "image_url": "/images/products/br-014.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-015",
+      "image_url": "/images/products/br-015.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-016",
+      "image_url": "/images/products/br-016.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "BR-017",
+      "image_url": "/images/products/br-017.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-009",
+      "image_url": "/images/products/od-009.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-010",
+      "image_url": "/images/products/od-010.jpg",
+      "same_image_bytes": true
+    },
+    {
+      "sku": "OD-011",
+      "image_url": "/images/products/od-011.jpg",
+      "same_image_bytes": true
+    }
+  ]
+}

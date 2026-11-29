@@ -109,7 +109,7 @@ Kiểm thử trong `src/test/java/vn/sunicoffee/ShopIntegrationTest.java` bao g�
 
 ## Tiến độ ban đầu trước khi viết mã
 
-Đã đọc nội dung đề cương, lập bản phạm vi ban đầu và chuẩn bị 4 danh mục cùng 12 sản phẩm mô phỏng trong `../data/products-demo.json`. Chưa khảo sát cửa hàng, chưa tạo cơ sở dữ liệu, chưa viết chức năng ứng dụng và chưa tích hợp AI. Công việc tiếp theo là làm rõ quy tắc nghiệp vụ ảnh hưởng đến thiết kế dữ liệu và xây dựng ERD trong bước 2.
+Đã đọc nội dung đề cương, lập bản phạm vi ban đầu và chuẩn bị 4 danh mục cùng 12 sản phẩm mô phỏng trong `../data/products.json`. Chưa khảo sát cửa hàng, chưa tạo cơ sở dữ liệu, chưa viết chức năng ứng dụng và chưa tích hợp AI. Công việc tiếp theo là làm rõ quy tắc nghiệp vụ ảnh hưởng đến thiết kế dữ liệu và xây dựng ERD trong bước 2.
 
 
 ## Cập nhật phạm vi 0.3

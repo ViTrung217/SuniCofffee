@@ -37,24 +37,32 @@ public class Product {
     @ManyToOne(optional=false) @JoinColumn(name="category_id")
     private Category category;
 
-    private static final java.util.Set<String> DEMO_IMAGE_SKUS = java.util.Set.of(
-        "DEMO-CF-001", "DEMO-CF-002", "DEMO-CF-003",
-        "DEMO-MC-001", "DEMO-MC-002", "DEMO-MC-003",
-        "DEMO-BR-001", "DEMO-BR-002", "DEMO-BR-003",
-        "DEMO-OD-001", "DEMO-OD-002", "DEMO-OD-003");
+    private static final java.util.Set<String> ORIGINAL_IMAGE_SKUS = java.util.Set.of(
+        "CF-001", "CF-002", "CF-003",
+        "MC-001", "MC-002", "MC-003",
+        "BR-001", "BR-002", "BR-003",
+        "OD-001", "OD-002", "OD-003");
 
     private static final java.util.Set<String> CATALOG_IMAGE_SKUS = java.util.Set.of(
-        "DEMO-CF-004", "DEMO-CF-005", "DEMO-CF-006", "DEMO-CF-007", "DEMO-CF-008", "DEMO-CF-009", "DEMO-CF-010", "DEMO-MC-004", "DEMO-MC-005", "DEMO-MC-006", "DEMO-BR-004", "DEMO-BR-005", "DEMO-BR-006", "DEMO-BR-007", "DEMO-BR-008", "DEMO-BR-009", "DEMO-BR-010", "DEMO-BR-011", "DEMO-BR-012", "DEMO-OD-004", "DEMO-OD-005", "DEMO-OD-006", "DEMO-OD-007", "DEMO-OD-008",
-        "DEMO-CF-011", "DEMO-CF-012", "DEMO-CF-013", "DEMO-CF-014", "DEMO-MC-007", "DEMO-MC-008", "DEMO-BR-013", "DEMO-BR-014", "DEMO-BR-015", "DEMO-BR-016", "DEMO-BR-017", "DEMO-OD-009", "DEMO-OD-010", "DEMO-OD-011");
+        "CF-004", "CF-005", "CF-006", "CF-007", "CF-008", "CF-009", "CF-010", "MC-004", "MC-005", "MC-006", "BR-004", "BR-005", "BR-006", "BR-007", "BR-008", "BR-009", "BR-010", "BR-011", "BR-012", "OD-004", "OD-005", "OD-006", "OD-007", "OD-008",
+        "CF-011", "CF-012", "CF-013", "CF-014", "MC-007", "MC-008", "BR-013", "BR-014", "BR-015", "BR-016", "BR-017", "OD-009", "OD-010", "OD-011");
 
+    public static java.util.Set<String> sampleCatalogSkus() {
+        var skus = new java.util.HashSet<>(ORIGINAL_IMAGE_SKUS);
+        skus.addAll(CATALOG_IMAGE_SKUS);
+        return java.util.Set.copyOf(skus);
+    }
+    public boolean isSampleCatalogItem() {
+        return sku != null && (ORIGINAL_IMAGE_SKUS.contains(sku) || CATALOG_IMAGE_SKUS.contains(sku));
+    }
     public String getImageUrl() {
         if (hasImage) return "/product-images/" + id;
         if (sku != null && CATALOG_IMAGE_SKUS.contains(sku)) return "/images/products/" + sku.toLowerCase(java.util.Locale.ROOT) + ".jpg";
-        if (sku != null && DEMO_IMAGE_SKUS.contains(sku)) {
+        if (sku != null && ORIGINAL_IMAGE_SKUS.contains(sku)) {
             return "/images/products/" + sku.toLowerCase(java.util.Locale.ROOT) + ".png";
         }
-        if (sku != null && sku.matches("DEMO-(CF|MC|BR|OD)-[0-9]{3}")) {
-            return "/images/products/sample-" + sku.substring(5,7).toLowerCase(java.util.Locale.ROOT) + ".svg";
+        if (sku != null && sku.matches("(CF|MC|BR|OD)-[0-9]{3}")) {
+            return "/images/products/sample-" + sku.substring(0,2).toLowerCase(java.util.Locale.ROOT) + ".svg";
         }
         return "/images/product-placeholder.svg";
     }

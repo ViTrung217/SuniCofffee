@@ -42,7 +42,7 @@ public class ChatDataService {
             entries.add(new KnowledgeBase.Entry(id, p.getName(), content, List.of(id), "Danh mục công khai tại thời điểm hỏi"));
             citations.put(id, new ChatReply.Citation(id, p.getName(), "/products/" + p.getId()));
         }
-        boolean demonstration = environment.matchesProfiles("demo") || page.getContent().stream().anyMatch(p -> p.getSku().startsWith("DEMO-"));
+        boolean demonstration = environment.matchesProfiles("demo") || page.getContent().stream().anyMatch(vn.sunicoffee.domain.Product::isSampleCatalogItem);
         ChatReply demoReply = null;
         // Demo items have no validated brewing specifications. Do not ask a model to invent suitability.
         if (demonstration && Set.of("pha may", "espresso").contains(needs.brewing()) && !needs.people().isBlank() && budget != null) {

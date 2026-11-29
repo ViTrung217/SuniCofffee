@@ -1,0 +1,19 @@
+{
+  "before_captured_at": "2026-11-29T22:54:15.780803+07:00",
+  "after_captured_at": "2026-11-29T22:58:46.162739+07:00",
+  "database": "sunicoffee",
+  "checks": {
+    "all_business_rows_and_preserved_columns_match": true,
+    "all_auto_increment_counters_match": true,
+    "product_ids_skus_and_versions_match_expected": true,
+    "order_item_ids_and_skus_match_expected": true,
+    "no_identifier_contains_demo": true,
+    "v13_applied_once": true
+  },
+  "passed": true,
+  "products_renamed": 50,
+  "order_items_renamed": 75,
+  "tables_checked": 19,
+  "counters_checked": 11,
+  "identifier_columns_checked": 12
+}

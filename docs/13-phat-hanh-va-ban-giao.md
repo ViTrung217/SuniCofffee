@@ -42,7 +42,7 @@ bash scripts/run-local.sh
 
 Khởi tạo quản trị không đặt lại mật khẩu của tài khoản đã tồn tại. Sau lần tạo đầu, bỏ hai biến bootstrap. Tài khoản công khai từ phiên demo cũ vẫn tồn tại nếu dùng dữ liệu cũ: tạo quản trị riêng, đăng nhập tài khoản mới rồi khóa tài khoản demo trong Quản trị → Tài khoản. Không tự xóa tài khoản để tránh mất lịch sử.
 
-Máy mới không có danh mục: nhập danh mục/sản phẩm ở Quản trị; mẫu và công cụ kiểm tra ở [data/catalog](../data/catalog/README.md). Nếu dùng dữ liệu mẫu khi bảo vệ, phải công bố đó là dữ liệu mô phỏng. Nhãn dữ liệu hiện dựa trên profile demo hoặc SKU `DEMO-`; không phải cơ chế chứng nhận mọi SKU khác đều là hàng thật.
+Máy mới không có danh mục: nhập danh mục/sản phẩm ở Quản trị; mẫu và công cụ kiểm tra ở [data/catalog](../data/catalog/README.md). Nếu dùng dữ liệu mẫu khi bảo vệ, phải công bố đó là dữ liệu mô phỏng. Từ 29/11/2026, việc nhận diện dữ liệu mẫu dựa trên profile `demo` hoặc tập 50 SKU danh mục (`CF-*`, `MC-*`, `BR-*`, `OD-*`); không phải cơ chế chứng nhận mọi SKU khác đều là hàng thật. Flyway V13 đổi mã cũ tại chỗ, nên cần dùng cả bản mã nguồn mới và tài nguyên ảnh mới khi nâng cấp.
 
 ## Kiểm tra ứng dụng đang chạy
 

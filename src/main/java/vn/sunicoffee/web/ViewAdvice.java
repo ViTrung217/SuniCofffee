@@ -11,6 +11,6 @@ public class ViewAdvice {
     private final ProductRepository products;
     public ViewAdvice(Environment e, ProductRepository products) { environment=e; this.products=products; }
     @ModelAttribute("demoMode") public boolean demoMode() {
-        return environment.matchesProfiles("demo") || products.existsByActiveTrueAndSkuStartingWithIgnoreCase("DEMO-");
+        return environment.matchesProfiles("demo") || products.existsByActiveTrueAndSkuIn(vn.sunicoffee.domain.Product.sampleCatalogSkus());
     }
 }

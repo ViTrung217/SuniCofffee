@@ -1,7 +1,7 @@
 [
   {
-    "sku": "DEMO-CF-004",
-    "file": "src/main/resources/static/images/products/demo-cf-004.jpg",
+    "sku": "CF-004",
+    "file": "src/main/resources/static/images/products/cf-004.jpg",
     "prompt": "Use case: product-mockup. Square photo of a 250g cream resealable bag of medium-roast Arabica coffee, SUNI and ARABICA green label, ivory seamless background, soft side light, whole product centered, no props or watermark.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -9,8 +9,8 @@
     "bytes": 207405
   },
   {
-    "sku": "DEMO-CF-005",
-    "file": "src/main/resources/static/images/products/demo-cf-005.jpg",
+    "sku": "CF-005",
+    "file": "src/main/resources/static/images/products/cf-005.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce product photograph for SuniCoffee: one cream 250g coffee bag, dark roast Robusta, label SUNI and ROBUSTA. Warm ivory seamless studio background, soft side light, subtle grounded shadows, centered complete product with generous margins. Elegant cream and forest green catalog style. No third party brands, no additional props, no watermark.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -18,8 +18,8 @@
     "bytes": 303676
   },
   {
-    "sku": "DEMO-CF-006",
-    "file": "src/main/resources/static/images/products/demo-cf-006.jpg",
+    "sku": "CF-006",
+    "file": "src/main/resources/static/images/products/cf-006.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce product photograph for SuniCoffee: one larger cream 500g bag of medium roast blend coffee, label SUNI and BLEND. Warm ivory seamless studio background, soft side light, subtle grounded shadows, centered complete product with generous margins. Elegant cream and forest green catalog style. No third party brands, no additional props, no watermark.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -27,8 +27,8 @@
     "bytes": 275015
   },
   {
-    "sku": "DEMO-CF-007",
-    "file": "src/main/resources/static/images/products/demo-cf-007.jpg",
+    "sku": "CF-007",
+    "file": "src/main/resources/static/images/products/cf-007.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce product photograph for SuniCoffee: one cream 250g bag of ground coffee for Vietnamese phin brewing, label SUNI and PHIN. Warm ivory seamless studio background, soft side light, subtle grounded shadows, centered complete product with generous margins. Elegant cream and forest green catalog style. No third party brands, no additional props, no watermark.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -36,8 +36,8 @@
     "bytes": 271206
   },
   {
-    "sku": "DEMO-CF-008",
-    "file": "src/main/resources/static/images/products/demo-cf-008.jpg",
+    "sku": "CF-008",
+    "file": "src/main/resources/static/images/products/cf-008.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce product photograph for SuniCoffee: one cream 250g bag light roast whole bean coffee, label SUNI and LIGHT ROAST. Warm ivory seamless studio background, soft side light, subtle grounded shadows, centered complete product with generous margins. Elegant cream and forest green catalog style. No third party brands, no additional props, no watermark.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -45,8 +45,8 @@
     "bytes": 279964
   },
   {
-    "sku": "DEMO-CF-009",
-    "file": "src/main/resources/static/images/products/demo-cf-009.jpg",
+    "sku": "CF-009",
+    "file": "src/main/resources/static/images/products/cf-009.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce product photograph for SuniCoffee: one cream retail box of ten single serve drip coffee sachets with one hanging paper drip filter beside it, label SUNI. Warm ivory seamless studio background, soft side light, subtle grounded shadows, centered complete product with generous margins. Elegant cream and forest green catalog style. No third party brands, no additional props, no watermark.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -54,8 +54,8 @@
     "bytes": 300541
   },
   {
-    "sku": "DEMO-CF-010",
-    "file": "src/main/resources/static/images/products/demo-cf-010.jpg",
+    "sku": "CF-010",
+    "file": "src/main/resources/static/images/products/cf-010.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce product photograph for SuniCoffee: a coffee discovery set of three small 100g cream pouches, coordinated green tan and terracotta labels reading SUNI. Warm ivory seamless studio background, soft side light, subtle grounded shadows, centered complete product with generous margins. Elegant cream and forest green catalog style. No third party brands, no additional props, no watermark.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -63,8 +63,8 @@
     "bytes": 279468
   },
   {
-    "sku": "DEMO-MC-004",
-    "file": "src/main/resources/static/images/products/demo-mc-004.jpg",
+    "sku": "MC-004",
+    "file": "src/main/resources/static/images/products/mc-004.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a compact cream and forest-green electric drip coffee machine with clear glass carafe. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -72,8 +72,8 @@
     "bytes": 198194
   },
   {
-    "sku": "DEMO-MC-005",
-    "file": "src/main/resources/static/images/products/demo-mc-005.jpg",
+    "sku": "MC-005",
+    "file": "src/main/resources/static/images/products/mc-005.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a small cream capsule espresso machine with black drip tray and water reservoir. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -81,8 +81,8 @@
     "bytes": 206107
   },
   {
-    "sku": "DEMO-MC-006",
-    "file": "src/main/resources/static/images/products/demo-mc-006.jpg",
+    "sku": "MC-006",
+    "file": "src/main/resources/static/images/products/mc-006.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a compact brushed stainless steel semi-automatic espresso machine with portafilter and steam wand. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -90,8 +90,8 @@
     "bytes": 276820
   },
   {
-    "sku": "DEMO-BR-004",
-    "file": "src/main/resources/static/images/products/demo-br-004.jpg",
+    "sku": "BR-004",
+    "file": "src/main/resources/static/images/products/br-004.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a small 350ml French press, clear glass cylinder, stainless plunger and dark green handle. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -99,8 +99,8 @@
     "bytes": 207866
   },
   {
-    "sku": "DEMO-BR-005",
-    "file": "src/main/resources/static/images/products/demo-br-005.jpg",
+    "sku": "BR-005",
+    "file": "src/main/resources/static/images/products/br-005.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a tall 600ml French press, glass cylinder and brushed stainless steel frame and handle. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -108,8 +108,8 @@
     "bytes": 231770
   },
   {
-    "sku": "DEMO-BR-006",
-    "file": "src/main/resources/static/images/products/demo-br-006.jpg",
+    "sku": "BR-006",
+    "file": "src/main/resources/static/images/products/br-006.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a 600ml clear glass cold brew bottle with removable fine mesh cylindrical filter and dark green screw lid. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -117,8 +117,8 @@
     "bytes": 230330
   },
   {
-    "sku": "DEMO-BR-007",
-    "file": "src/main/resources/static/images/products/demo-br-007.jpg",
+    "sku": "BR-007",
+    "file": "src/main/resources/static/images/products/br-007.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a brushed stainless steel 600ml gooseneck pour-over kettle, slender curved spout, dark handle and lid. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -126,8 +126,8 @@
     "bytes": 197334
   },
   {
-    "sku": "DEMO-BR-008",
-    "file": "src/main/resources/static/images/products/demo-br-008.jpg",
+    "sku": "BR-008",
+    "file": "src/main/resources/static/images/products/br-008.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a slim matte black coffee brewing scale with flat weighing platform and small timer display. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -135,8 +135,8 @@
     "bytes": 191635
   },
   {
-    "sku": "DEMO-BR-009",
-    "file": "src/main/resources/static/images/products/demo-br-009.jpg",
+    "sku": "BR-009",
+    "file": "src/main/resources/static/images/products/br-009.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a neat stack of unbleached cone coffee paper filters with plain kraft sleeve. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -144,8 +144,8 @@
     "bytes": 349070
   },
   {
-    "sku": "DEMO-BR-010",
-    "file": "src/main/resources/static/images/products/demo-br-010.jpg",
+    "sku": "BR-010",
+    "file": "src/main/resources/static/images/products/br-010.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a 350ml brushed stainless steel milk frothing pitcher with pointed pouring spout and handle. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -153,8 +153,8 @@
     "bytes": 215689
   },
   {
-    "sku": "DEMO-BR-011",
-    "file": "src/main/resources/static/images/products/demo-br-011.jpg",
+    "sku": "BR-011",
+    "file": "src/main/resources/static/images/products/br-011.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a set of three small coffee equipment cleaning brushes, wooden handles, natural bristles. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -162,8 +162,8 @@
     "bytes": 244752
   },
   {
-    "sku": "DEMO-BR-012",
-    "file": "src/main/resources/static/images/products/demo-br-012.jpg",
+    "sku": "BR-012",
+    "file": "src/main/resources/static/images/products/br-012.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: a 500ml coffee storage jar with matte cream body and dark green airtight lid. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic functional construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -171,8 +171,8 @@
     "bytes": 186780
   },
   {
-    "sku": "DEMO-OD-004",
-    "file": "src/main/resources/static/images/products/demo-od-004.jpg",
+    "sku": "OD-004",
+    "file": "src/main/resources/static/images/products/od-004.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: one 500ml matte forest green travel beverage bottle with screw lid, simple cylindrical shape. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -180,8 +180,8 @@
     "bytes": 177734
   },
   {
-    "sku": "DEMO-OD-005",
-    "file": "src/main/resources/static/images/products/demo-od-005.jpg",
+    "sku": "OD-005",
+    "file": "src/main/resources/static/images/products/od-005.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: one 250ml collapsible silicone travel cup with visible accordion folds, muted sage green body and cream rim. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -189,8 +189,8 @@
     "bytes": 161126
   },
   {
-    "sku": "DEMO-OD-006",
-    "file": "src/main/resources/static/images/products/demo-od-006.jpg",
+    "sku": "OD-006",
+    "file": "src/main/resources/static/images/products/od-006.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: one compact coffee bean storage organizer with exactly four visible compartments and a clear lid placed beside it, a few beans inside each compartment. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -198,8 +198,8 @@
     "bytes": 250594
   },
   {
-    "sku": "DEMO-OD-007",
-    "file": "src/main/resources/static/images/products/demo-od-007.jpg",
+    "sku": "OD-007",
+    "file": "src/main/resources/static/images/products/od-007.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: one rectangular dark sage silicone portable coffee brewing mat, fine raised ribs and low border, lying flat at three-quarter angle. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",
@@ -207,8 +207,8 @@
     "bytes": 242075
   },
   {
-    "sku": "DEMO-OD-008",
-    "file": "src/main/resources/static/images/products/demo-od-008.jpg",
+    "sku": "OD-008",
+    "file": "src/main/resources/static/images/products/od-008.jpg",
     "prompt": "Use case: product-mockup. One square photorealistic ecommerce photo: exactly two neatly folded microfiber coffee equipment cleaning cloths, one cream and one forest green. Whole product centered on warm ivory seamless studio background, soft side lighting and grounded shadow, generous margins. Realistic construction. No text, labels, logos, claims, extra props or watermark. SuniCoffee catalog neutral cream forest green style.",
     "generator": "built-in image_gen",
     "date": "2026-10-15",

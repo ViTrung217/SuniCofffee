@@ -15,7 +15,7 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
     }
     @Query("select p.id as id,p.name as name,p.sku as sku,c.name as categoryName from Product p join p.category c where p.active=true and (:category is null or c.id=:category)")
     java.util.List<SearchCandidate> searchCandidates(@Param("category") Long category);
-    boolean existsByActiveTrueAndSkuStartingWithIgnoreCase(String prefix);
+    boolean existsByActiveTrueAndSkuIn(java.util.Collection<String> skus);
     @Query("select p from Product p where (:admin = true or p.active = true) and (:category is null or p.category.id = :category) and (lower(p.name) like lower(concat('%', :q, '%')) or lower(p.sku) like lower(concat('%', :q, '%')))")
     Page<Product> search(@Param("q") String q,@Param("category") Long category,@Param("admin") boolean admin,Pageable pageable);
     boolean existsBySkuAndIdNot(String sku,Long id);

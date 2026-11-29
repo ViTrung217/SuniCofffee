@@ -1,5 +1,7 @@
 # Lịch sử tình trạng SuniCoffee
 
+**Cập nhật mới nhất: [29/11/2026 — chuẩn hóa SKU, chốt repository canonical và báo cáo tiến độ hạn 05/12](26-cap-nhat-tien-do-20261129.md).**
+
 **Hệ quản trị hiện tại: [MySQL Docker — chuyển đầy đủ dữ liệu 28/10/2026](23-mysql-docker.md).**
 
 **Danh mục mới nhất: [50 sản phẩm / đủ ảnh — 28/10/2026](22-danh-muc-50-san-pham.md).**
@@ -50,7 +52,7 @@ Phạm vi: bàn giao và bảo vệ đồ án chạy local; QR SePay chạy loca
 
 ## Bằng chứng của đợt bổ sung danh mục
 
-- [Nguồn dữ liệu và quy tắc nạp](../data/README-products.md), [JSON 36 sản phẩm](../data/products-demo.json).
+- [Nguồn dữ liệu và quy tắc nạp](../data/README-products.md), [JSON 36 sản phẩm](../data/products.json).
 - **Kết quả đợt danh mục: 114/114 kiểm thử H2 đạt**, database local đã tăng từ 12 lên 36 sản phẩm, 12 SKU cũ giữ nguyên ID/giá/tồn; phiên nhập tạm đã dừng.
 - [Kết quả kiểm tra danh mục](verification/catalog-expansion/README.md): kiểm thử nạp lặp, giữ giá/tồn/ID, nhật ký tồn đầu, tài nguyên ảnh và trang chi tiết.
 - [Hội thoại mở và giới hạn Search](verification/chatbot-web/README.md): bộ trước có 111 kiểm thử H2; tra web chưa thành công với quota hiện tại. Không chạy lại AI trong đợt bổ sung danh mục này.

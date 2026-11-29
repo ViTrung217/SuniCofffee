@@ -231,9 +231,9 @@ class ChatIntegrationTest {
         verify(gemini).answer(eq("pha máy, 2 người, 2 triệu"), argThat(entries -> entries.stream().anyMatch(e -> e.id().startsWith("STORE"))));
     }
 
-    @Test void demoMachineAdviceDoesNotInventBeanCompatibilityOrAskAgain() throws Exception {
+    @Test void sampleMachineAdviceDoesNotInventBeanCompatibilityOrAskAgain() throws Exception {
         product = products.findById(product.getId()).orElseThrow();
-        product.setSku("DEMO-MACHINE"); product.setName("Máy pha cầm tay mẫu"); products.save(product);
+        product.setSku("MC-001"); product.setName("Máy pha cầm tay mẫu"); products.save(product);
         var session = new org.springframework.mock.web.MockHttpSession();
         when(gemini.ready()).thenReturn(true);
         mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json").content(message("pha máy, 2 người, 2 triệu")))
