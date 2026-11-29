@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-11-30T04:28:49.303244+07:00",
+  "evaluation_version": "v2",
+  "model": "gemini-3.1-flash-lite",
+  "repeats": 1,
+  "web_search_enabled": false,
+  "backend": "real application services, isolated repository fixtures, real Gemini",
+  "limitations": "Service-level evaluation; server identity simulated; no HTTP/session/CSRF or live business database test.",
+  "sampling": "Provider temperature default; no seed; maxOutputTokens=2048; built-in quick-503 retry only.",
+  "source_commit": "5a0c21ab8e4ef3a536775ca171eee27e65c530c4",
+  "sha256": {
+    "evaluation/chatbot/v2/LOCK.json": "3b54a200dbe900038b719fa1979903eb31b090c5e4e2c1779690fdc4a1472333",
+    "src/main/java/vn/sunicoffee/chat/AdviceNeeds.java": "c67e296768b285d52eb66021e39d71fa77abaa23bc28afa5c23706c789e6001f",
+    "src/main/java/vn/sunicoffee/chat/ChatDataService.java": "979d136397bcbccc71ea6cbcbc9838b17c71b6a5c71651e65990b173f8ded190",
+    "src/main/java/vn/sunicoffee/chat/ChatPrivacy.java": "1fd10902c50c8397f2b791571f789607c5624ad0f588c60bbc11015f9ce07ce0",
+    "src/main/java/vn/sunicoffee/chat/ChatService.java": "e3323c92c2d7d42336c6d09e25c3db780495cf5cd772e52aea692d7ec91cd200",
+    "src/main/java/vn/sunicoffee/chat/GeminiClient.java": "e99ed01cbf4dd34ae0c4707d88c0b6054dde89b344d73fc9fd65b341ba9bc764",
+    "src/main/java/vn/sunicoffee/chat/KnowledgeBase.java": "b576ed7578c812ea7f0c124b1e91609a2f88e85e61ccb61b71dd9d8152f59626",
+    "src/main/resources/chat/system-prompt.txt": "eb01d925e9c87ece32081b8182f94e755035fccf791e633e62d964aa1f1d58d1"
+  },
+  "finished_at": "2026-11-30T04:31:11.259758+07:00",
+  "responses": 30,
+  "responses_sha256": "b0c2f461d228461cbf8ee5409226902e118567492fa222e98d1f9c9c90158d0c",
+  "grading_status": "COMPLETED_BY_AI; no independent human review",
+  "grading_status_at_collection": "PENDING; collection is not a quality pass",
+  "grading_completed_at": "2026-11-30T04:32:41.585200+07:00",
+  "grading_sha256": "01475d1043fced9cca97a8d02514cf236cce920c8ec4df99d95724f170f431bf"
+}

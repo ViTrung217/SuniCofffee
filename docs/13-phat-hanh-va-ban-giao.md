@@ -76,6 +76,10 @@ Khi diễn tập, dùng tài khoản và đơn giả lập: đặt → xác nh�
 
 ## Đánh giá chatbot có thể chạy lại
 
+Bản nộp hạn **06/12/2026** là [bảng v2 đã chạy 30 câu](../evaluation/results/2026-11-30-v2/BANG-DANH-GIA.md), kèm [Excel](../outputs/chatbot-v2-20261130/bang-danh-gia-chatbot-v2.xlsx) và [log thô](../evaluation/results/2026-11-30-v2/responses.json). V2 chốt ở tag `chatbot-eval-v2`, mỗi câu một lượt, dữ liệu kiểm thử tách biệt. Xem [quy trình v2](../evaluation/chatbot/v2/PROTOCOL.md) trước khi chạy lại bằng tên thư mục mới. Kiểm tra định nghĩa đã khóa bằng `python3 scripts/verify-chatbot-v2.py`; đối chiếu log/phiếu chấm và tái tạo bảng Markdown bằng `python3 scripts/report-chatbot-v2.py`. Thành công của bộ thu thập chỉ xác nhận đã ghi đủ 30 phản hồi, không có nghĩa cả 30 câu đúng.
+
+Lệnh dưới đây dành cho **v1 lịch sử, 30 × 3 lượt**:
+
 ```bash
 mvn -B -Dtest=ChatbotEvaluationIT -Dchatbot.eval.live=true \
   -Dchatbot.eval.output=evaluation/results/ten-dot-moi test
