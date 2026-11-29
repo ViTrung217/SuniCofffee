@@ -32,7 +32,7 @@ Giá và tồn đầu dưới đây là dữ liệu bổ sung cho danh mục d�
 Đã tạo 14 ảnh riêng bằng **built-in image_gen**, không dùng lại ảnh của sản phẩm khác. Ảnh JPEG vuông 1200 × 1200 px, tông kem–xanh rừng, ánh sáng studio mềm, tổng 2.445.316 byte. Đã quan sát từng ảnh sau khi tạo và kiểm tra định dạng, kích thước, SHA-256.
 
 - Ảnh sử dụng trên website: `src/main/resources/static/images/products/demo-cf-011.jpg` … `demo-cf-014.jpg`, `demo-mc-007.jpg` … `demo-mc-008.jpg`, `demo-br-013.jpg` … `demo-br-017.jpg`, `demo-od-009.jpg` … `demo-od-011.jpg`.
-- [Manifest đầy đủ: đường dẫn, từng prompt, mã băm, dung lượng và kích thước](../output/product-images/catalog-50/manifest.json).
+- [Manifest đầy đủ: đường dẫn, từng prompt, mã băm, dung lượng và kích thước](../data/image-manifest.json).
 - [Dữ liệu sản phẩm](../data/products.json) và [quy tắc nạp](../data/README-products.md).
 
 ## Cập nhật database đang dùng
@@ -53,6 +53,6 @@ bash scripts/run-local.sh
 
 **173/173 kiểm thử H2 đạt**, không lỗi hoặc bỏ qua; baseline chatbot, 6 kiểm thử cấu hình và hồi quy JavaScript đạt. HTTP xác nhận **50/50 trang và 50/50 ảnh** truy cập được. Đối chiếu SHA-256 từng bản ghi của 20 bảng trên bản sao H2 trước/sau: mọi bản ghi cũ giữ nguyên; chỉ thêm 14 sản phẩm và 14 nhật ký tồn đầu. Bản local đã khởi động lại bình thường không kèm cờ nhập, readiness UP và vẫn đủ 50 sản phẩm.
 
-Bộ kiểm thử kiểm tra danh mục mới đủ ảnh, dữ liệu và nhật ký tồn đầu; có ca bổ sung dựng database 36 SKU, thêm đúng 14 SKU rồi nạp lặp, xác nhận tên/mô tả/giá/tồn/ảnh/trạng thái cũ giữ nguyên. Kết quả build, ảnh, nạp local và đối chiếu dữ liệu được lưu tại [bằng chứng mở rộng danh mục](verification/catalog-50-20261028/results.json).
+Bộ kiểm thử kiểm tra danh mục mới đủ ảnh, dữ liệu và nhật ký tồn đầu; có ca bổ sung dựng database 36 SKU, thêm đúng 14 SKU rồi nạp lặp, xác nhận tên/mô tả/giá/tồn/ảnh/trạng thái cũ giữ nguyên. Kết quả build, ảnh, nạp local và đối chiếu dữ liệu được lưu tại [bằng chứng mở rộng danh mục](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/catalog-50-20261028/results.json).
 
 Các nâng cấp giao diện từ đợt rà soát trước được đưa vào cùng lần bàn giao mã nguồn này. [Báo cáo giao diện và giới hạn tích hợp](21-danh-gia-cuoi-cung-20261028.md) giữ kết quả kiểm tra tại thời điểm danh mục còn 36 sản phẩm.

@@ -115,7 +115,7 @@ Danh mục đã được chủ dự án chốt sử dụng ngày 28/10/2026, g�
 
 Đợt mở rộng bổ sung 14 SKU từ danh mục 36 SKU trước đó. Chế độ nhập bổ sung chỉ thêm SKU còn thiếu và nhật ký tồn đầu, bỏ qua bản ghi đã tồn tại; chạy lại không cộng tồn hoặc tạo trùng.
 
-Toàn bộ 50 sản phẩm có ảnh riêng. Riêng 14 ảnh mới được tạo bằng công cụ tạo ảnh AI, lưu JPEG 1200 × 1200 px, tổng dung lượng 2.445.316 byte. Prompt, đường dẫn và SHA-256 được lưu trong [manifest ảnh](../output/product-images/catalog-50/manifest.json).
+Toàn bộ 50 sản phẩm có ảnh riêng. Riêng 14 ảnh mới được tạo bằng công cụ tạo ảnh AI, lưu JPEG 1200 × 1200 px, tổng dung lượng 2.445.316 byte. Prompt, đường dẫn và SHA-256 được lưu trong [manifest ảnh](../data/image-manifest.json).
 
 Dữ liệu tên, giá, quy cách và tồn đầu do dự án biên soạn phục vụ đồ án; ảnh là minh họa. Việc chủ dự án chấp thuận sử dụng không thay thế xác nhận của cửa hàng hoặc nhà sản xuất. Nguồn và quy tắc nhập được ghi tại [tài liệu danh mục](../data/README-products.md).
 
@@ -223,7 +223,7 @@ GitHub lưu mã nguồn, dữ liệu danh mục JSON, ảnh static, công cụ v
 | Cấu hình Docker | `compose.yaml`, `Dockerfile`, `.dockerignore` |
 | Công cụ vận hành | `scripts/`: chạy ứng dụng, cấu hình tích hợp, sao lưu, khôi phục thử và chuyển dữ liệu |
 | Tài liệu và bằng chứng | `docs/`, `docs/verification/` |
-| Hồ sơ tạo ảnh | `output/product-images/` |
+| Hồ sơ tạo ảnh | `data/image-manifest.json` |
 | Kho tri thức và bộ đánh giá AI | `data/knowledge/`, `evaluation/` |
 | Kiểm tra liên tục | `.github/workflows/verify.yml` |
 

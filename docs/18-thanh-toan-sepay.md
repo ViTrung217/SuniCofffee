@@ -85,4 +85,4 @@ Migration V5 tự thêm trường thanh toán và bảng giao dịch, giữ đơ
 - Giới hạn gọi API: tối đa một lần bắt đầu yêu cầu/giây trong tiến trình, mỗi đơn cách ít nhất 15 giây. Không tự đăng ký gói trả phí. Đây là giới hạn truy vấn của ứng dụng, không phải hạn mức giao dịch ngân hàng.
 - Cấu hình đủ chỉ cho phép hiển thị phương thức, chưa chứng minh token/ngân hàng hoạt động. Cần thử Sandbox và một giao dịch Live được chủ tài khoản chủ động thực hiện trước khi công bố đã nghiệm thu nhận tiền thật.
 
-Xem [bằng chứng kiểm thử](verification/sepay/README.md). Chức năng hiện có mã tích hợp; chưa có token được cấu hình để xác nhận đầu-cuối với SePay thật.
+Xem [bằng chứng kiểm thử](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/sepay/README.md). Chức năng hiện có mã tích hợp; chưa có token được cấu hình để xác nhận đầu-cuối với SePay thật.

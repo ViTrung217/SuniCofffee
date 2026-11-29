@@ -55,7 +55,7 @@ Health chỉ trả trạng thái, không lộ kết nối DB hoặc khóa. Readi
 
 ## Nghiệm thu trước bảo vệ
 
-1. Build và kiểm thử H2, MySQL riêng; kiểm tra khóa bộ 30 câu. Lưu kết quả ở `docs/verification/release-1.0.0/`.
+1. Build và kiểm thử H2, MySQL riêng; kiểm tra khóa bộ 30 câu. Lưu kết quả theo ngày tại `docs/verification/`; xem [bằng chứng hiện có](verification/README.md).
 2. Đăng ký/đăng nhập, tìm sản phẩm, thêm giỏ, đặt COD; xác nhận → giao → hoàn thành → đối soát; thử hủy và kiểm tra tồn hoàn một lần.
 3. Quản trị sửa sản phẩm/ảnh, nhập xuất kho, lọc đơn, xem doanh thu và khóa tài khoản. Không dùng tiền/địa chỉ thật trong buổi diễn tập.
 4. Thử cửa sổ chat ở góc phải: mở/thu nhỏ, gửi nhiều lượt, xóa cuộc trò chuyện, người khác không xem được đơn. Chạy bộ đánh giá AI theo hướng dẫn dưới, phân biệt kiểm thử chức năng và điểm chất lượng.

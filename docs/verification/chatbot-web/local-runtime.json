@@ -1,9 +1,0 @@
-{
-  "port": 8080,
-  "profile": "local",
-  "readiness": {
-    "status": "UP"
-  },
-  "database_backup_verified": true,
-  "jar_sha256": "a20f05e9faba270834524e1b857cb8cfdd6d12f64cfa160081e36ea942d6c318"
-}

@@ -27,7 +27,7 @@ Kho tri thức và bộ đánh giá chatbot v1 vẫn giữ nguyên. Chatbot nh�
 
 ## Bổ sung danh mục đã chốt lên 50 sản phẩm
 
-Theo yêu cầu ngày 28/10/2026, thêm 14 SKU có ảnh riêng; 36 bản ghi gốc trong JSON được giữ nguyên. [Danh sách và bằng chứng](../docs/22-danh-muc-50-san-pham.md), [prompt/manifest ảnh mới](../output/product-images/catalog-50/manifest.json).
+Theo yêu cầu ngày 28/10/2026, thêm 14 SKU có ảnh riêng; 36 bản ghi gốc trong JSON được giữ nguyên. [Danh sách và bằng chứng](../docs/22-danh-muc-50-san-pham.md), [prompt/manifest ảnh mới](image-manifest.json).
 
 Với database đang dùng, dừng ứng dụng và sao lưu H2 trước khi chạy một lần:
 
@@ -68,4 +68,4 @@ Nếu thay giá/tồn trong JSON rồi nhập lại, giá/tồn của SKU đã c
 
 ## Xác nhận sử dụng ngày 15/10/2026
 
-Chủ dự án đã xác nhận và đồng ý sử dụng toàn bộ danh mục mặc định cho đồ án. Đây là phê duyệt dữ liệu dự án, không thay đổi nguồn gốc biên soạn thành khảo sát hàng thực tế. Đã bổ sung 24 ảnh AI riêng, đủ ảnh cho 36 SKU. Xem [manifest ảnh mới](../output/product-images/cream-v2/manifest.json).
+Chủ dự án đã xác nhận và đồng ý sử dụng toàn bộ danh mục mặc định cho đồ án. Đây là phê duyệt dữ liệu dự án, không thay đổi nguồn gốc biên soạn thành khảo sát hàng thực tế. Đã bổ sung 24 ảnh AI riêng, đủ ảnh cho 36 SKU. Xem [manifest ảnh mới](image-manifest.json).

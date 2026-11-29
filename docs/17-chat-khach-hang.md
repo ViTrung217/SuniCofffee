@@ -42,6 +42,6 @@ Nếu ứng dụng đang chạy, Ctrl+C phiên cũ trước khi chạy lại. Kh
 
 ## Kiểm tra và giới hạn
 
-[Biên bản kiểm tra](verification/customer-support/README.md) ghi kết quả 126 kiểm thử H2, kiểm tra nâng cấp schema, hai yêu cầu đồng thời, và luồng HTTP thật hai phiên đăng nhập. Không chạy lại MySQL hoặc chấm chatbot AI trong đợt này. Kiểm tra giao diện bằng trình duyệt bị gián đoạn khi tab thay đổi; chưa tuyên bố đã nghiệm thu đầy đủ thao tác widget/mobile.
+[Biên bản kiểm tra](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/customer-support/README.md) ghi kết quả 126 kiểm thử H2, kiểm tra nâng cấp schema, hai yêu cầu đồng thời, và luồng HTTP thật hai phiên đăng nhập. Không chạy lại MySQL hoặc chấm chatbot AI trong đợt này. Kiểm tra giao diện bằng trình duyệt bị gián đoạn khi tab thay đổi; chưa tuyên bố đã nghiệm thu đầy đủ thao tác widget/mobile.
 
 Chưa có tệp đính kèm, ảnh/âm thanh, trạng thái đang gõ, thông báo đẩy/email, thông báo khi đóng trình duyệt, phân công nhân viên hoặc sửa/xóa tin đã gửi. Tin nhắn lưu cùng database; sao lưu database bao gồm lịch sử chat. Phản hồi từ nhân viên tùy thời điểm xử lý, không tự tạo câu trả lời thay nhân viên.

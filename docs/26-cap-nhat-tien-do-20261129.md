@@ -12,7 +12,7 @@
 | Commit nền ngày 28/10 | `74c27bb1a102e18d635c2612adf7b500454bce29` |
 | Mốc bản cập nhật này | Tag Git **`progress-2026-11-29`**; dùng `git rev-parse progress-2026-11-29^{commit}` để lấy commit đầy đủ |
 | Phiên bản ứng dụng / schema | SuniCoffee `1.0.0`, Flyway đến **V13** |
-| Trạng thái bàn giao | Đã chuẩn bị và kiểm chứng tại máy local. Commit/tag mới chưa được đẩy lên GitHub; báo cáo chưa được gửi lên hệ thống nộp bài. |
+| Trạng thái bàn giao | Mốc kiểm chứng chức năng: tag `progress-2026-11-29`; bản tài liệu sau dọn dẹp theo nhánh `main` của repo canonical. Báo cáo chưa được gửi lên hệ thống nộp bài. |
 
 ## 1. Tiến độ sau 28/10 và phần tham gia thực tế
 
@@ -101,4 +101,6 @@ git log --oneline 74c27bb..progress-2026-11-29
 git diff --stat 74c27bb..progress-2026-11-29
 ```
 
-Trước khi dùng liên kết GitHub làm bằng chứng nộp bài, cần đẩy commit/tag mới lên repository và gửi báo cáo qua kênh giảng viên quy định. Trong đợt làm việc này chưa thực hiện hai thao tác đó. Trạng thái hợp lệ cuối cùng do bên nhận báo cáo xác nhận; báo cáo hiện ghi rõ dữ kiện và phạm vi đóng góp có thể đối chiếu.
+Tra cứu [mã nguồn tại tag kiểm chứng](https://github.com/ViTrung217/SuniCofffee/tree/progress-2026-11-29) và [báo cáo hiện tại trên nhánh main](https://github.com/ViTrung217/SuniCofffee/blob/main/docs/26-cap-nhat-tien-do-20261129.md). Các JSON bằng chứng giữ trạng thái tại lúc đo, trước khi đồng bộ GitHub. Việc gửi báo cáo qua kênh giảng viên quy định chưa được thực hiện.
+
+Sau mốc kiểm chứng, theo yêu cầu chủ dự án, đã dọn các tệp kiểm tra trung gian, gộp hồ sơ ảnh vào `data/image-manifest.json`, rút gọn trang tình trạng và bỏ báo cáo 25 trùng nội dung. Bằng chứng cũ vẫn tra được tại commit `8edef4a`; báo cáo 25 chưa theo dõi trong Git được sao lưu riêng ở máy local trước khi bỏ. Bộ 30 câu, hai đợt chấm chatbot, mã ứng dụng và dữ liệu vận hành được giữ nguyên trong lần dọn dẹp.

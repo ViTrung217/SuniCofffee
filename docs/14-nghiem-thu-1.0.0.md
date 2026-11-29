@@ -25,12 +25,12 @@ Profile `demo` vẫn giữ để tái tạo dữ liệu minh họa khi chủ đ�
 
 | Kiểm tra | Kết quả / bằng chứng |
 | --- | --- |
-| Build sạch `mvn -B -Ddebug=false clean verify` | 99 kiểm thử, không lỗi trên H2; [h2-tests.json](verification/release-1.0.0/h2-tests.json) |
-| Cùng bộ kiểm thử trên MySQL 8.0.44 riêng | [mysql-tests.json](verification/release-1.0.0/mysql-tests.json); không dùng DB của người dùng |
+| Build sạch `mvn -B -Ddebug=false clean verify` | 99 kiểm thử, không lỗi trên H2; [h2-tests.json](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/release-1.0.0/h2-tests.json) |
+| Cùng bộ kiểm thử trên MySQL 8.0.44 riêng | [mysql-tests.json](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/release-1.0.0/mysql-tests.json); không dùng DB của người dùng |
 | Kho tri thức và bộ đánh giá | 55 mục, 14 nguồn, 30 câu chia 8/8/9/5; 10 khóa SHA-256 còn nguyên |
-| JAR bàn giao | [artifact.json](verification/release-1.0.0/artifact.json); kiểm tra không đóng gói khóa cục bộ, fixture hoặc runner đánh giá |
-| Khởi động bản local | [local-smoke.json](verification/release-1.0.0/local-smoke.json); DB kiểm tra riêng, không chiếm tệp đang dùng ở 8080 |
-| Giao dịch và backup/restore bổ sung | [bằng chứng trước khi chốt phạm vi local](verification/release-1.0.0/earlier-profile-checks/README.md); đơn giả lập COMPLETED, 240.000 VND, đã đối soát COD, tồn 8, 2 biến động kho, 5 sự kiện khớp sau restore |
+| JAR bàn giao | [artifact.json](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/release-1.0.0/artifact.json); kiểm tra không đóng gói khóa cục bộ, fixture hoặc runner đánh giá |
+| Khởi động bản local | [local-smoke.json](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/release-1.0.0/local-smoke.json); DB kiểm tra riêng, không chiếm tệp đang dùng ở 8080 |
+| Giao dịch và backup/restore bổ sung | [bằng chứng trước khi chốt phạm vi local](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/release-1.0.0/earlier-profile-checks/README.md); đơn giả lập COMPLETED, 240.000 VND, đã đối soát COD, tồn 8, 2 biến động kho, 5 sự kiện khớp sau restore |
 
 Các kiểm tra bổ sung với profile máy chủ được lưu lịch sử, nhưng profile đó và mẫu deploy **không nằm trong bản cuối**. Không dùng các số 106/108 kiểm thử hoặc hash JAR trước đó làm số liệu bản local cuối cùng. Giao dịch/backup nói trên dùng dữ liệu tổng hợp ở MySQL riêng; chưa chạy quy trình khôi phục trên bản dữ liệu cá nhân của người dùng.
 
@@ -59,7 +59,7 @@ Bộ thu thập kiểm tra tầng dịch vụ với danh tính/đơn fixture; vi
 
 ## Rà soát bổ sung: phát hiện trước khi sửa hội thoại mở
 
-**Cập nhật sau rà soát:** đã bổ sung bản sửa và kiểm thử hồi quy cho các lỗi dưới đây, đồng thời thêm luồng tra cứu web. Xem [kết quả hội thoại mở](verification/chatbot-web/README.md). Bảng dưới giữ bằng chứng trước sửa; điểm AI 177/180 phía trên chưa được chạy lại cho mã/prompt mới.
+**Cập nhật sau rà soát:** đã bổ sung bản sửa và kiểm thử hồi quy cho các lỗi dưới đây, đồng thời thêm luồng tra cứu web. Xem [kết quả hội thoại mở](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/chatbot-web/README.md). Bảng dưới giữ bằng chứng trước sửa; điểm AI 177/180 phía trên chưa được chạy lại cho mã/prompt mới.
 
 Kiểm tra thêm ngày 13/10/2026 trên ứng dụng local ở cổng 8080 phát hiện các tình huống ngoài bộ v1. **Tại thời điểm rà soát này, chưa thể kết luận chatbot đã ổn định cho hội thoại tự do.** Kết quả 99 kiểm thử và 177/180 điểm phía trên thuộc các ca đã chạy, không phủ định những lỗi mới dưới đây. Lần rà soát bổ sung chỉ đọc dữ liệu; không sửa mã ứng dụng hoặc bộ đánh giá đã khóa.
 
@@ -69,7 +69,7 @@ Kiểm tra thêm ngày 13/10/2026 trên ứng dụng local ở cổng 8080 phát
 | Cao | Sau “pha máy, 2 người, 2 triệu”, hỏi “Arabica khác Robusta thế nào?” | Bot tiếp tục liệt kê máy và tự ghi nhu cầu “dùng hạt robusta”. Việc nhắc tên hạt trong câu hỏi so sánh bị coi là cập nhật sở thích; nhánh tư vấn máy trả lời trước khi phân biệt ý định mới. |
 | Cao | Ngân sách viết “2.000.000 đồng” | Kiểm tra trực tiếp biểu thức Java cho thấy bộ đọc tiền không khớp; bộ ẩn số liên hệ đổi số tiền thành `[số liên hệ đã ẩn]`. Đây là lỗi xử lý đầu vào xác định từ mã. Lượt gọi HTTP tương ứng trả `UNAVAILABLE`, nên chưa có câu trả lời AI để đánh giá riêng tác động của lỗi này. |
 
-Bằng chứng HTTP: [additional-audit.json](verification/release-1.0.0/additional-audit.json). Biểu thức kiểm tra tiền nằm trong `AdviceNeeds.java`; biểu thức ẩn thông tin liên hệ và điều hướng hội thoại nằm trong `ChatService.java`. Kiểm tra độc lập bằng JShell với chính các biểu thức hiện tại trả `budgetMatched=false` và câu đã ẩn số tiền như mô tả.
+Bằng chứng HTTP: [additional-audit.json](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/release-1.0.0/additional-audit.json). Biểu thức kiểm tra tiền nằm trong `AdviceNeeds.java`; biểu thức ẩn thông tin liên hệ và điều hướng hội thoại nằm trong `ChatService.java`. Kiểm tra độc lập bằng JShell với chính các biểu thức hiện tại trả `budgetMatched=false` và câu đã ẩn số tiền như mô tả.
 
 Lượt HTTP báo AI bận là một lần gián đoạn quan sát được, chưa đủ để kết luận tần suất lỗi của dịch vụ. Cần ưu tiên sửa ba lỗi hội thoại/đầu vào trên và bổ sung kiểm thử hồi quy riêng, giữ nguyên bộ v1; sau đó thử lại chuỗi hội thoại trên ứng dụng đang chạy. Chưa kiểm tra tải kéo dài hoặc nghiệm thu đầy đủ trên nhiều trình duyệt/thiết bị.
 
@@ -85,6 +85,6 @@ Không cần triển khai Internet để hoàn thành phạm vi local. Thanh to�
 
 ## Sử dụng bản mới trên máy hiện tại
 
-Đã sao lưu tệp H2 khi ứng dụng dừng, kiểm tra hash bản sao và khởi động bản local 1.0.0 tại http://localhost:8080. Danh mục 12 sản phẩm, giá và tồn công khai khớp trước/sau; khóa hiện có tiếp tục dùng. Chuỗi “người bắt đầu” → “pha máy, 2 người, 2 triệu” → “arabica” đã kiểm tra lại trên cổng 8080: giữ nhu cầu, không hỏi lặp lại, không khẳng định thông số chưa có căn cứ. Xem [live-8080-local.json](verification/release-1.0.0/live-8080-local.json).
+Đã sao lưu tệp H2 khi ứng dụng dừng, kiểm tra hash bản sao và khởi động bản local 1.0.0 tại http://localhost:8080. Danh mục 12 sản phẩm, giá và tồn công khai khớp trước/sau; khóa hiện có tiếp tục dùng. Chuỗi “người bắt đầu” → “pha máy, 2 người, 2 triệu” → “arabica” đã kiểm tra lại trên cổng 8080: giữ nhu cầu, không hỏi lặp lại, không khẳng định thông số chưa có căn cứ. Xem [live-8080-local.json](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/release-1.0.0/live-8080-local.json).
 
 Phiên hiện tại chạy nền; PID ở `.runtime/local-app.pid`, log ở `.runtime/local-app.log`. Bản sao DB trước nâng cấp nằm trong `.backups/` và bị loại khỏi Git. Khi chạy lại bằng Terminal, dừng đúng tiến trình Java hiện tại rồi dùng `bash scripts/run-local.sh`; sau các lần sửa mã cần `mvn -B verify` trước để tạo JAR mới. Nếu phiên chạy ở Terminal thì Ctrl+C dừng ứng dụng. Không chạy hai phiên cùng tệp H2.

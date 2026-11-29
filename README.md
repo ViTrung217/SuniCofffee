@@ -6,7 +6,7 @@
 
 Ứng dụng bán cà phê và dụng cụ pha chế, bản chạy local để bàn giao và bảo vệ đồ án. Bao gồm cửa hàng, quản trị, kho, vận chuyển COD và chatbot Gemini có nguồn tham chiếu, cửa sổ chat ở góc dưới bên phải.
 
-**Dữ liệu đã được chủ dự án chốt triển khai ngày 28/10/2026.** Các thay đổi giao diện giữ nguyên danh mục, giá, tồn kho và lịch sử hiện có; profile MySQL không tự nạp thêm hoạt động mẫu. Xem [đánh giá cuối cùng](docs/21-danh-gia-cuoi-cung-20261028.md) và [lịch sử tình trạng dự án](docs/16-tinh-trang-du-an.md).
+**Dữ liệu đã được chủ dự án chốt triển khai ngày 28/10/2026.** Các thay đổi giao diện giữ nguyên danh mục, giá, tồn kho và lịch sử hiện có; profile MySQL không tự nạp thêm hoạt động mẫu. Xem [đánh giá cuối cùng](docs/21-danh-gia-cuoi-cung-20261028.md) và [tình trạng dự án](docs/16-tinh-trang-du-an.md).
 
 ## Chạy bản bàn giao
 
@@ -50,7 +50,7 @@ mvn -B verify
 curl --fail http://127.0.0.1:8080/actuator/health/readiness
 ```
 
-Kiểm thử mặc định dùng H2 bộ nhớ riêng. CI chạy lại với MySQL riêng. Không trỏ kiểm thử vào dữ liệu cần giữ: kiểm thử làm trống bảng nghiệp vụ. Bằng chứng phát hành lưu ở [docs/verification/release-1.0.0](docs/verification/release-1.0.0/).
+Kiểm thử mặc định dùng H2 bộ nhớ riêng. CI chạy lại với MySQL riêng. Không trỏ kiểm thử vào dữ liệu cần giữ: kiểm thử làm trống bảng nghiệp vụ. Bằng chứng gần nhất và các mốc cần giữ được tổng hợp tại [docs/verification](docs/verification/README.md).
 
 Bộ [30 câu đánh giá](evaluation/chatbot/v1/QUESTIONS.md) được khóa trước khi code chatbot, gồm 8 tư vấn sản phẩm, 8 pha chế, 9 đơn hàng/xác thực và 5 ngoài phạm vi. Không sửa đáp án hoặc hash để khớp kết quả. Bộ thu thập chạy Gemini thật 30 × 3 lượt là bước **chủ động riêng**, không tự phát sinh phí khi `mvn verify`; xem [hướng dẫn chạy/chấm](docs/13-phat-hanh-va-ban-giao.md#đánh-giá-chatbot-có-thể-chạy-lại).
 
@@ -72,4 +72,4 @@ Bộ [30 câu đánh giá](evaluation/chatbot/v1/QUESTIONS.md) được khóa tr
 - [Kho tri thức 55 mục](docs/ai/kho-tri-thuc-v1.md), [quy trình đánh giá đã khóa](evaluation/chatbot/v1/PROTOCOL.md)
 - [Đề cương thuyết trình](docs/09-dan-y-thuyet-trinh.md)
 
-Tài liệu 13 hướng dẫn chạy và vận hành; tài liệu 21 ghi nhận đánh giá hiện tại; tài liệu 16 giữ lịch sử thay đổi; tài liệu 14 lưu kết quả nghiệm thu trước các đợt bổ sung. Các báo cáo tiến độ cũ đã được lược bỏ, có thể tra lại trong lịch sử Git. Tài liệu thiết kế 06 được giữ nguyên vì là nguồn tham chiếu của kho tri thức đã khóa. Không suy số kiểm thử/điểm AI hiện tại từ bằng chứng cũ.
+Tài liệu 13 hướng dẫn vận hành; tài liệu 16 tóm tắt hiện trạng; báo cáo 24 tổng kết mốc 28/10 và báo cáo 26 ghi cập nhật 29/11. Các kết quả kiểm tra trung gian được tra qua lịch sử Git để thư mục hiện tại gọn hơn. Bộ 30 câu, kho tri thức, kết quả chấm chatbot và nguồn thiết kế 06 được giữ nguyên. Hồ sơ tạo ảnh được gộp tại [data/image-manifest.json](data/image-manifest.json).

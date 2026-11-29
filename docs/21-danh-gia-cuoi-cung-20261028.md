@@ -42,7 +42,7 @@ Các hiệu ứng dùng CSS và Web Animations API, không thêm thư viện ngo
 
 Đợt kiểm tra trực quan chưa bao phủ đầy đủ thiết bị mobile thực và mọi trình duyệt. Kiểm tra giao diện mới trên điện thoại vẫn cần thực hiện trước khi nghiệm thu đa thiết bị. Các sửa cuối về tiêu đề sản phẩm/từ khóa header đã được kiểm tra HTTP riêng và đóng gói lại sau lượt verify đầy đủ.
 
-Bằng chứng: [tổng hợp](verification/project-audit-20261028/results.json), [HTTP](verification/project-audit-20261028/http.json), [tải nhẹ](verification/project-audit-20261028/load-smoke.json), [cập nhật local](verification/project-audit-20261028/local-restart.json). Script carousel được thêm vào CI tại `scripts/test-storefront-lifecycle.mjs`.
+Bằng chứng: [tổng hợp](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/project-audit-20261028/results.json), [HTTP](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/project-audit-20261028/http.json), [tải nhẹ](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/project-audit-20261028/load-smoke.json), [cập nhật local](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/verification/project-audit-20261028/local-restart.json). Script carousel được thêm vào CI tại `scripts/test-storefront-lifecycle.mjs`.
 
 ## Những thiếu sót còn lại và thứ tự ưu tiên
 
