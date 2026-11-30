@@ -49,7 +49,7 @@ final class GroundedAnswer {
         insertions.forEach((position, labels) -> cited.insert(position, " " + String.join("", labels)));
         return new ChatReply("ANSWER", "Tham khảo từ web:\n" + cited, List.copyOf(sources.values()), suggestions);
     }
-    private static boolean safeUrl(String value) {
+    static boolean safeUrl(String value) {
         try {
             var uri = URI.create(value);
             String host = uri.getHost();

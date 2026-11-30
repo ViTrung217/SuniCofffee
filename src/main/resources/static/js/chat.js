@@ -49,7 +49,9 @@
     if (pending || !message || message.length > 1500) return;
     pending = true; send.disabled = true; clear.disabled = true;
     add('user', message); input.value = ''; status.textContent = 'Đang tìm câu trả lời…';
-    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 75000);
+    // Two Gemini steps (up to 104s) plus Tavily search (up to 22s), with a UI margin.
+    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 145000);
+    const waiting = setTimeout(() => { status.textContent = 'Dịch vụ AI đang xử lý lâu hơn thường lệ, bạn vui lòng chờ…'; }, 12000);
     try {
       const csrf = form.querySelector('input[name="_csrf"]');
       const response = await fetch(form.action, {
@@ -67,7 +69,7 @@
         add('assistant', reply.answer, reply.sources, reply.searchSuggestionsHtml);
       } else { add('assistant', 'Chưa gửi được tin nhắn. Vui lòng thử lại sau.'); }
     } catch (_) { add('assistant', 'Kết nối bị gián đoạn hoặc phản hồi quá lâu. Vui lòng gửi lại câu hỏi.'); }
-    finally { clearTimeout(timeout); pending = false; send.disabled = false; clear.disabled = false; status.textContent = ''; if (document.hasFocus()) input.focus(); }
+    finally { clearTimeout(timeout); clearTimeout(waiting); pending = false; send.disabled = false; clear.disabled = false; status.textContent = ''; if (document.hasFocus()) input.focus(); }
   });
   document.querySelectorAll('[data-question]').forEach(button => button.addEventListener('click', () => {
     input.value = button.dataset.question; input.focus();

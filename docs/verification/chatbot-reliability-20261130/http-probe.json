@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-11-30T10:24:00.513853+07:00",
+  "base_url": "http://127.0.0.1:8080",
+  "readiness": {
+    "status": "UP"
+  },
+  "scope": "Real Docker application, HTTP session and CSRF; anonymous public questions only.",
+  "responses": [
+    {
+      "question": "Bình nước và giỏ tiêu chuẩn Picopresso có thông số gì?",
+      "http_status": 200,
+      "elapsed_ms": 4854,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Bình nước Picopresso có dung tích 80 ml, còn giỏ lọc tiêu chuẩn có đường kính 52 mm và chứa được 18 g cà phê.",
+        "sources": [
+          {
+            "id": "SRC01",
+            "title": "Wacaco — Picopresso",
+            "url": "https://www.wacaco.com/products/picopresso"
+          }
+        ],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "question": "Cà phê chế biến honey khác washed thế nào?",
+      "http_status": 200,
+      "elapsed_ms": 1643,
+      "reply": {
+        "status": "UNAVAILABLE",
+        "answer": "Google đang giới hạn lượt tra cứu web. Mình chưa kiểm chứng được thông tin để trả lời câu hỏi này. Bạn có thể thử lại sau.",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    }
+  ]
+}

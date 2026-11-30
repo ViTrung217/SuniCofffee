@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-30T17:38:47.363032+07:00",
+  "command": "mvn -B -Ddebug=false verify",
+  "scope": "H2 and mocked AI/search providers; no real API quality score",
+  "counts": {
+    "tests": 209,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build_log_sha256": "bf734252af124420ff4b3e3398c420f537f611213aa4b91790fce89c4a3f9420",
+  "note": "Counts from final Maven summary; stale individual XML reports excluded."
+}

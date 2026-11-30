@@ -1,0 +1,80 @@
+{
+  "started_at" : "2026-11-30T10:21:01.948917+07:00",
+  "model" : "gemini-3.1-flash-lite",
+  "web_search_enabled" : true,
+  "scope" : "Connectivity smoke test; real services/Gemini/Search, isolated fixtures. Not a regrade of v2.",
+  "responses" : [ {
+    "question" : "Bình nước và giỏ tiêu chuẩn Picopresso có thông số gì?",
+    "reply" : {
+      "status" : "ANSWER",
+      "answer" : "Bình nước Picopresso có dung tích 80 ml, còn giỏ lọc tiêu chuẩn có đường kính 52 mm với sức chứa 18 g cà phê.",
+      "sources" : [ {
+        "id" : "SRC01",
+        "title" : "Wacaco — Picopresso",
+        "url" : "https://www.wacaco.com/products/picopresso"
+      } ],
+      "searchSuggestionsHtml" : null
+    },
+    "elapsed_ms" : 1724,
+    "http_attempts" : 1
+  }, {
+    "question" : "V60 nhựa 02 pha được mấy cốc và có kích thước bao nhiêu?",
+    "reply" : {
+      "status" : "ANSWER",
+      "answer" : "V60 nhựa 02 pha được từ 1 đến 4 cốc với kích thước là rộng 137 mm, sâu 116 mm và cao 102 mm.",
+      "sources" : [ {
+        "id" : "SRC02",
+        "title" : "HARIO — V60 Plastic Coffee Dripper 02",
+        "url" : "https://www.hario-usa.com/products/v60-plastic-coffee-dripper-02"
+      } ],
+      "searchSuggestionsHtml" : null
+    },
+    "elapsed_ms" : 1452,
+    "http_attempts" : 1
+  }, {
+    "question" : "Theo Blue Bottle, pha French press dùng bao nhiêu cà phê và nước, xay thế nào, chờ bao lâu rồi ép?",
+    "reply" : {
+      "status" : "ANSWER",
+      "answer" : "Theo hướng dẫn của Blue Bottle, bạn dùng 30g cà phê xay thô với 350g nước, chờ 4 phút rồi hạ piston từ từ trong khoảng 20 giây.",
+      "sources" : [ {
+        "id" : "SRC05",
+        "title" : "Blue Bottle — French Press",
+        "url" : "https://bluebottlecoffee.com/us/eng/brew-guides/french-press"
+      } ],
+      "searchSuggestionsHtml" : null
+    },
+    "elapsed_ms" : 1455,
+    "http_attempts" : 1
+  }, {
+    "question" : "Cà phê chế biến honey khác washed thế nào?",
+    "reply" : {
+      "status" : "UNAVAILABLE",
+      "answer" : "Google đang giới hạn lượt tra cứu web. Mình chưa kiểm chứng được thông tin để trả lời câu hỏi này. Bạn có thể thử lại sau.",
+      "sources" : [ ],
+      "searchSuggestionsHtml" : null
+    },
+    "elapsed_ms" : 1522,
+    "http_attempts" : 2
+  }, {
+    "question" : "Vì sao thành phần khoáng trong nước pha ảnh hưởng hương vị cà phê?",
+    "reply" : {
+      "status" : "UNAVAILABLE",
+      "answer" : "Google đang giới hạn lượt tra cứu web. Mình chưa kiểm chứng được thông tin để trả lời câu hỏi này. Bạn có thể thử lại sau.",
+      "sources" : [ ],
+      "searchSuggestionsHtml" : null
+    },
+    "elapsed_ms" : 1553,
+    "http_attempts" : 2
+  }, {
+    "question" : "Có thể bảo quản hạt cà phê trong ngăn đá không?",
+    "reply" : {
+      "status" : "UNAVAILABLE",
+      "answer" : "Trợ lý AI hiện chưa trả lời được. Vui lòng thử lại sau; bạn vẫn có thể xem cửa hàng và tra cứu đơn.",
+      "sources" : [ ],
+      "searchSuggestionsHtml" : null
+    },
+    "elapsed_ms" : 1567,
+    "http_attempts" : 1
+  } ],
+  "finished_at" : "2026-11-30T10:21:11.702993+07:00"
+}

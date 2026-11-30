@@ -15,7 +15,7 @@ public record AdviceNeeds(String brewing, String people, BigDecimal budgetVnd, S
         String n = KnowledgeBase.normalize(text);
         return !text.contains("?") && !knowledgeQuestion(text)
             && !Pattern.compile("\\b(khong|chang|chua|dung|thoi|bo)\\b").matcher(n).find()
-            && n.replaceAll("\\b(toi|minh|muon|mua|may|pha|cho|nguoi|ngan|sach|trieu|tr|nghin|ngan|k|vnd|dong|d|arabica|robusta|hat|ca|phe|giam|tang|con|doi|sang|la|va|phin|espresso|french|press|aeropress|pour|over|v60)\\b|[0-9]+|\\s+", "").isEmpty();
+            && n.replaceAll("\\b(tu|van|toi|minh|muon|mua|may|pha|cho|nguoi|ngan|sach|trieu|tr|nghin|ngan|k|vnd|dong|d|arabica|robusta|hat|ca|phe|giam|tang|con|doi|sang|la|va|phin|espresso|french|press|aeropress|pour|over|v60)\\b|[0-9]+|\\s+", "").isEmpty();
     }
     private static boolean negated(String text, int start) {
         // Limit scope to the current clause, allowing a positive correction after a conjunction.

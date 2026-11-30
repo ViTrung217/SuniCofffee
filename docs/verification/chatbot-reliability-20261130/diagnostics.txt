@@ -1,0 +1,10 @@
+Connectivity 1 status=ANSWER attempts=1 ms=1724
+Connectivity 2 status=ANSWER attempts=1 ms=1452
+Connectivity 3 status=ANSWER attempts=1 ms=1455
+10:21:08.569 [main] WARN vn.sunicoffee.chat.GeminiClient -- Gemini request failed: stage=SEARCH, code=QUOTA_EXCEEDED, http=429
+Connectivity 4 status=UNAVAILABLE attempts=2 ms=1522
+10:21:10.128 [main] WARN vn.sunicoffee.chat.GeminiClient -- Gemini request failed: stage=SEARCH, code=QUOTA_EXCEEDED, http=429
+Connectivity 5 status=UNAVAILABLE attempts=2 ms=1553
+10:21:11.699 [main] WARN vn.sunicoffee.chat.GeminiClient -- Gemini response rejected: reason=MISSING_SOURCE
+10:21:11.700 [main] WARN vn.sunicoffee.chat.GeminiClient -- Gemini request failed: stage=KNOWLEDGE, code=INVALID_RESPONSE
+Connectivity 6 status=UNAVAILABLE attempts=1 ms=1567

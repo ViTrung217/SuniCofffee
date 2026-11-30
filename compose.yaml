@@ -59,7 +59,7 @@ services:
       SPRING_PROFILES_ACTIVE: mysql
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sunicoffee?connectionTimeZone=Asia/Ho_Chi_Minh&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8&sslMode=DISABLED&allowPublicKeyRetrieval=true
       SPRING_DATASOURCE_USERNAME: sunicoffee
-      SPRING_CONFIG_IMPORT: optional:file:/app/config/google.properties,optional:file:/app/config/chatbot.properties,optional:file:/app/config/sepay.properties,optional:file:/app/config/mail.properties,configtree:/run/secrets/
+      SPRING_CONFIG_IMPORT: optional:file:/app/config/google.properties,optional:file:/app/config/chatbot.properties,optional:file:/app/config/tavily.properties,optional:file:/app/config/sepay.properties,optional:file:/app/config/mail.properties,configtree:/run/secrets/
       SERVER_ADDRESS: 0.0.0.0
       TZ: Asia/Ho_Chi_Minh
     ports:
@@ -67,6 +67,12 @@ services:
     volumes:
       - ./.runtime/google.properties:/app/config/google.properties:ro
       - ./.runtime/chatbot.properties:/app/config/chatbot.properties:ro
+      - type: bind
+        source: ./.runtime/tavily.properties
+        target: /app/config/tavily.properties
+        read_only: true
+        bind:
+          create_host_path: false
       - ./.runtime/sepay.properties:/app/config/sepay.properties:ro
       - ./.runtime/mail.properties:/app/config/mail.properties:ro
     secrets:

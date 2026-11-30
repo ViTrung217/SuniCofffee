@@ -2,6 +2,8 @@
 """Validate recorded v2 evidence and export the human-readable table; never call AI or grade automatically."""
 import hashlib
 import json
+import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -33,8 +35,12 @@ def main():
     assert digest(RUN / "responses.json") == meta["responses_sha256"] == grading["responses_sha256"]
     assert digest(RUN / "grading.json") == meta["grading_sha256"]
     assert grading["reviewer"] and grading["reviewed_at"] and grading["human_reviewed"] is False
+    # A later application fix must not invalidate or silently regrade historical evidence.
+    commit = meta["source_commit"]
+    assert re.fullmatch(r"[0-9a-f]{40}", commit), "Expected full source commit"
     for path, expected in meta["sha256"].items():
-        assert digest(ROOT / path) == expected, "Source changed since collection: " + path
+        frozen = subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT)
+        assert hashlib.sha256(frozen).hexdigest() == expected, "Recorded source hash mismatch: " + path
     for c, r, g in zip(cases, responses, reviews):
         assert c["question"] == r["question"]
         assert type(g["correct"]) is bool and g["faithful"] in ("Có", "Không", "Không áp dụng")

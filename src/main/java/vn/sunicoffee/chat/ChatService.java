@@ -48,7 +48,7 @@ public class ChatService {
         // Store policy is not established in the frozen v1 sources. A manufacturer policy
         // or a requested promise cannot become a SuniCoffee commitment, even if AI is down.
         boolean storePolicy=Pattern.compile("\\b(sunicoffee|cua hang)\\b").matcher(normalized).find()
-            && Pattern.compile("\\b(bao hanh|doi tra|doi moi|hoan tien)\\b").matcher(normalized).find();
+            && Pattern.compile("\\b(bao hanh|doi tra|doi(?:\\s+\\w+){0,3}\\s+moi|hoan tien)\\b").matcher(normalized).find();
         if (storePolicy) {
             conversation.clear();
             return new ChatReply("INSUFFICIENT",
@@ -99,9 +99,13 @@ public class ChatService {
                     if (researched.status().equals("ANSWER")) conversation.remember(sanitized, researched.answer());
                     return researched;
                 } catch (GeminiClient.Unavailable ex) {
-                    String reason = ex.failure() == GeminiClient.Failure.QUOTA_EXCEEDED
-                        ? "Google đang giới hạn lượt tra cứu web."
-                        : "Dịch vụ tra cứu web đang gián đoạn.";
+                    String reason = switch (ex.failure()) {
+                        case QUOTA_EXCEEDED -> "Dịch vụ tìm kiếm đang hết hạn mức hoặc giới hạn lượt tra cứu web.";
+                        case NOT_CONFIGURED, KEY_REJECTED, INVALID_REQUEST, MODEL_UNAVAILABLE -> "Dịch vụ tra cứu web chưa được cấu hình hợp lệ.";
+                        case TIMEOUT -> "Dịch vụ tra cứu web phản hồi quá lâu.";
+                        case BUSY -> "Dịch vụ tra cứu web đang bận.";
+                        default -> "Dịch vụ tra cứu web đang gián đoạn.";
+                    };
                     return ChatReply.of("UNAVAILABLE", reason + " Mình chưa kiểm chứng được thông tin để trả lời câu hỏi này. Bạn có thể thử lại sau.");
                 }
             }
@@ -121,6 +125,7 @@ public class ChatService {
                 case QUOTA_EXCEEDED -> "Dịch vụ AI đang hết hạn mức hoặc nhận quá nhiều yêu cầu. Vui lòng thử lại sau; bạn vẫn có thể tra cứu đơn.";
                 case KEY_REJECTED, MODEL_UNAVAILABLE, INVALID_REQUEST -> "Dịch vụ AI đang gặp lỗi cấu hình. Cửa hàng cần kiểm tra lại kết nối Gemini; bạn vẫn có thể tra cứu đơn.";
                 case BUSY -> "Trợ lý AI đang bận. Vui lòng chờ một chút rồi gửi lại câu hỏi.";
+                case TIMEOUT -> "Dịch vụ AI phản hồi quá lâu. Vui lòng thử lại sau; bạn vẫn có thể tra cứu giá, tồn kho và đơn hàng.";
                 case NETWORK -> "Kết nối đến dịch vụ AI đang gián đoạn. Vui lòng thử lại sau.";
                 default -> "Trợ lý AI hiện chưa trả lời được. Vui lòng thử lại sau; bạn vẫn có thể xem cửa hàng và tra cứu đơn.";
             };

@@ -1,5 +1,19 @@
 # Chatbot SuniCoffee — Gemini
 
+## Cấu hình hiện tại — 30/11/2026
+
+Mặc định dùng **Gemini 3.5 Flash-Lite + Tavily có API key**. Khóa Gemini lưu tại `.runtime/chatbot.properties`; khóa Tavily tại `.runtime/tavily.properties` với dòng `app.chat.tavily-api-key=...`. Các profile local/demo/mysql và Docker đều nhập cấu hình này; các tệp khóa bị Git bỏ qua. Nếu dùng biến môi trường, đặt `CHAT_AI_ENABLED=true`, `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `CHAT_SEARCH_PROVIDER=tavily`, `TAVILY_API_KEY`. Không dùng keyless trong ứng dụng.
+
+Kho tri thức và dữ liệu cửa hàng vẫn được ưu tiên. Khi cần kiến thức cà phê công khai, Tavily nhận truy vấn đã lọc thông tin riêng, tìm `basic` tối đa 3 kết quả; mỗi đoạn gửi Gemini tối đa 4.000 ký tự. Gemini tổng hợp kèm ID nguồn `[T1]…`; URL lấy từ kết quả tìm kiếm, không nhận URL do mô hình tự viết. Máy chủ kiểm tra ID nguồn, còn độ bám nguồn phải chấm theo nội dung thực tế. Không gửi dữ liệu đơn, danh tính phiên hoặc toàn bộ hội thoại sang Tavily.
+
+Mỗi bước Gemini tối đa hai lần thử, timeout phản hồi 25 giây/lần; Tavily tối đa hai lần thử, timeout 10 giây/lần. Không thử lại lỗi quota/khóa hoặc phản hồi sai nội dung. Trình duyệt chờ tối đa **145 giây**, báo đang xử lý lâu hơn thường lệ sau 12 giây. Retry có thể tiêu thụ thêm hạn mức/phí. `CHAT_SEARCH_PROVIDER=google` giữ đường Google Search cũ khi chủ động chọn; đường này từng gặp quota 429.
+
+Sau đổi khóa, khởi động lại ứng dụng. Với Docker: build JAR rồi chạy `SUNI_UID=$(id -u) SUNI_GID=$(id -g) docker compose --profile app up -d --build app`. Tệp `.runtime/tavily.properties` phải tồn tại trước khi khởi động container. Không đổi volume MySQL.
+
+Maven `verify` ngày 30/11 đạt **209 kiểm thử**, không lỗi/thất bại/bỏ qua. Đây là kiểm thử phần mềm với nhà cung cấp giả lập. Chất lượng API thật được đánh giá riêng bằng [quy trình v3](../evaluation/chatbot/v3/PROTOCOL.md); không lấy điểm lịch sử bên dưới làm điểm của bản Tavily.
+
+## Lịch sử triển khai trước Tavily
+
 Cập nhật: 13/10/2026. Đã tích hợp cửa sổ chat góc dưới bên phải, chạy kiểm thử tự động và thử Gemini thật thành công trên localhost. Đã bổ sung ngữ cảnh tư vấn nhiều lượt và cấu hình khóa cục bộ. Trước bổ sung tra cứu web, bản local 1.0.0 đã chạy 99 kiểm thử trên H2 và MySQL, cùng 90 lượt đánh giá AI; điểm chấm sơ bộ bởi Codex là 177/180, chưa phải nghiệm thu độc lập. Xem [biên bản bản cuối](14-nghiem-thu-1.0.0.md). Chưa kiểm thử tải dài hạn.
 
 ## Hội thoại mở và tra cứu web (bổ sung)
@@ -8,7 +22,7 @@ Bot có thể trả lời câu hỏi liên quan đến cà phê dù không nằm
 
 - `app.chat.web-search-enabled` mặc định `true`; tắt bằng `CHAT_WEB_SEARCH_ENABLED=false` rồi khởi động lại. `app.chat.enabled` và khóa Gemini vẫn là điều kiện bắt buộc. Không thay đổi mô hình hay khóa hiện có.
 - Câu phủ định không được coi là lựa chọn; câu so sánh không tự thay sở thích. Ngân sách như `2.000.000 đồng`, `2,000,000 VND`, `2 000 000 đ`, `2 triệu` được nhận dạng và giữ nguyên qua bộ lọc số liên hệ. Gợi ý trích xuất vẫn không thay thế việc đọc nghĩa câu hỏi của mô hình.
-- Trạng thái nội bộ `RESEARCH` yêu cầu tra cứu, không được trả trực tiếp ra giao diện. Một lượt có tối đa hai bước mô hình (trả lời/định tuyến, rồi tìm kiếm nếu cần), mỗi bước giữ timeout và retry giới hạn. Trình duyệt chờ tối đa 75 giây.
+- Trạng thái nội bộ `RESEARCH` yêu cầu tra cứu, không được trả trực tiếp ra giao diện. Một lượt có tối đa hai bước mô hình (trả lời/định tuyến, rồi tìm kiếm nếu cần), mỗi bước giữ timeout và retry giới hạn. Trình duyệt chờ tối đa 115 giây để đủ hai bước và lần thử lại; sau 12 giây hiển thị trạng thái đang xử lý lâu hơn thường lệ.
 - Kết quả web có nhãn riêng, chỉ lấy URL từ `groundingMetadata` và có dấu `[W1]…` nối với đoạn được nguồn hỗ trợ. Không có metadata nguồn hợp lệ thì không công bố câu trả lời như đã kiểm chứng. Gợi ý tìm kiếm của Google hiển thị trong iframe sandbox, không cho chạy script, truy cập phiên cùng origin hoặc điều hướng trang cha. Văn bản chat vẫn dùng `textContent`.
 - Search có hạn mức/phí riêng theo dự án Google; không yêu cầu khóa tìm kiếm thứ hai. Google có thể thực hiện nhiều truy vấn trong một lượt. Xem [tài liệu Grounding with Google Search](https://ai.google.dev/gemini-api/docs/generate-content/google-search). Không tự bật thanh toán hoặc thay đổi hạn mức tài khoản Google.
 
@@ -65,11 +79,11 @@ Chỉ `knowledge.v1.json` và `sources.v1.json` được đóng gói từ thư m
 - Truy xuất từ khóa, chưa có embedding/vector database. Tìm tên xét tối đa 200 sản phẩm đang bán, trả tối đa 4 kết quả; SKU chính xác được truy vấn trực tiếp.
 - Kiểm tra ID nguồn không chứng minh mọi phát biểu AI đều đúng. Đã chấm sơ bộ phản hồi thực tế; cần người đánh giá độc lập rà lại. Phản hồi sai cấu trúc/nguồn hoặc bị cắt sẽ trả thông báo chưa trả lời được.
 - Giới hạn 10 tin/phút/IP, 60 tin/phút/toàn tiến trình và 4 lượt Gemini đồng thời. Chưa chia sẻ giới hạn giữa nhiều máy; IP là đầu kết nối, không tin header tự khai. Khi dùng reverse proxy cần cấu hình giới hạn tại proxy.
-- Timeout kết nối 5 giây, phản hồi 25 giây. Bản 1.0.0 chỉ thử lại một lần khi Google trả 503 trong vòng 5 giây đầu, chờ 250 ms; không thử lại lỗi quota, khóa hoặc timeout. Không ghi nội dung chat, khóa hay lỗi thô từ Gemini vào log ứng dụng.
+- Timeout kết nối 5 giây, phản hồi 25 giây mỗi lần. Từ bản sửa 30/11/2026, mỗi bước thử lại **tối đa một lần** khi gặp timeout, kết nối bị ngắt hoặc HTTP 500/502/503/504. Chờ ngẫu nhiên 500–1.000 ms; tôn trọng `Retry-After` tối đa 2 giây, không thử lại nếu Google yêu cầu chờ lâu hơn hoặc gửi ngày HTTP. Không thử lại lỗi quota 429, cấu hình/khóa, chứng chỉ TLS hoặc phản hồi sai nội dung/nguồn. Hai bước có thể mất khoảng 104 giây nếu mọi lần đều hết thời gian chờ. Retry có thể tiêu thụ thêm một lượt/phí API dù lần trước bị timeout. Không ghi nội dung chat, khóa hay lỗi thô từ Gemini vào log ứng dụng.
 
 ## Chẩn đoán kết nối Gemini
 
-Dòng **AI đã được bật** chỉ xác nhận ứng dụng nhận cờ bật và khóa không rỗng; không phải phép kiểm tra API đang khỏe. Khi lỗi, log Gemini chỉ ghi mã phân loại và HTTP status nếu có, không ghi khóa, câu hỏi hoặc phản hồi lỗi thô của Google.
+Dòng **AI đã được bật** chỉ xác nhận ứng dụng nhận cờ bật và khóa không rỗng; không phải phép kiểm tra API đang khỏe. Khi lỗi, log Gemini ghi mã phân loại, HTTP status hoặc tên lớp lỗi và thời gian của lần thử lại, không ghi khóa, câu hỏi hoặc phản hồi lỗi thô của Google. Chiến lược chờ/thử lại tham khảo [hướng dẫn chính thức của Google](https://ai.google.dev/gemini-api/docs/troubleshooting#retry-strategy).
 
 | Mã log | Kiểm tra |
 | --- | --- |
@@ -77,7 +91,8 @@ Dòng **AI đã được bật** chỉ xác nhận ứng dụng nhận cờ bậ
 | `MODEL_UNAVAILABLE` | Kiểm tra tên `GEMINI_MODEL` và quyền truy cập mô hình. |
 | `INVALID_REQUEST` | Kiểm tra định dạng yêu cầu và khả năng JSON schema của mô hình. |
 | `QUOTA_EXCEEDED` | Kiểm tra quota và tốc độ yêu cầu trong Google AI Studio. Không tự gửi lại liên tục. |
-| `NETWORK` | Kiểm tra kết nối mạng hoặc thời gian chờ tới Google. |
+| `TIMEOUT` | Google phản hồi quá thời hạn hoặc trả HTTP 504; khác lỗi mất kết nối. Kiểm tra số lần thử và thời gian trong log. |
+| `NETWORK` | Không thiết lập/duy trì được kết nối tới Google; xem tên lớp lỗi, kiểm tra mạng/DNS/TLS. |
 | `INVALID_RESPONSE` | Phản hồi bị cắt, sai cấu trúc hoặc nguồn không hợp lệ; không hiển thị đáp án đó. |
 | `BUSY` | Hết lượt xử lý đồng thời hoặc Google tiếp tục trả 503 sau tối đa một lần thử lại có giới hạn; thông báo AI đang bận. |
 | `PROVIDER_ERROR` | Lỗi khác từ nhà cung cấp; thử lại sau. |

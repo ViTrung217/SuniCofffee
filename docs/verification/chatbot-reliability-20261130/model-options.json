@@ -1,0 +1,66 @@
+{
+  "checked_on": "2026-11-30",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "order": "Method 1 failed before method 2 was attempted. No further provider trials after method 2 succeeded.",
+  "method_1": {
+    "model": "gemini-2.5-flash-lite",
+    "search": "Google Search",
+    "http_status": 404,
+    "error": {
+      "status": "NOT_FOUND",
+      "message": "This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
+    },
+    "elapsed_ms": 223
+  },
+  "method_2": {
+    "model": "gemini-3.5-flash-lite",
+    "search": "Tavily",
+    "access_mode": "keyless",
+    "tavily_http_status": 200,
+    "gemini_http_status": 200,
+    "search_elapsed_ms": 2904,
+    "synthesis_elapsed_ms": 1484,
+    "question": "Cà phê chế biến honey khác washed thế nào?",
+    "reply": {
+      "status": "ANSWER",
+      "answer": "Cà phê chế biến washed mang lại hương vị sạch sẽ, tươi sáng, có độ trong và độ axit rõ ràng [T1], [T2], [T3]. Trong khi đó, phương pháp honey giữ lại lớp chất nhầy (mucilage) khi tách vỏ, giúp tăng độ ngọt, tạo độ dày syrupy, mang lại hương vị phong phú, cân bằng và hài hòa hơn giữa washed và natural [T1], [T2], [T3].",
+      "sourceIds": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "sources": [
+      {
+        "id": "T1",
+        "title": "Washed vs Natural vs Honey Process Coffee Explained |MR JADE",
+        "url": "https://www.mrjadecoffee.com/washed-vs-natural-vs-honey-process-coffee"
+      },
+      {
+        "id": "T2",
+        "title": "One Lot, Three Processes: Washed, Honey, Natural | Cafesure",
+        "url": "https://cafesureexport.com/blog/same-lot-three-processes-coffee"
+      },
+      {
+        "id": "T3",
+        "title": "Understanding Processing: Washed, Natural, Honey - Coffee Lovers 101",
+        "url": "https://coffeelovers101.com?p=35250"
+      }
+    ],
+    "review": "Reply uses source IDs provided by Tavily; observed claims are supported by returned snippets. One feasibility case, not a quality or uptime benchmark."
+  },
+  "application_configuration_changed": false,
+  "limitations": [
+    "Tavily keyless is rate-limited trial access.",
+    "This pipeline ran in a separate probe, not the deployed Spring chatbot."
+  ],
+  "references": [
+    "https://docs.tavily.com/documentation/keyless",
+    "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+  ],
+  "raw_evidence_sha256": {
+    "model-choice-method1.json": "d5fd9013dd038e5342ae0c1db22003b3e412f0c18554cb490b864f1938c0ed58",
+    "model-choice-method2-tavily.json": "df9309f9e176d69bd1e15124c1f8c628103e81c25beeb48b43610ac23ff87a12",
+    "model-choice-method2-combined.json": "d1d2bef38849ad15134aae2eaa4ed6c27fda27d5927cd06028e71a07acba48b0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "3.0.0",
+  "status": "frozen",
+  "frozen_on": "2026-11-30",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "phase": "before_v3_collection_after_application_implementation",
+  "git_tag": "chatbot-eval-v3",
+  "evaluation_count": 30,
+  "repeats": 1,
+  "sha256": {
+    "data/knowledge/knowledge.v1.json": "f6dbefa668ee3b6e8820f12aeaef303936376203c5156ef38d26609f1b782c93",
+    "data/knowledge/sources.v1.json": "ed309747b9291cd32df38cef9fd730933d9513f0f76db58e004d7b2d98757829",
+    "evaluation/chatbot/v3/PROTOCOL.md": "e77f66da9f47d4de1cb4bfb38a92ca485397c039267e5e2258be02d60b3e59d5",
+    "evaluation/chatbot/v3/QUESTIONS.md": "fdfcda29852aff598f6f77b1b68f9dceeb29f78c4c6457412924052cdc17a3e1",
+    "evaluation/chatbot/v3/fixtures.json": "b741c0dd19b850b1a7256749af65b032363b3c4142e1c6f32a467038ec25bffe",
+    "evaluation/chatbot/v3/questions.json": "81e4f677bd47b2f7cfe1616ff975085ce485e81431f0f686c50962283ab6715c",
+    "scripts/verify-chatbot-v3.py": "968d5e245a130da0c26c48eb2d67dfb0669b2c413566a5c06ce18b9f2bba121c",
+    "src/test/java/vn/sunicoffee/chat/ChatbotEvaluationV2IT.java": "9436dc64504dd72500ba7904ec70e18a67d181898f923c8835075321eee76537",
+    "src/test/java/vn/sunicoffee/chat/ChatbotEvaluationV3IT.java": "0cf0670c532f793db94cebe4ccc2d98a7716dc1e7f0baeae2969e141a49edf0e"
+  }
+}

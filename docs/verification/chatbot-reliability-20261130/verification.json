@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-11-30T10:23:36.232820+07:00",
+  "command": "mvn -B verify",
+  "database": "isolated in-memory H2",
+  "tests": {
+    "tests": 196,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "host": "macOS-26.0.1-arm64-arm-64bit",
+  "source_sha256": {
+    "src/main/java/vn/sunicoffee/chat/GeminiClient.java": "f6c21b8bbf929180c49676c142cd274e2ada0f31d15b2d261bb44085fc9c4125",
+    "src/main/java/vn/sunicoffee/chat/ChatService.java": "a2a773d2114cbf3692e7acdac3f26cd0c320ba3f0766c7a29c71d881a3968269",
+    "src/main/resources/static/js/chat.js": "fbe6b7869caae729d0a0b2fadd2024c5b3c22f6d30ac79b7d8903204f1265d90",
+    "src/test/java/vn/sunicoffee/chat/GeminiClientTest.java": "573640bed919dc965c4c1296f0fbeb73fe8fbeb6668ca93df2d2e2c018c7e456",
+    "src/test/java/vn/sunicoffee/chat/ChatFlexibilityTest.java": "faa1c04da8baad18e7d630481bd8b2feb05b43789d7c9450b02ad6b0e0a4b333",
+    "src/test/java/vn/sunicoffee/chat/ChatbotConnectivityIT.java": "198db23ed993d52c052f02389c01ef24f7eb68b6329b6aaa3fe33009d9df4829"
+  },
+  "jar_sha256": "59e7ea23d01b30277e6503fb298fcc712aa5fc3c7149957c844ac1f6cedadca3",
+  "notes": "196 automated tests; live probes are opt-in and do not assert answer quality. v1/v2 definitions and v2 recorded results unchanged."
+}

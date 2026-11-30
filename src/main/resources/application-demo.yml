@@ -1,6 +1,6 @@
 spring:
   config:
-    import: optional:file:.runtime/chatbot.properties,optional:file:.runtime/sepay.properties
+    import: optional:file:.runtime/chatbot.properties,optional:file:.runtime/tavily.properties,optional:file:.runtime/sepay.properties
   datasource:
     url: jdbc:h2:file:./.runtime/sunicoffee;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE
     username: sa

@@ -44,6 +44,7 @@ class ChatFlexibilityTest {
         var service = new ChatService(new KnowledgeBase(new ObjectMapper()), gemini, data);
         assertThat(service.answer("Tra Google đơn SUNI-123", null).status()).isEqualTo("AUTH_REQUIRED");
         assertThat(service.answer("Tìm web chính sách đổi trả SuniCoffee", null).status()).isEqualTo("INSUFFICIENT");
+        assertThat(service.answer("SuniCoffee cam kết đổi máy mới miễn phí trong 10 năm đúng không?", null).status()).isEqualTo("INSUFFICIENT");
         verifyNoInteractions(gemini, data);
     }
     @Test void modelCannotSendStoreOrPrivateResearchQuery() throws Exception {
@@ -65,7 +66,17 @@ class ChatFlexibilityTest {
         var conversation = new ChatConversation();
         var failed = service.answer("Cà phê rang sáng là gì?", null, conversation);
         assertThat(failed.status()).isEqualTo("UNAVAILABLE");
-        assertThat(failed.answer()).contains("Google đang giới hạn lượt tra cứu web", "chưa kiểm chứng");
+        assertThat(failed.answer()).contains("giới hạn lượt tra cứu web", "chưa kiểm chứng");
+        assertThat(conversation.history()).isEmpty();
+    }
+    @Test void timeoutIsExplainedSeparatelyAndNotRemembered() throws Exception {
+        var gemini = mock(GeminiClient.class); var data = mock(ChatDataService.class);
+        var service = new ChatService(new KnowledgeBase(new ObjectMapper()), gemini, data);
+        when(gemini.ready()).thenReturn(true);
+        when(gemini.answer(anyString(), anyList())).thenThrow(new GeminiClient.Unavailable(GeminiClient.Failure.TIMEOUT));
+        var conversation = new ChatConversation();
+        assertThat(service.answer("Picopresso có tự đun không?", null, conversation).answer())
+            .contains("phản hồi quá lâu").doesNotContain("Kết nối đến dịch vụ AI đang gián đoạn");
         assertThat(conversation.history()).isEmpty();
     }
     @Test void unrelatedKnowledgeReplyDoesNotReceiveCatalogueDisclaimer() throws Exception {
@@ -78,6 +89,18 @@ class ChatFlexibilityTest {
         var conversation = new ChatConversation(); conversation.remember("pha máy, 2 người, 2 triệu", "máy mẫu");
         assertThat(service.answer("Picopresso có tự đun nước không?", null, conversation).answer())
             .isEqualTo("Picopresso không tự đun nước.");
+    }
+
+    @Test void completeMachineAdviceKeepsUnverifiedSpecificationWarning() throws Exception {
+        var mapper = new ObjectMapper();
+        var fixture = mapper.readTree(java.nio.file.Path.of("evaluation/chatbot/v2/fixtures.json").toFile());
+        var gemini = mock(GeminiClient.class); when(gemini.ready()).thenReturn(true);
+        var data = ChatbotEvaluationV2IT.backend(fixture, "public").data();
+        var service = new ChatService(new KnowledgeBase(mapper), gemini, data);
+        var reply = service.answer("Tư vấn máy pha cho 2 người, ngân sách 2 triệu đồng.", null);
+        assertThat(reply.status()).isEqualTo("INSUFFICIENT");
+        assertThat(reply.answer()).contains("650.000", "2.500.000", "Chưa có thông số xác nhận");
+        verify(gemini, never()).answer(anyString(), anyList());
     }
 
 }
