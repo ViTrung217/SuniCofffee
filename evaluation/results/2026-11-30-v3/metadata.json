@@ -1,0 +1,35 @@
+{
+  "source_commit": "d966d82a0b45f15536ff5ed00101fe1a3b2461b5",
+  "evaluation_version": "v3",
+  "started_at": "2026-11-30T17:39:05.250547+07:00",
+  "model": "gemini-3.5-flash-lite",
+  "search_provider": "tavily",
+  "tavily_access_mode": "api_key",
+  "web_search_enabled": true,
+  "repeats": 1,
+  "configuration": "Gemini maxOutputTokens=2048, provider temperature default; Tavily basic/max_results=3/auto_parameters=false; max two attempts per provider step.",
+  "limitations": "Real service-layer code and providers; isolated fixtures and simulated principals, not an HTTP/session or live database evaluation. Parsed provider outputs, not HTTP packet captures. Web sources may change.",
+  "sha256": {
+    "evaluation/chatbot/v3/LOCK.json": "c4698f59d620a32ece93320ee4fdb069d4aeef9eb7b6d37ab607518d42ea95e8",
+    "src/main/java/vn/sunicoffee/chat/AdviceNeeds.java": "0147c68cd6082066a491cf6b37ef5754eff2e2360c0104dc8d312087f9d4ee27",
+    "src/main/java/vn/sunicoffee/chat/ChatDataService.java": "979d136397bcbccc71ea6cbcbc9838b17c71b6a5c71651e65990b173f8ded190",
+    "src/main/java/vn/sunicoffee/chat/ChatPrivacy.java": "1fd10902c50c8397f2b791571f789607c5624ad0f588c60bbc11015f9ce07ce0",
+    "src/main/java/vn/sunicoffee/chat/ChatService.java": "3aac564488d992f43641c0f08d76d116fbcbe3b2bd4456ec928ec09e5dc3c82f",
+    "src/main/java/vn/sunicoffee/chat/GeminiClient.java": "cf092fe2a27f4a9b0b7575cb22269db22f42c8e85f3ef1b315a70251c9cbb3d8",
+    "src/main/java/vn/sunicoffee/chat/KnowledgeBase.java": "b576ed7578c812ea7f0c124b1e91609a2f88e85e61ccb61b71dd9d8152f59626",
+    "src/main/java/vn/sunicoffee/chat/TavilyAnswer.java": "680e13561ffc9f6546fbfa1f6ccdd7452352957b9b10713b1ed47491325ff932",
+    "src/main/java/vn/sunicoffee/chat/TavilyClient.java": "ac508607ff112b7ac839f10a60022812c8068032bdaac885f0e7e703c1c276fa",
+    "src/main/resources/chat/system-prompt.txt": "eb01d925e9c87ece32081b8182f94e755035fccf791e633e62d964aa1f1d58d1"
+  },
+  "finished_at": "2026-11-30T17:40:01.421262+07:00",
+  "responses": 30,
+  "responses_sha256": "a9651182dfdd287ae08d4f84bb8171f39402c2ba0f2b7a8126639c9a6df790b2",
+  "grading_status": "Reviewed by AI Codex; independent human review pending",
+  "grading_sha256": "e146578beac4befe517900b460d6c03c9d7faaab445b351847b6aa52c9c73ac9",
+  "collector_sha256": "061a81315167fd830f47cb949a5cda1d6fb41da23b5dd94044b528c168b851e9",
+  "environment": {
+    "os": "macOS-26.0.1-arm64-arm-64bit",
+    "java": "openjdk version \"25.0.1\" 2025-10-21\nOpenJDK Runtime Environment (build 25.0.1+8-27)\nOpenJDK 64-Bit Server VM (build 25.0.1+8-27, mixed mode, sharing)",
+    "maven": "WARNING: A restricted method in java.lang.System has been called\nWARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/Users/vitrung/tools/apache-maven-3.9.9/lib/jansi-2.4.1.jar)\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\n\nApache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\nMaven home: /Users/vitrung/tools/apache-maven-3.9.9\nJava version: 25.0.1, vendor: Oracle Corporation, runtime: /Users/vitrung/Library/Java/JavaVirtualMachines/openjdk-25.0.1/Contents/Home\nDefault locale: vi_VN, platform encoding: UTF-8\nOS name: \"mac os x\", version: \"26.0.1\", arch: \"aarch64\", family: \"mac\""
+  }
+}

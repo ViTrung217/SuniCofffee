@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-30T17:40:14.184300+07:00",
+  "base_url": "http://127.0.0.1:8080",
+  "readiness": {
+    "status": "UP"
+  },
+  "scope": "Real Docker application, HTTP session and CSRF; anonymous public questions only.",
+  "responses": [
+    {
+      "question": "Why does coffee bloom when brewing pour over?",
+      "http_status": 200,
+      "elapsed_ms": 7814,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Tham khảo từ web:\nThe coffee bloom is the initial stage of brewing where hot water meets fresh grounds and allows trapped carbon dioxide, a byproduct of roasting, to escape. [T1][T2][T3]\nReleasing this gas helps the main pour saturate the coffee bed evenly instead of being pushed around by escaping gas and creating unpredictable channels. [T1][T3]\nProper blooming prevents uneven extraction, avoiding the under-extraction and over-extraction that can lead to a sour or unbalanced cup. [T1][T2]",
+        "sources": [
+          {
+            "id": "T1",
+            "title": "[T1] The Bloom: Why You Wet Your Coffee Before Brewing",
+            "url": "https://podiumcoffeeclub.com/blogs/blog/coffee-bloom"
+          },
+          {
+            "id": "T2",
+            "title": "[T2] The Role of Coffee Bloom in Pour-Over Brewing - Kitchables",
+            "url": "https://kitchables.com/2026/03/11/the-role-of-coffee-bloom-in-pour-over-brewing"
+          },
+          {
+            "id": "T3",
+            "title": "[T3] Pour Over Bloom: What Bubbles Reveal About Roast Date and Taste – East View Coffee Company",
+            "url": "https://eastviewcoffee.com/blogs/east-view-coffee-blog/coffee-bloom-meaning"
+          }
+        ],
+        "searchSuggestionsHtml": null
+      }
+    }
+  ],
+  "source_commit": "d966d82a0b45f15536ff5ed00101fe1a3b2461b5",
+  "model": "gemini-3.5-flash-lite",
+  "search_provider": "tavily"
+}

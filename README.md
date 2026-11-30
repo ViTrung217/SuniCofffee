@@ -52,13 +52,15 @@ curl --fail http://127.0.0.1:8080/actuator/health/readiness
 
 Kiểm thử mặc định dùng H2 bộ nhớ riêng. CI chạy lại với MySQL riêng. Không trỏ kiểm thử vào dữ liệu cần giữ: kiểm thử làm trống bảng nghiệp vụ. Bằng chứng gần nhất và các mốc cần giữ được tổng hợp tại [docs/verification](docs/verification/README.md).
 
-Bộ [30 câu v2 — bảng đã chấm và log ngày 30/11/2026](evaluation/results/2026-11-30-v2/BANG-DANH-GIA.md) phục vụ hạn nộp **06/12/2026**: mỗi câu một lượt, đủ câu hỏi, đáp án mong đợi, trả lời thực tế, đúng/sai, có trích nguồn và faithful. Kết quả **22/30 đúng**; 5 câu lỗi nhà cung cấp vẫn tính trong mẫu số. Mã dịch vụ thật và Gemini thật chạy với dữ liệu kiểm thử độc lập, tắt tìm kiếm web. Chấm có hỗ trợ AI, chưa có chấm độc lập. [Excel](outputs/chatbot-v2-20261130/bang-danh-gia-chatbot-v2.xlsx), [log thô](evaluation/results/2026-11-30-v2/responses.json), [quy trình v2](evaluation/chatbot/v2/PROTOCOL.md).
+Bản mới nhất cho hạn **06/12/2026**: [bảng 30 câu v3](evaluation/results/2026-11-30-v3/BANG-DANH-GIA.md), [Excel v3](outputs/chatbot-v3-20261130/bang-danh-gia-chatbot-v3.xlsx), [log thô v3](evaluation/results/2026-11-30-v3/responses.json). Gemini 3.5 Flash-Lite + Tavily bằng API key; mỗi câu một lượt. Kết quả **23/30 đúng**, 15 câu có nguồn; faithful Có 26, Không 0, Không áp dụng 4. Có 4 câu lỗi Gemini, 1 câu không tìm đủ nguồn và 2 câu thiếu ý. Bốn lượt Tavily đều trả kết quả nhưng nhóm bắt buộc tra web chỉ **2/4 đúng**. Dữ liệu sản phẩm/đơn là fixture; chấm bởi AI Codex, chưa có chấm độc lập. Xem [hướng dẫn demo](docs/27-demo-chatbot-v3.md).
+
+Bộ [v2 ngày 30/11/2026](evaluation/results/2026-11-30-v2/BANG-DANH-GIA.md) giữ nguyên để đối chiếu: **22/30 đúng**, 5 lỗi nhà cung cấp, tắt tìm kiếm web. [Excel v2](outputs/chatbot-v2-20261130/bang-danh-gia-chatbot-v2.xlsx), [log v2](evaluation/results/2026-11-30-v2/responses.json). Không so trực tiếp tỷ lệ v2/v3 vì bốn câu đã thay đổi.
 
 Bộ [30 câu v1](evaluation/chatbot/v1/QUESTIONS.md) được khóa trước khi code chatbot, gồm 8 tư vấn sản phẩm, 8 pha chế, 9 đơn hàng/xác thực và 5 ngoài phạm vi. V1 và kết quả cũ giữ nguyên; không so trực tiếp tỷ lệ với v2 vì câu hỏi và số lượt khác nhau. Các bộ thu thập gọi Gemini là bước **chủ động riêng**, không tự phát sinh phí khi `mvn verify`; xem [hướng dẫn chạy/chấm](docs/13-phat-hanh-va-ban-giao.md#đánh-giá-chatbot-có-thể-chạy-lại).
 
 ## Tài liệu bàn giao
 
-- [Bảng và log 30 câu chatbot v2 — hạn 06/12/2026](evaluation/results/2026-11-30-v2/BANG-DANH-GIA.md)
+- [Bảng và log 30 câu chatbot v3 — hạn 06/12/2026](evaluation/results/2026-11-30-v3/BANG-DANH-GIA.md)
 - [Báo cáo cập nhật tiến độ — 29/11/2026, hạn 05/12](docs/26-cap-nhat-tien-do-20261129.md)
 - [Báo cáo tổng kết dự án — 28/10/2026](docs/24-bao-cao-tong-ket-du-an.md)
 - [Phát hành local, khởi động và tài khoản mới](docs/13-phat-hanh-va-ban-giao.md)

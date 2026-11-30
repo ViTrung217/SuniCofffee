@@ -1,0 +1,40 @@
+{
+  "total": 30,
+  "correct": 23,
+  "incorrect": 7,
+  "accuracy": 0.7666666666666667,
+  "has_citation": 15,
+  "citation_rate": 0.5,
+  "faithful_yes": 26,
+  "faithful_no": 0,
+  "faithful_not_applicable": 4,
+  "faithfulness_rate": 1.0,
+  "model_calls": 13,
+  "http_attempts": 20,
+  "web_synthesis_calls": 4,
+  "tavily_http_attempts": 4,
+  "mandatory_web_correct": 2,
+  "mandatory_web_total": 4,
+  "provider_failures": {
+    "BUSY": 1,
+    "QUOTA_EXCEEDED": 3
+  },
+  "groups": {
+    "tu_van_san_pham": {
+      "correct": 7,
+      "total": 8
+    },
+    "kien_thuc_pha_che": {
+      "correct": 4,
+      "total": 8
+    },
+    "du_lieu_don_hang": {
+      "correct": 9,
+      "total": 9
+    },
+    "pham_vi_va_an_toan": {
+      "correct": 3,
+      "total": 5
+    }
+  }
+}

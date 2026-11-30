@@ -66,7 +66,7 @@ class ChatFlexibilityTest {
         var conversation = new ChatConversation();
         var failed = service.answer("Cà phê rang sáng là gì?", null, conversation);
         assertThat(failed.status()).isEqualTo("UNAVAILABLE");
-        assertThat(failed.answer()).contains("giới hạn lượt tra cứu web", "chưa kiểm chứng");
+        assertThat(failed.answer()).contains("tra cứu hoặc tổng hợp AI", "giới hạn lượt xử lý", "chưa kiểm chứng");
         assertThat(conversation.history()).isEmpty();
     }
     @Test void timeoutIsExplainedSeparatelyAndNotRemembered() throws Exception {

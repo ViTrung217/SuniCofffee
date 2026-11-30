@@ -1,0 +1,19 @@
+{
+  "v3_response_sha256": "a9651182dfdd287ae08d4f84bb8171f39402c2ba0f2b7a8126639c9a6df790b2",
+  "workbook_sha256": "22063c75aa191480062378842f75eb7b5ccff126d04f19d0e3328daef2078ef6",
+  "workbook_matches_all_30_responses": true,
+  "secret_scan_passed": true,
+  "manual_visual_review": "top, middle, web, orders, bottom and sources inspected",
+  "post_collection_change": "Only quota wording in ChatService and its expected message assertion; no response replacement",
+  "message_regression_tests": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checked_at": "2026-11-30T17:44:47.513240+07:00",
+  "final_readiness": {
+    "status": "UP"
+  },
+  "final_jar_sha256": "9c42d1fa200a314dee82518d3ecff065d5b7a2e228b98894119c53e23b1d94b4"
+}

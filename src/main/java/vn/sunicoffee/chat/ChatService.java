@@ -100,7 +100,7 @@ public class ChatService {
                     return researched;
                 } catch (GeminiClient.Unavailable ex) {
                     String reason = switch (ex.failure()) {
-                        case QUOTA_EXCEEDED -> "Dịch vụ tìm kiếm đang hết hạn mức hoặc giới hạn lượt tra cứu web.";
+                        case QUOTA_EXCEEDED -> "Dịch vụ tra cứu hoặc tổng hợp AI đang hết hạn mức hoặc giới hạn lượt xử lý.";
                         case NOT_CONFIGURED, KEY_REJECTED, INVALID_REQUEST, MODEL_UNAVAILABLE -> "Dịch vụ tra cứu web chưa được cấu hình hợp lệ.";
                         case TIMEOUT -> "Dịch vụ tra cứu web phản hồi quá lâu.";
                         case BUSY -> "Dịch vụ tra cứu web đang bận.";
