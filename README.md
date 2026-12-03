@@ -45,6 +45,8 @@ QR SePay đã có mã tích hợp, cần cấu hình tài khoản và kiểm ch�
 
 ## Kiểm thử và đánh giá
 
+[Bảng đối chiếu đề cương và tiêu chí p95 trước lượt chốt](docs/32-doi-chieu-de-cuong-va-p95.md): ngưỡng sinh viên lựa chọn, limiter đăng nhập 20/phút/IP; không áp ngược vào kết quả tham chiếu 03/12.
+
 **Bàn giao tái lập 04/12/2026:** xem [hướng dẫn lấy đúng commit và chạy lại](docs/31-tai-lap-ban-ban-giao-20261204.md). Có mã kiểm thử, dữ liệu tổng hợp, log gốc và lệnh tái lập; không cần bí mật của sinh viên cho kiểm thử offline/MySQL.
 
 

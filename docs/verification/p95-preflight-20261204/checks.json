@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-04",
+  "scope": "Only offline grading, limiter unit tests and compilation before the official run; no performance acceptance samples collected.",
+  "grader_rules": "PASS",
+  "dirty_tree_guard": "PASS",
+  "login_throttle_test": {
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "application_code_changed": false
+}

@@ -43,6 +43,8 @@ jobs:
         run: node scripts/test-payment-lifecycle.mjs
       - name: Verify storefront motion lifecycle
         run: node scripts/test-storefront-lifecycle.mjs
+      - name: Verify p95 grading rules
+        run: python3 scripts/test-p95-report.py
       - name: Verify H2
         id: h2
         if: matrix.database == 'h2'
