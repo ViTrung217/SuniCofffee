@@ -1,0 +1,9 @@
+# Preserve byte hashes for frozen evaluation inputs and recorded evidence.
+evaluation/** -text
+data/knowledge/** -text
+docs/verification/** -text
+# Raw Maven output and patch context contain intentional trailing spaces.
+*.patch -whitespace
+**/collector.txt -whitespace
+docs/verification/defense-20261203/*-maven.log -whitespace
+docs/verification/handoff-20261204/*-maven.txt -whitespace

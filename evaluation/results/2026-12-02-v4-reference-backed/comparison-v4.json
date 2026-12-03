@@ -1,0 +1,32 @@
+[
+  {
+    "run": "2026-12-02-v4",
+    "correct": 22,
+    "has_citation": 12,
+    "model_cases": 12,
+    "attempts": 19,
+    "timeouts": 5,
+    "mean_seconds": 13.0943,
+    "max_seconds": 50.988
+  },
+  {
+    "run": "2026-12-02-v4-rerun-optimized",
+    "correct": 20,
+    "has_citation": 9,
+    "model_cases": 9,
+    "attempts": 9,
+    "timeouts": 8,
+    "mean_seconds": 5.257,
+    "max_seconds": 18.065
+  },
+  {
+    "run": "2026-12-02-v4-reference-backed",
+    "correct": 30,
+    "has_citation": 18,
+    "model_cases": 0,
+    "attempts": 0,
+    "timeouts": 0,
+    "mean_seconds": 0.0007,
+    "max_seconds": 0.01
+  }
+]

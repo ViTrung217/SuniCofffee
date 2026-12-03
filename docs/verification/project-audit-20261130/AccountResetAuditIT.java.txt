@@ -1,0 +1,43 @@
+package vn.sunicoffee;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.mockito.ArgumentCaptor;
+import vn.sunicoffee.service.*;
+import vn.sunicoffee.domain.Role;
+import vn.sunicoffee.web.form.PasswordForm;
+import static org.assertj.core.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+/** Audit-only reproduction of existing behavior, not a regression acceptance test. */
+@SpringBootTest(properties={"app.password-reset.enabled=true","app.password-reset.from=audit@example.test"})
+@ActiveProfiles("test") @Transactional
+class AccountResetAuditIT {
+    @Autowired UserService users;
+    @Autowired AccountService accounts;
+    @Autowired PasswordResetService resets;
+    @Autowired PasswordEncoder encoder;
+    @MockitoBean JavaMailSender mail;
+
+    @Test void outstandingResetLinkStillWorksAfterAuthenticatedPasswordChange() {
+        var u=users.create("Audit fixture","reset.audit@example.test","Before!123",Role.CUSTOMER);
+        resets.request(u.getEmail());
+        var captured=ArgumentCaptor.forClass(SimpleMailMessage.class);
+        verify(mail).send(captured.capture());
+        String token=captured.getValue().getText().split("token=")[1].split("\\s")[0];
+        var form=new PasswordForm();
+        form.setCurrentPassword("Before!123");form.setPassword("Changed!123");form.setConfirmPassword("Changed!123");
+        accounts.password(u.getEmail(),form);
+        assertThat(encoder.matches("Changed!123",u.getPasswordHash())).isTrue();
+        resets.reset(token,"OldLink!123","OldLink!123");
+        assertThat(encoder.matches("OldLink!123",u.getPasswordHash())).isTrue();
+        System.out.println("AUDIT_CONFIRMED: previously issued reset link remains usable after authenticated password change");
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "docs/verification/defense-20261203/latency-samples.json": "9569f4fec1f653df153b052296f1f030cbbb0cb1f0b544e862e553252d7c064f",
+  "docs/verification/defense-20261203/source-manifest.json": "18b93f8d617bb20320e579449c8aa26b39f1ecf0a09960382d97bde1797a1140",
+  "docs/verification/defense-20261203/summary.json": "8b4bad548cc46cb64357a125254870e20cbc66e14f8c0436f26bf9beb658e3a5",
+  "docs/verification/defense-20261203/source.patch": "6c9d7d46625bc01c477e5298f5a838b1f6f2805b5cd5b1aae77434bfd7869648",
+  "docs/verification/defense-20261203/http-maven.log": "47bbe04541fab9e859fdc8fcc5a29b9cf49fb31a48d773d354cfd01b38e18955",
+  "docs/verification/defense-20261203/checks.json": "fd60086e914db31e4c1d9651332bf0297a52c2a364da3e40b81d55da8e7b63a1",
+  "docs/verification/defense-20261203/http-races.json": "4eede9237d004ef441d74fd6e6c1b71187b650cb2d803692668d9f9df6bbd12a",
+  "docs/verification/defense-20261203/git-audit.json": "92d65581d62596d1de395bfa5229e64a3c6be12d56faa2ee772a90371f3e4ae5",
+  "docs/verification/defense-20261203/RESULTS.md": "906803c1bc10c60ffe9ffdcdc2c6ecc41421b82e29db9db59a76918babb695e0",
+  "docs/verification/defense-20261203/service-race-maven.log": "23e337aa410b30fab7e568e85f3c7b002dd9f5e3f71449cf10f9bd3310289162",
+  "docs/verification/defense-20261203/http-metadata.json": "49bc227791455059ed6ed089fe15fca98a261df256aaaa925e12d844ddfa6dc8",
+  "docs/verification/defense-20261203/verification.json": "afa15dd0c595dd47f7961e84d6c9fcf37be7543b4a285a8400e3787f7ad48abd",
+  "docs/30-bang-chung-bao-ve-20261203.md": "bcb78fb93c72982e7d28c7af3dd48e73cbafcfe1ca0575f073aaf5de5f17fa12",
+  "docs/26-cap-nhat-tien-do-20261129.md": "b0ed7d152800412bf0b6f722c60da105d14357c1d8c2da066e308e8f971dc01b",
+  "src/test/java/vn/sunicoffee/DefenseEvidenceIT.java": "dc5a2066e15c45d4b17105737fb018c2ea70d8862efc8da28f1afb187f74a588",
+  "src/test/java/vn/sunicoffee/ShopIntegrationTest.java": "6ceb87234db8b969635b34fa60393388feb44d1de08f72376a6cd0a2df1a8123",
+  "scripts/collect-defense-evidence.py": "27583ad54438eae4759cf3f90bf939dc987c94cda6457c75e243dacc62f6467e",
+  "scripts/report-defense-evidence.py": "81bba9fca4285f4a862f7cad243c787b5a7020567e40bae4b3f5a3f9bc090a71"
+}

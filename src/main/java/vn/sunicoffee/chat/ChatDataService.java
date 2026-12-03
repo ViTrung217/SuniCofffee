@@ -23,24 +23,35 @@ public class ChatDataService {
     private static String money(java.math.BigDecimal value) {
         return NumberFormat.getIntegerInstance(Locale.forLanguageTag("vi-VN")).format(value) + " VND";
     }
-    public record AdviceContext(List<KnowledgeBase.Entry> entries, Map<String, ChatReply.Citation> citations, boolean demonstration, ChatReply demoMachineReply) {}
+    public record AdviceContext(List<KnowledgeBase.Entry> entries, Map<String, ChatReply.Citation> citations, boolean demonstration,
+                               ChatReply demoMachineReply, Map<String, String> offers) {
+        public AdviceContext(List<KnowledgeBase.Entry> entries, Map<String, ChatReply.Citation> citations, boolean demonstration, ChatReply demoMachineReply) {
+            this(entries, citations, demonstration, demoMachineReply, Map.of());
+        }
+    }
     public AdviceContext adviceContext(AdviceNeeds needs) {
+        return adviceContext(needs, new ShoppingNeeds(ShoppingNeeds.Kind.ANY, needs.budgetVnd(), false, true, false));
+    }
+    public AdviceContext adviceContext(AdviceNeeds needs, ShoppingNeeds shopping) {
         var budget = needs.budgetVnd();
         var entries = new ArrayList<KnowledgeBase.Entry>();
         var citations = new LinkedHashMap<String, ChatReply.Citation>();
-        var page = products.search("", null, false, PageRequest.of(0, 40));
-        for (var p : page.getContent()) {
+        var offers = new LinkedHashMap<String, String>();
+        var page = products.search("", null, false, PageRequest.of(0, 200));
+        for (var p : page.getContent().stream().filter(shopping::matchesType).sorted(Comparator.comparing(vn.sunicoffee.domain.Product::getPrice)).toList()) {
             String id = "STORE" + p.getId();
-            String content = "Dữ liệu cửa hàng hiện tại. "
+            String content = "Dữ liệu cửa hàng hiện tại. " + (p.isSampleCatalogItem() ? "Sản phẩm minh họa, chưa xác minh thông số thực tế. " : "")
                 + "SKU: " + p.getSku() + ". Danh mục: " + p.getCategory().getName()
                 + ". Giá: " + money(p.getPrice()) + "/" + p.getSalesUnit() + ". Tồn: " + p.getStock()
-                + ". Mô tả: " + p.getDescription()
+                + ". Mô tả: " + (p.getDescription() == null ? "" : p.getDescription().substring(0, Math.min(400, p.getDescription().length())))
                 + ". Chưa có thông số ngoài mô tả. Không suy đoán tương thích Arabica, công suất hoặc chất lượng espresso từ tên sản phẩm."
                 + (budget != null && p.getPrice().compareTo(budget) > 0 ? " VƯỢT NGÂN SÁCH khách đã nêu " + money(p.getPrice().subtract(budget)) + "; không được giới thiệu như lựa chọn trong ngân sách." : "")
                 + (p.getStock() <= 0 ? " HẾT HÀNG; không đề xuất khách mua ngay." : "")
                 + (page.hasNext() ? " Đây chỉ là một phần danh mục." : "");
             entries.add(new KnowledgeBase.Entry(id, p.getName(), content, List.of(id), "Danh mục công khai tại thời điểm hỏi"));
             citations.put(id, new ChatReply.Citation(id, p.getName(), "/products/" + p.getId()));
+            if (shopping.accepts(p))
+                offers.put(id, "• " + p.getName() + " (" + p.getSku() + ") — " + money(p.getPrice()) + "/" + p.getSalesUnit() + "; tồn " + p.getStock() + ".");
         }
         boolean demonstration = environment.matchesProfiles("demo") || page.getContent().stream().anyMatch(vn.sunicoffee.domain.Product::isSampleCatalogItem);
         ChatReply demoReply = null;
@@ -51,7 +62,7 @@ public class ChatDataService {
             var answer = new StringBuilder("Bạn cần máy pha cho " + needs.people() + " người, ngân sách " + money(budget)
                 + (needs.beans().isBlank() ? "" : ", dùng hạt " + needs.beans()) + ".\nCác lựa chọn trong danh mục hiện tại:\n");
             var refs = new ArrayList<ChatReply.Citation>();
-            var affordable = machines.stream().filter(p -> p.getStock() > 0 && p.getPrice().compareTo(budget) <= 0)
+            var affordable = machines.stream().filter(shopping::accepts)
                 .sorted(Comparator.comparing(vn.sunicoffee.domain.Product::getPrice)).limit(2).toList();
             for (var p : affordable) {
                 answer.append("• ").append(p.getName()).append(": ").append(money(p.getPrice())).append(", còn hàng.\n");
@@ -69,7 +80,25 @@ public class ChatDataService {
                 .append(". Máy cầm tay không mặc nhiên là máy điện để bàn; các mẫu trên chỉ để tham khảo, chưa đủ căn cứ chốt mua.");
             demoReply = new ChatReply("INSUFFICIENT", answer.toString(), List.copyOf(refs));
         }
-        return new AdviceContext(List.copyOf(entries), Map.copyOf(citations), demonstration, demoReply);
+        return new AdviceContext(entries.stream().filter(e -> offers.containsKey(e.id())).limit(6).toList(), Map.copyOf(citations), demonstration, demoReply, Map.copyOf(offers));
+    }
+    /** Current public catalogue, never cached. Bound scan and disclose incomplete results. */
+    ChatReply shopping(ShoppingNeeds needs) {
+        var page = products.search("", null, false, PageRequest.of(0, 200));
+        var matches = page.getContent().stream().filter(needs::accepts)
+            .sorted(Comparator.comparing(vn.sunicoffee.domain.Product::getPrice)).limit(3).toList();
+        String scope = page.hasNext() ? "trong phần danh mục đã tra" : "trong danh mục hiện tại";
+        if (page.isEmpty()) return ChatReply.of("INSUFFICIENT", "Chưa có dữ liệu danh mục để xác nhận sản phẩm phù hợp.");
+        String type = needs.kind() == ShoppingNeeds.Kind.COFFEE ? "cà phê" : "sản phẩm";
+        String budget = needs.budget() == null ? "" : (needs.exclusive() ? " dưới " : " không quá ") + money(needs.budget());
+        if (matches.isEmpty()) return ChatReply.of("INSUFFICIENT", "Chưa tìm thấy " + type + " còn hàng" + budget + " " + scope
+            + ". Bạn muốn điều chỉnh ngân sách hoặc xem thêm danh mục không?");
+        var live = productReply(matches);
+        String answer = "Các lựa chọn " + type + " còn hàng" + budget + " " + scope + ":\n" + live.answer();
+        if (needs.tasteRequested()) answer += "\nĐây là kết quả lọc loại sản phẩm, giá và tồn kho; chưa đủ dữ liệu xác nhận hương vị hoặc loại hạt đúng sở thích. Bạn cần xem mô tả và hỏi nhân viên trước khi chọn.";
+        if (matches.stream().anyMatch(vn.sunicoffee.domain.Product::isSampleCatalogItem))
+            answer += "\nDanh mục có sản phẩm minh họa; chưa xác minh thông số hàng hóa thực tế.";
+        return new ChatReply("CATALOG", answer, live.sources());
     }
     public ChatReply order(long id, String email) {
         if (email == null || users.findByEmail(email).filter(u -> u.isEnabled()).isEmpty()) {
@@ -93,6 +122,17 @@ public class ChatDataService {
         if (o.getStatus() == OrderStatus.PENDING && o.getReceivedAmount().signum()==0) answer.append("Đơn còn đủ điều kiện tự hủy trong Đơn của tôi. Chatbot chưa thực hiện hủy đơn.");
         else answer.append("Khách chỉ tự hủy khi đơn còn chờ xác nhận và chưa ghi nhận tiền chuyển khoản. Nếu đã chuyển tiền, hãy liên hệ cửa hàng. Chatbot chỉ tra cứu, không sửa đơn.");
         return new ChatReply("ORDER", answer.toString(), List.of(new ChatReply.Citation("ORDER", "Chi tiết đơn SUNI-" + o.getId(), "/orders/" + o.getId())));
+    }
+    /** No structured, verified specifications currently exist for store SKUs. Never inherit a brand's specs. */
+    public ChatReply specification(String question) {
+        var code = Pattern.compile("(?i)\\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\\b").matcher(question);
+        if (!code.find()) return ChatReply.of("INSUFFICIENT", "Bạn hãy cung cấp mã SKU để kiểm tra thông tin sản phẩm.");
+        var found = products.findBySku(code.group().toUpperCase(Locale.ROOT)).filter(p -> p.isActive());
+        if (found.isEmpty()) return ChatReply.of("INSUFFICIENT", "Không tìm thấy mã SKU đang bán trong danh mục hiện tại.");
+        var product = found.get();
+        return new ChatReply("INSUFFICIENT", product.getName() + " (" + product.getSku()
+            + ") có trong danh mục. Chưa có trường thông số đã xác minh để khẳng định dung tích, công suất hoặc tính tương thích được hỏi. Không đồng nhất sản phẩm này với sản phẩm hãng chỉ từ tên hoặc hình ảnh. Vui lòng kiểm tra mô tả và xác nhận với cửa hàng trước khi mua.",
+            List.of(new ChatReply.Citation(product.getSku(), product.getName(), "/products/" + product.getId())));
     }
     public ChatReply catalog(String question) {
         String normalized = KnowledgeBase.normalize(question);

@@ -1,0 +1,42 @@
+{
+  "service-race": {
+    "exit_code": 0,
+    "started_or_finished_at": "2026-12-03T01:31:49.179885+07:00",
+    "database": "sunicoffee_defense_20261203013139_race",
+    "junit": {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.087"
+    },
+    "testcases": [
+      {
+        "name": "concurrentCheckoutsCannotOversellLastItem",
+        "classname": "vn.sunicoffee.ShopIntegrationTest",
+        "time": "0.61"
+      }
+    ]
+  },
+  "http": {
+    "exit_code": 0,
+    "started_or_finished_at": "2026-12-03T01:32:03.421754+07:00",
+    "database": "sunicoffee_defense_20261203013139",
+    "junit": {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "12.483"
+    },
+    "testcases": [
+      {
+        "name": "collectHttpRacesAndFiveFlows",
+        "classname": "vn.sunicoffee.DefenseEvidenceIT",
+        "time": "9.158"
+      }
+    ]
+  },
+  "source_unchanged": true,
+  "database_password_absent": true
+}

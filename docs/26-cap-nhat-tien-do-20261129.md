@@ -10,7 +10,8 @@
 | URL clone | `https://github.com/ViTrung217/SuniCofffee.git` |
 | Nhánh | `main` |
 | Commit nền ngày 28/10 | `74c27bb1a102e18d635c2612adf7b500454bce29` |
-| Mốc bản cập nhật này | Tag Git **`progress-2026-11-29`**; dùng `git rev-parse progress-2026-11-29^{commit}` để lấy commit đầy đủ |
+| Mốc bản cập nhật này | Tag **`progress-2026-11-29`** → commit **`8edef4adf27b817297780141479ff2df4490e99a`** |
+| Bản tài liệu sau dọn dẹp 29/11 | Commit **`308dbe2b24c0412d84a4d426b5be7651c3834214`**; khác mốc kiểm chứng chức năng ở trên |
 | Phiên bản ứng dụng / schema | SuniCoffee `1.0.0`, Flyway đến **V13** |
 | Trạng thái bàn giao | Mốc kiểm chứng chức năng: tag `progress-2026-11-29`; bản tài liệu sau dọn dẹp theo nhánh `main` của repo canonical. Báo cáo chưa được gửi lên hệ thống nộp bài. |
 
@@ -104,3 +105,13 @@ git diff --stat 74c27bb..progress-2026-11-29
 Tra cứu [mã nguồn tại tag kiểm chứng](https://github.com/ViTrung217/SuniCofffee/tree/progress-2026-11-29) và [báo cáo hiện tại trên nhánh main](https://github.com/ViTrung217/SuniCofffee/blob/main/docs/26-cap-nhat-tien-do-20261129.md). Các JSON bằng chứng giữ trạng thái tại lúc đo, trước khi đồng bộ GitHub. Việc gửi báo cáo qua kênh giảng viên quy định chưa được thực hiện.
 
 Sau mốc kiểm chứng, theo yêu cầu chủ dự án, đã dọn các tệp kiểm tra trung gian, gộp hồ sơ ảnh vào `data/image-manifest.json`, rút gọn trang tình trạng và bỏ báo cáo 25 trùng nội dung. Bằng chứng cũ vẫn tra được tại commit `8edef4a`; báo cáo 25 chưa theo dõi trong Git được sao lưu riêng ở máy local trước khi bỏ. Bộ 30 câu, hai đợt chấm chatbot, mã ứng dụng và dữ liệu vận hành được giữ nguyên trong lần dọn dẹp.
+
+## Đính chính cách đọc mốc Git — 03/12/2026
+
+Tag có chú thích `progress-2026-11-29` có SHA đối tượng tag `1289ff789f846a7e3bea224a0552da1e65189fec`, trỏ tới **commit mã nguồn `8edef4adf27b817297780141479ff2df4490e99a`**. SHA tag không phải SHA commit. `74c27bb1a102e18d635c2612adf7b500454bce29` trong bảng là commit nền ngày 28/10 để so sánh, không phải đích tag.
+
+Báo cáo tiếp tục được sửa tại commit `308dbe2b24c0412d84a4d426b5be7651c3834214` lúc 23:28 ngày 29/11, sau commit kiểm chứng lúc 23:02. Thay đổi cập nhật trạng thái bàn giao và giải thích việc dọn tài liệu; `src/main` và `pom.xml` không thay đổi giữa hai mốc đó. Bởi vậy báo cáo trên `main` và báo cáo bên trong tag có nội dung khác nhau. Cách ghi trước đây dùng liên kết `main` nhưng chưa ghi rõ SHA đích tag, dễ gây nhầm mốc.
+
+Đối chiếu local/GitHub ngày 03/12 cho cùng tag object và commit đích. Đợt giải trình này không di chuyển hoặc tạo lại tag. Dùng [báo cáo cố định tại mốc kiểm chứng](https://github.com/ViTrung217/SuniCofffee/blob/8edef4adf27b817297780141479ff2df4490e99a/docs/26-cap-nhat-tien-do-20261129.md) và [báo cáo sau dọn tài liệu](https://github.com/ViTrung217/SuniCofffee/blob/308dbe2b24c0412d84a4d426b5be7651c3834214/docs/26-cap-nhat-tien-do-20261129.md) để phân biệt hai bản.
+
+Xem [giải trình và bằng chứng mới](30-bang-chung-bao-ve-20261203.md), [kết quả Git chỉ đọc](verification/defense-20261203/git-audit.json). Số liệu kiểm thử 03/12 nằm ở báo cáo riêng, không gắn lại vào tag 29/11.

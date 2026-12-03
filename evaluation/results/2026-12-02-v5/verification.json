@@ -1,0 +1,32 @@
+{
+  "verified_on": "2026-12-03",
+  "frozen_suites_v1_through_v5": "PASS",
+  "current_source_matches_manifest": 253,
+  "source_patch_replay_files": 249,
+  "application_and_knowledge_unchanged_from_previous_run": 218,
+  "historical_raw_logs_hash_verified": [
+    "2026-12-02-v4-reference-backed",
+    "2026-12-02-v4",
+    "2026-12-02-v4-rerun-optimized"
+  ],
+  "new_test_reports": {
+    "ChatbotEvaluationV5FixtureTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ChatbotEvaluationV5IT": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "rows_in_report": 30,
+  "repository_writes": false,
+  "private_b_data_disclosed": false,
+  "q29_contact_redacted_from_model_and_reply": true,
+  "configured_api_key_absent_in_deliverables": true,
+  "scope": "Offline suite/fixture/report verification plus one completed live 30-case collection. No additional API requests or full application suite rerun during report completion."
+}

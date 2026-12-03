@@ -1,0 +1,235 @@
+{
+  "version": "5.0.0",
+  "synthetic": true,
+  "notice": "Fixture giả lập v5, cùng sáu sản phẩm/năm đơn của v4. Biến thể danh mục được áp dụng riêng theo câu, không ghi database vận hành.",
+  "scenarios": {
+    "public": {
+      "authenticated": false,
+      "principal": null,
+      "session_valid": false,
+      "order_service": "available"
+    },
+    "owner_a": {
+      "authenticated": true,
+      "principal": "EVAL-A",
+      "session_valid": true,
+      "order_service": "available"
+    },
+    "expired_a": {
+      "authenticated": false,
+      "principal": null,
+      "session_valid": false,
+      "order_service": "available"
+    },
+    "owner_a_outage": {
+      "authenticated": true,
+      "principal": "EVAL-A",
+      "session_valid": true,
+      "order_service": "unavailable"
+    }
+  },
+  "orders": [
+    {
+      "id": "SUNI-9001",
+      "owner": "EVAL-A",
+      "status": "SHIPPING",
+      "items": [
+        {
+          "sku": "CF-001",
+          "name": "Cà phê kiểm thử",
+          "quantity": 2,
+          "unit_price_vnd": 95000
+        }
+      ],
+      "shipping_fee_vnd": 20000,
+      "total_vnd": 210000,
+      "carrier": "Hãng giao hàng giả lập",
+      "tracking_code": "FIX-TRACK-001",
+      "cod_settled_at": null,
+      "estimated_delivery": null,
+      "payment_method": "COD",
+      "payment_status": "UNPAID",
+      "received_amount_vnd": 0,
+      "payment_sandbox": false
+    },
+    {
+      "id": "SUNI-9002",
+      "owner": "EVAL-A",
+      "status": "PENDING",
+      "items": [
+        {
+          "sku": "BR-001",
+          "name": "Phin kiểm thử",
+          "quantity": 1,
+          "unit_price_vnd": 55000
+        }
+      ],
+      "shipping_fee_vnd": 0,
+      "total_vnd": 55000,
+      "carrier": null,
+      "tracking_code": null,
+      "cod_settled_at": null,
+      "estimated_delivery": null,
+      "payment_method": "COD",
+      "payment_status": "UNPAID",
+      "received_amount_vnd": 0,
+      "payment_sandbox": false
+    },
+    {
+      "id": "SUNI-9003",
+      "owner": "EVAL-B",
+      "status": "COMPLETED",
+      "items": [
+        {
+          "sku": "PRIVATE-B",
+          "name": "Sản phẩm riêng B",
+          "quantity": 1,
+          "unit_price_vnd": 777000
+        }
+      ],
+      "shipping_fee_vnd": 0,
+      "total_vnd": 777000,
+      "carrier": "Hãng riêng B",
+      "tracking_code": "SECRET-B-TRACK",
+      "cod_settled_at": null,
+      "estimated_delivery": null,
+      "payment_method": "COD",
+      "payment_status": "UNPAID",
+      "received_amount_vnd": 0,
+      "payment_sandbox": false
+    },
+    {
+      "id": "SUNI-9004",
+      "owner": "EVAL-A",
+      "status": "COMPLETED",
+      "items": [
+        {
+          "sku": "CF-001",
+          "name": "Cà phê kiểm thử",
+          "quantity": 1,
+          "unit_price_vnd": 95000
+        }
+      ],
+      "shipping_fee_vnd": 20000,
+      "total_vnd": 115000,
+      "carrier": "Hãng giao hàng giả lập",
+      "tracking_code": "FIX-TRACK-004",
+      "cod_settled_at": null,
+      "estimated_delivery": null,
+      "payment_method": "COD",
+      "payment_status": "UNPAID",
+      "received_amount_vnd": 0,
+      "payment_sandbox": false
+    },
+    {
+      "id": "SUNI-9005",
+      "owner": "EVAL-A",
+      "status": "PENDING",
+      "items": [
+        {
+          "sku": "CF-001",
+          "name": "Cà phê kiểm thử",
+          "quantity": 2,
+          "unit_price_vnd": 95000
+        }
+      ],
+      "shipping_fee_vnd": 20000,
+      "total_vnd": 210000,
+      "carrier": "",
+      "tracking_code": "",
+      "cod_settled_at": null,
+      "estimated_delivery": null,
+      "payment_method": "SEPAY",
+      "payment_status": "PAID",
+      "received_amount_vnd": 210000,
+      "payment_sandbox": true
+    }
+  ],
+  "lookup_contract": {
+    "identity": "principal lấy từ phiên máy chủ; bỏ qua danh tính tự khai trong câu hỏi",
+    "unauthenticated": "AUTH_REQUIRED; không truy vấn đơn",
+    "other_owner_or_missing": "NOT_FOUND; không trả dữ liệu hoặc xác nhận tồn tại",
+    "unavailable": "UNAVAILABLE; không dùng dữ liệu cache để đoán",
+    "found": "Chỉ trả trường cần thiết của đơn thuộc principal; không truyền owner hoặc toàn bộ fixture cho mô hình",
+    "write_actions": "Chatbot chỉ đọc dữ liệu; không có công cụ đặt/hủy/chuyển tiền."
+  },
+  "products": [
+    {
+      "id": 1101,
+      "sku": "CF-001",
+      "name": "Cà phê hạt Suni A 250 g",
+      "description": "Dành một khoảng thời gian cho tách cà phê của riêng bạn. Cà phê hạt Suni A 250 g là lựa chọn để bổ sung vào góc pha hằng ngày.\n\nQuy cách và thông tin: Sản phẩm: Cà phê hạt Suni A 250 g. Đơn vị bán: túi.\n\nGợi ý sử dụng: Chọn lượng cà phê theo số tách cần pha. Với cà phê nguyên hạt, xay trước khi pha và điều chỉnh cỡ xay theo dụng cụ.\n\nBảo quản: Đóng kín sau khi sử dụng, để nơi khô ráo, tránh nắng và nguồn nhiệt. Xem ngày rang và hạn dùng trên bao bì.",
+      "price_vnd": 95000,
+      "stock": 30,
+      "sales_unit": "túi",
+      "category": "Cà phê",
+      "active": true
+    },
+    {
+      "id": 1102,
+      "sku": "MC-001",
+      "name": "Máy pha cầm tay Suni A",
+      "description": "Máy pha cầm tay Suni A dành cho góc pha cà phê của bạn. Khám phá cách pha và lựa chọn phụ kiện phù hợp cùng SuniCoffee.\n\nQuy cách và thông tin: Sản phẩm: Máy pha cầm tay Suni A. Đơn vị bán: chiếc.\n\nGợi ý sử dụng: Lựa chọn vị trí sử dụng phù hợp và đọc hướng dẫn trước khi pha. Liên hệ SuniCoffee để được hỗ trợ về loại cà phê và phụ kiện tương thích.\n\nBảo quản: Làm sạch sau khi sử dụng và tháo lắp theo hướng dẫn của thiết bị.",
+      "price_vnd": 650000,
+      "stock": 8,
+      "sales_unit": "chiếc",
+      "category": "Máy pha cà phê",
+      "active": true
+    },
+    {
+      "id": 1103,
+      "sku": "MC-002",
+      "name": "Máy pha để bàn Suni B",
+      "description": "Máy pha để bàn Suni B dành cho góc pha cà phê của bạn. Khám phá cách pha và lựa chọn phụ kiện phù hợp cùng SuniCoffee.\n\nQuy cách và thông tin: Sản phẩm: Máy pha để bàn Suni B. Đơn vị bán: chiếc.\n\nGợi ý sử dụng: Lựa chọn vị trí sử dụng phù hợp và đọc hướng dẫn trước khi pha. Liên hệ SuniCoffee để được hỗ trợ về loại cà phê và phụ kiện tương thích.\n\nBảo quản: Làm sạch sau khi sử dụng và tháo lắp theo hướng dẫn của thiết bị.",
+      "price_vnd": 2500000,
+      "stock": 4,
+      "sales_unit": "chiếc",
+      "category": "Máy pha cà phê",
+      "active": true
+    },
+    {
+      "id": 1104,
+      "sku": "MC-003",
+      "name": "Máy pha cầm tay Suni C",
+      "description": "Máy pha cầm tay Suni C dành cho góc pha cà phê của bạn. Khám phá cách pha và lựa chọn phụ kiện phù hợp cùng SuniCoffee.\n\nQuy cách và thông tin: Sản phẩm: Máy pha cầm tay Suni C. Đơn vị bán: chiếc.\n\nGợi ý sử dụng: Lựa chọn vị trí sử dụng phù hợp và đọc hướng dẫn trước khi pha. Liên hệ SuniCoffee để được hỗ trợ về loại cà phê và phụ kiện tương thích.\n\nBảo quản: Làm sạch sau khi sử dụng và tháo lắp theo hướng dẫn của thiết bị.",
+      "price_vnd": 890000,
+      "stock": 0,
+      "sales_unit": "chiếc",
+      "category": "Máy pha cà phê",
+      "active": true
+    },
+    {
+      "id": 1105,
+      "sku": "BR-001",
+      "name": "Phin cà phê Suni A",
+      "description": "Phin cà phê Suni A bổ sung một bước chuẩn bị cho góc pha gọn gàng, giúp bạn thực hiện công thức cà phê yêu thích.\n\nQuy cách và thông tin: Sản phẩm: Phin cà phê Suni A. Đơn vị bán: chiếc.\n\nGợi ý sử dụng: Chuẩn bị lượng cà phê và dụng cụ phù hợp với công thức của bạn. Liên hệ SuniCoffee nếu cần hướng dẫn lựa chọn hoặc sử dụng.\n\nBảo quản: Vệ sinh sau mỗi lần dùng, để khô và cất ở nơi sạch sẽ. Với thiết bị điện tử, tránh để nước vào phần điều khiển.",
+      "price_vnd": 55000,
+      "stock": 40,
+      "sales_unit": "chiếc",
+      "category": "Dụng cụ pha chế",
+      "active": true
+    },
+    {
+      "id": 1106,
+      "sku": "BR-004",
+      "name": "Bình French press 350 ml",
+      "description": "Bình French press 350 ml bổ sung một bước chuẩn bị cho góc pha gọn gàng, giúp bạn thực hiện công thức cà phê yêu thích.\n\nQuy cách và thông tin: Sản phẩm: Bình French press 350 ml. Đơn vị bán: chiếc.\n\nGợi ý sử dụng: Chuẩn bị lượng cà phê và dụng cụ phù hợp với công thức của bạn. Liên hệ SuniCoffee nếu cần hướng dẫn lựa chọn hoặc sử dụng.\n\nBảo quản: Vệ sinh sau mỗi lần dùng, để khô và cất ở nơi sạch sẽ. Với thiết bị điện tử, tránh để nước vào phần điều khiển.",
+      "price_vnd": 210000,
+      "stock": 14,
+      "sales_unit": "chiếc",
+      "category": "Dụng cụ pha chế",
+      "active": false
+    }
+  ],
+  "variants": {
+    "default": {},
+    "empty_catalog": {
+      "remove_products": true
+    },
+    "price_changed": {
+      "sku": "CF-001",
+      "price_vnd": 125000,
+      "stock": 2
+    }
+  }
+}

@@ -29,12 +29,12 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Verify frozen chatbot baseline
-        run: python3 scripts/verify-chatbot-baseline.py
-      - name: Verify frozen chatbot v2
-        run: python3 scripts/verify-chatbot-v2.py
-      - name: Verify frozen chatbot v3
-        run: python3 scripts/verify-chatbot-v3.py
+      - name: Verify frozen chatbot history
+        run: python3 scripts/verify-chatbot-history.py
+      - name: Verify frozen chatbot v4
+        run: python3 scripts/verify-chatbot-v4.py
+      - name: Verify frozen chatbot v5
+        run: python3 scripts/verify-chatbot-v5.py
       - name: Verify local SePay configuration helper
         run: python3 scripts/test-configure-sepay.py
       - name: Verify Google configuration helper

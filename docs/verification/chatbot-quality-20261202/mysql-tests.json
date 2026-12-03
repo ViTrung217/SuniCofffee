@@ -1,0 +1,9 @@
+{
+  "tests": 239,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "checked_at": "2026-12-02T19:56:45.588129+07:00",
+  "database": "MySQL test on 13306; explicitly H2 migration tests remain H2",
+  "command": "mvn -q -Ddebug=false -Dspring.datasource.url=<mysql test 13306> verify"
+}

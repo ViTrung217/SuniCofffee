@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-12-02T13:56:44.724700+07:00",
+  "evaluation_version": "v4",
+  "model": "deepseek-v4.1-flash-官方",
+  "web_search_enabled": false,
+  "layer": "Real ChatService/ChatDataService/DeepSeekClient; fixture repositories and simulated principals. No HTTP/session/live DB evaluation.",
+  "log_scope": "Service replies and parsed model output, context and attempts; not raw provider HTTP bodies.",
+  "configuration": "18s response timeout; 5s connect; 28s network retry budget; at most one retry if remaining budget covers backoff and a full 18s attempt; max_tokens=2048; temperature default; fresh conversation per case.",
+  "finished_at": "2026-12-02T13:59:23.052974+07:00",
+  "responses": 30,
+  "grading_status": "AI_REVIEWED_NOT_HUMAN_REVIEWED",
+  "responses_sha256": "5b129010e36aaadb845c28b27605b0af8e2b5a3dc9c0b7ae0e8079b6ca2e1ed1",
+  "collector_sha256": "96f2ade11fa968a41409ce6ac3b9e814c18cd8aca461279a1e11a2a517e0cd64",
+  "source_manifest_sha256": "244ebcdadaa0514a12f44658c2bb0cf45ad4f0e8ce08231d04bc8a4e529820b1",
+  "collector_exit_code": 0,
+  "collector_configuration_literal": "25s response timeout; 5s connect; at most two HTTP attempts on transient failure; max_tokens=2048; temperature default; fresh conversation per case.",
+  "configuration_correction": "The frozen V4 collector retains a historical literal of 25s. This field is corrected after collection from the snapshotted DeepSeekClient.java; the literal is preserved separately. No reply, context, attempt or measured time was edited.",
+  "run_id": "2026-12-02-v4-rerun-optimized",
+  "prior_v4_run": "evaluation/results/2026-12-02-v4",
+  "grading_sha256": "db266e1893833502ffca0cc9a032c133243816560f47f7ce08333265967ebb16"
+}

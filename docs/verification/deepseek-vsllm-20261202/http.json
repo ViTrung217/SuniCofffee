@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-02T02:03:41.501139+07:00",
+  "base_url": "http://127.0.0.1:8080",
+  "readiness": "UP",
+  "chat_page": "200; VSLLM privacy notice present",
+  "cases": [
+    {
+      "case": "store_price",
+      "http": 200,
+      "expected": "CATALOG",
+      "status": "CATALOG"
+    },
+    {
+      "case": "missing_product",
+      "http": 200,
+      "expected": "INSUFFICIENT",
+      "status": "INSUFFICIENT"
+    },
+    {
+      "case": "missing_promotion",
+      "http": 200,
+      "expected": "INSUFFICIENT",
+      "status": "INSUFFICIENT"
+    },
+    {
+      "case": "external_current",
+      "http": 200,
+      "expected": "INSUFFICIENT",
+      "status": "INSUFFICIENT"
+    },
+    {
+      "case": "out_of_scope",
+      "http": 200,
+      "expected": "OUT_OF_SCOPE",
+      "status": "OUT_OF_SCOPE"
+    },
+    {
+      "case": "purchase_guidance",
+      "http": 200,
+      "expected": "ANSWER",
+      "status": "ANSWER"
+    },
+    {
+      "case": "missing_ai_key",
+      "http": 200,
+      "expected": "NOT_CONFIGURED",
+      "status": "NOT_CONFIGURED"
+    }
+  ],
+  "live_ai_called": false
+}

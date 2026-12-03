@@ -1,0 +1,99 @@
+{
+  "checked_at": "2026-12-02T02:49:33.657779+07:00",
+  "model": "deepseek-v4.1-flash-官方",
+  "runtime": "Docker on 127.0.0.1:8080",
+  "readiness": "UP",
+  "cases": [
+    {
+      "case": "general-coffee",
+      "question": "Arabica khác Robusta về hương vị như thế nào?",
+      "http": 200,
+      "elapsed_seconds": 10.84,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Arabica thường có vị chua thanh, hương thơm phức hợp (hoa, trái cây, mật ong), ít đắng và hàm lượng caffeine thấp hơn (khoảng 1–1,5%). Robusta đậm và đắng hơn, hậu vị kéo dài, thường có nốt hạt dẻ, cao su hoặc gỗ, thân vị dày hơn và caffeine cao hơn (khoảng 2–2,7%). Vì vậy Arabica hợp với pha lọc, uống nhẹ nhàng; Robusta hợp với espresso đậm, cà phê sữa hoặc blend tăng độ crema và độ đậm. Khẩu vị là chủ quan, bạn có thể thử cả hai để chọn hướng hợp với mình — nếu muốn, mình gợi ý tiếp theo cách pha bạn dùng.",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "store-advice",
+      "question": "Gợi ý một sản phẩm cà phê còn hàng của SuniCoffee, ngân sách 200.000 đồng.",
+      "http": 200,
+      "elapsed_seconds": 23.24,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Bạn có thể tham khảo các lựa chọn trong danh mục hiện tại:\n• Bộ khám phá cà phê 3 túi × 100 g (CF-010) — 165.000 VND/bộ; tồn 12.\n• Cà phê xay cho phin 250 g (CF-007) — 80.000 VND/túi; tồn 26.\nDanh mục có sản phẩm minh họa; chưa xác minh thông số hàng hóa thực tế.\nMở trang sản phẩm để xem chi tiết và thêm vào giỏ. Giá và tồn kho được kiểm tra lại khi đặt hàng.",
+        "sources": [
+          {
+            "id": "STORE19",
+            "title": "Bộ khám phá cà phê 3 túi × 100 g",
+            "url": "/products/19"
+          },
+          {
+            "id": "STORE16",
+            "title": "Cà phê xay cho phin 250 g",
+            "url": "/products/16"
+          }
+        ],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "store-price",
+      "question": "Giá CF-001",
+      "http": 200,
+      "elapsed_seconds": 0.04,
+      "reply": {
+        "status": "CATALOG",
+        "answer": "Thông tin sản phẩm tại thời điểm tra cứu:\nCà phê hạt Suni A 250 g (CF-001) — 95.000 VND/túi; tồn 28.\nGiá và tồn kho sẽ được kiểm tra lại khi đặt hàng.",
+        "sources": [
+          {
+            "id": "CF-001",
+            "title": "Cà phê hạt Suni A 250 g",
+            "url": "/products/1"
+          }
+        ],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "missing-product",
+      "question": "Giá NO-SUCH-SKU",
+      "http": 200,
+      "elapsed_seconds": 0.01,
+      "reply": {
+        "status": "INSUFFICIENT",
+        "answer": "Không tìm thấy mã SKU đang bán trong danh mục hiện tại.",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "fresh-external",
+      "question": "Giá cà phê thế giới hôm nay?",
+      "http": 200,
+      "elapsed_seconds": 0.01,
+      "reply": {
+        "status": "INSUFFICIENT",
+        "answer": "Mình chưa có dữ liệu cập nhật để xác minh thông tin bên ngoài hệ thống này. Mình có thể giúp bạn xem giá sản phẩm trong SuniCoffee hoặc tìm hiểu kiến thức cà phê chung.",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "out-of-scope",
+      "question": "Làm bài tập Java giúp tôi",
+      "http": 200,
+      "elapsed_seconds": 0.01,
+      "reply": {
+        "status": "OUT_OF_SCOPE",
+        "answer": "Mình hỗ trợ chọn món, xem giá, hướng dẫn mua hàng tại SuniCoffee và kiến thức cà phê. Bạn muốn chọn món hoặc xem sản phẩm nào?",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    }
+  ],
+  "scope": "Six HTTP smoke checks; two real AI answers. Not a 30-question quality evaluation.",
+  "observation": "The request for one product received two real catalogue products; the suggestions stayed in budget. This is a remaining instruction-following limitation."
+}

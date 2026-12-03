@@ -1,0 +1,10 @@
+{
+  "tests": 214,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "checked_at": "2026-12-02T13:19:45.756824+07:00",
+  "command": "mvn -q -Ddebug=false verify",
+  "database": "H2",
+  "test_suites": 28
+}

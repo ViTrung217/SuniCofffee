@@ -1,6 +1,6 @@
 spring:
   config:
-    import: optional:file:.runtime/mysql.properties,optional:file:.runtime/google.properties,optional:file:.runtime/chatbot.properties,optional:file:.runtime/tavily.properties,optional:file:.runtime/sepay.properties,optional:file:.runtime/mail.properties
+    import: optional:file:.runtime/mysql.properties,optional:file:.runtime/google.properties,optional:file:.runtime/sepay.properties,optional:file:.runtime/mail.properties
   datasource:
     url: ${DB_URL:jdbc:mysql://127.0.0.1:3307/sunicoffee?connectionTimeZone=Asia/Ho_Chi_Minh&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8&sslMode=DISABLED&allowPublicKeyRetrieval=true}
     username: ${DB_USERNAME:sunicoffee}

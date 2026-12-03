@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-02T22:49:56.827842+07:00",
+  "cases": 30,
+  "correct": 30,
+  "has_citation": 18,
+  "faithful_yes": 30,
+  "model_cases": 0,
+  "http_attempts": 0,
+  "known_benchmark_not_blind": true,
+  "human_reviewed": false,
+  "prior_raw_artifacts_unchanged": true,
+  "source_snapshot_unchanged": true,
+  "source_patch_applies_to_base": true,
+  "replayed_files_match": 247,
+  "jar_classes_and_supplement_match_build": true,
+  "key_absent_from_deliverables": true,
+  "relative_links_valid": true,
+  "tests_each_database": 239,
+  "separate_http_ai_statuses": [
+    "UNAVAILABLE",
+    "ANSWER"
+  ],
+  "app_readiness": {
+    "status": "UP"
+  },
+  "jar_sha256": "deaaaf784fe2d9cda9cf9aadeb577a124d663a27a3f105d26dadf0b425378ea0",
+  "running_image": "sha256:91de18bb06b555a5f5fe545d256af6a9842c476f6688cc436417f89762f7e60c",
+  "artifact_sha256": {
+    "source-manifest.json": "541832d6e28e53f5a3088b520aa5ed609b5c78a928700ea3397ae23e06fce971",
+    "grading.json": "ff8f5a63718f58ed270e3bfed367a88c5684b3a2921d7b8e3263efd3248cd2c8",
+    "collector.txt": "17ffaa43e1399f49f7ec0ac3930fb91e00904070827a1a930603f15c31837120",
+    "summary.json": "830aabdf11d9d6dfb70f85cbddda35e40e91eb5e3e22570e856f05d7bfdc9a47",
+    "SO-SANH-V3-V4.md": "e7b8445820d3d81d6463347aa42da6c5c5b9ed016b55cf44100689059f9890e3",
+    "source.patch": "e5659915c4c5d7e88f054d9f41bac3b40a9e838e243b32bbb7dfcfa1c042a99a",
+    "comparison-v4.json": "5085ee2453d049fb97262cedcdd3a59b392f417a6f032a0ba7842184dcfb10be",
+    "metadata.json": "65befea19c09c572c4fe483571c213b11e9835bef8c91331ab2a8e4dcd5410a7",
+    "reviewer-sources.json": "f5723fccf9b96634f0fc7bfd28a5f373a063996e59d3483397b1576d6094b140",
+    "BANG-DANH-GIA.md": "6dd23bb91f3ffb6882c1d56bcb03321b9f6d6dcadb2b4a1e554f6a0996b47bf7",
+    "responses.json": "80e4a347cb947f0ccd7fd812a59312cda42be8c38ba1f2fce9ca0b592cf2154f",
+    "RUN-NOTES.md": "c091f658b4f637f2a5a261aba3f71356028082a83f2ecee2bdef2de5950fdd93",
+    "SO-SANH-V4.md": "19c7f13293c046189cab7f7974e086ee15efdcec624f0b0a8d824065a2bf14c2"
+  }
+}

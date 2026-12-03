@@ -1,0 +1,63 @@
+{
+  "prior": {
+    "correct": 22,
+    "mean_seconds": 13.094,
+    "median_seconds": 0.004,
+    "max_seconds": 50.988,
+    "p95_nearest_rank_seconds": 50.673,
+    "model_cases": 12,
+    "http_attempts": 19,
+    "model_mean_seconds": 32.731,
+    "timeouts": 5,
+    "invalid_responses": 1
+  },
+  "rerun": {
+    "correct": 20,
+    "mean_seconds": 5.257,
+    "median_seconds": 0.0,
+    "max_seconds": 18.065,
+    "p95_nearest_rank_seconds": 18.019,
+    "model_cases": 9,
+    "http_attempts": 9,
+    "model_mean_seconds": 17.522,
+    "timeouts": 8,
+    "invalid_responses": 0
+  },
+  "paired_model_cases": [
+    "Q07",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16"
+  ],
+  "paired_model_mean_seconds": {
+    "prior": 30.946,
+    "rerun": 17.522
+  },
+  "wrong_cases": [
+    "Q06",
+    "Q07",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16"
+  ],
+  "improved": [
+    "Q04",
+    "Q05"
+  ],
+  "regressed": [
+    "Q09",
+    "Q13",
+    "Q15",
+    "Q16"
+  ]
+}

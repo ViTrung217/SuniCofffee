@@ -1,0 +1,110 @@
+{
+  "checked_at": "2026-12-02T22:46:24.180687+07:00",
+  "readiness": {
+    "status": "UP"
+  },
+  "scope": "Six anonymous HTTP cases on Docker; last two use real VSLLM outside the frozen 30-question evaluation. Not counted toward its score.",
+  "responses": [
+    {
+      "case": "negation",
+      "question": "Tôi không dùng máy nữa. Muốn pha phin, 3 người và 150 nghìn.",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 68,
+      "reply": {
+        "status": "CATALOG",
+        "answer": "Các lựa chọn sản phẩm còn hàng không quá 150.000 VND trong danh mục hiện tại:\nThông tin sản phẩm tại thời điểm tra cứu:\nPhin cà phê Suni A (BR-001) — 55.000 VND/chiếc; tồn 40.\nGiá và tồn kho sẽ được kiểm tra lại khi đặt hàng.\nDanh mục có sản phẩm minh họa; chưa xác minh thông số hàng hóa thực tế.",
+        "sources": [
+          {
+            "id": "BR-001",
+            "title": "Phin cà phê Suni A",
+            "url": "/products/7"
+          }
+        ],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "coffee-budget",
+      "question": "Mình thích cà phê đậm, dưới 60.000 đồng. Quán có món nào còn hàng không?",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 14,
+      "reply": {
+        "status": "INSUFFICIENT",
+        "answer": "Chưa tìm thấy cà phê còn hàng dưới 60.000 VND trong danh mục hiện tại. Bạn muốn điều chỉnh ngân sách hoặc xem thêm danh mục không?",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "recipe-reference",
+      "question": "Pha AeroPress Original với bột medium cần khuấy và chờ mấy giây?",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 7,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Thông tin từ tài liệu tham khảo:\n• Nhánh Original không có máy xay sử dụng cà phê xay medium.\n• Công thức Original nhánh medium dùng nước 85°C.\n• Đặt giấy vào nắp lọc, vặn nắp vào thân và đặt trên cốc chắc chắn.\n• Nhánh Original medium đổ nước tới vạch 4 trên thân.\n• Nhánh medium khuấy 3 giây, lắp piston, chờ 60 giây rồi ép nhẹ đều.",
+        "sources": [
+          {
+            "id": "SRC04",
+            "title": "AeroPress — How to use",
+            "url": "https://aeropress.com/pages/how-to-use"
+          }
+        ],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "water-reference",
+      "question": "Nước pha cà phê có bicarbonate thì độ chua thay đổi vì sao?",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 6,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Thông tin từ tài liệu tham khảo:\n• Khoáng hòa tan thay đổi khả năng chiết xuất của nước và có thể tương tác với các chất đã chiết xuất từ cà phê. Độ kiềm, thường liên quan bicarbonate, tạo khả năng đệm axit: trung hòa một phần axit nên ảnh hưởng độ chua cảm nhận. Độ kiềm quá cao có thể làm cà phê phẳng, mất cân bằng. Không phải càng nhiều khoáng càng ngon; cần xem cả thành phần khoáng và độ kiềm.",
+        "sources": [
+          {
+            "id": "REF-SRC-WATER",
+            "title": "SCA — Water and the Taste of Coffee (bài BRITA)",
+            "url": "https://sca.coffee/sca-news/news-from-our-partners/water-and-the-taste-of-coffee-ay9gh"
+          }
+        ],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "open-ai-extraction",
+      "question": "Vì sao espresso của tôi chảy quá nhanh và bị nhạt?",
+      "uses_model_path": true,
+      "http_status": 200,
+      "elapsed_ms": 18038,
+      "reply": {
+        "status": "UNAVAILABLE",
+        "answer": "Dịch vụ AI phản hồi quá lâu. Vui lòng thử lại sau; bạn vẫn có thể tra cứu giá, tồn kho và đơn hàng.",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "open-ai-roast",
+      "question": "Vì sao cà phê rang sáng thường có vị chua hơn rang đậm?",
+      "uses_model_path": true,
+      "http_status": 200,
+      "elapsed_ms": 9663,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Vị chua trong cà phê chủ yếu đến từ các axit hữu cơ tự nhiên trong hạt (như axit citric, malic, chlorogenic). Khi rang sáng, hạt chưa bị nhiệt phân hủy nhiều nên các axit này còn lại khá cao, đồng thời đường và hợp chất tạo vị ngọt, đắng, rang xém chưa hình thành nhiều — vì vậy vị chua nổi bật và dễ cảm nhận hơn.\n\nRang đậm hơn (nhiệt cao, thời gian dài hơn) làm phân hủy một phần axit hữu cơ, tăng phản ứng caramel hóa và tạo hợp chất đắng, khói, chocolate; kết quả là vị chua dịu lại, nhường chỗ cho vị đậm và hậu vị kéo dài. Tuy nhiên mức chua còn phụ thuộc giống cà phê, vùng trồng, sơ chế, cách pha và độ chiết xuất — rang sáng không đồng nghĩa chắc chắn chua gắt, và rang đậm vẫn có thể hơi chua nếu pha chưa đủ.",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    }
+  ],
+  "deterministic_assertions": "PASS",
+  "real_ai_statuses": [
+    "UNAVAILABLE",
+    "ANSWER"
+  ]
+}

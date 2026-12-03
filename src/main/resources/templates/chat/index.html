@@ -4,26 +4,26 @@
 <body th:classappend="${embedded} ? 'chat-embedded' : ''"><th:block th:unless="${embedded}"><header th:replace="~{fragments/layout :: header}"></header></th:block>
 <main id="main-content" class="container chat-page">
   <th:block th:unless="${embedded}"><div th:replace="~{fragments/layout :: notices}"></div></th:block>
-  <div class="chat-intro" th:unless="${embedded}"><p class="eyebrow">MỘT NGƯỜI BẠN TRÊN HÀNH TRÌNH</p><h1>Cùng bạn pha một tách ngon.</h1><p>Hỏi về hạt cà phê, hương vị, dụng cụ, cách pha hoặc đơn hàng của bạn. Những câu trả lời có căn cứ để bạn dễ kiểm tra.</p></div>
+  <div class="chat-intro" th:unless="${embedded}"><p class="eyebrow">MỘT NGƯỜI BẠN TRÊN HÀNH TRÌNH</p><h1>Cùng bạn pha một tách ngon.</h1><p>Chọn sản phẩm, xem giá, tìm hiểu cách mua hàng và kiến thức cà phê. Thông tin cửa hàng được tra từ hệ thống.</p></div>
   <div class="chat-grid">
     <aside class="chat-aside" th:unless="${embedded}"><h2>Bắt đầu từ đâu?</h2><div class="chat-suggestions">
-      <button type="button" data-question="Picopresso có tự đun nước không?">Dụng cụ khi đi xa ↗</button>
+      <button type="button" data-question="Gợi ý sản phẩm SuniCoffee cho người mới.">Chọn sản phẩm ↗</button>
       <button type="button" data-question="Hướng dẫn pha French press theo Blue Bottle.">Một công thức dễ thử ↗</button>
       <button type="button" data-question="Tôi muốn tra cứu đơn của mình.">Đơn hàng của tôi ↗</button>
     </div><p sec:authorize="isAnonymous()"><a th:href="@{/login}">Đăng nhập</a> để tra cứu đơn của chính bạn.</p>
     <p><a sec:authorize="!hasRole('ADMIN')" th:href="@{/support}" target="_top">Muốn trao đổi với nhân viên? Mở chat cửa hàng →</a><a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/support}" target="_top">Mở hộp thư khách hàng →</a></p>
     <p>Xem giá và tình trạng còn hàng trong Cửa hàng.</p>
-    <p class="chat-privacy">Câu hỏi và ngữ cảnh tư vấn được gửi tới Google Gemini khi AI bật. Không nhập mật khẩu hay thông tin cá nhân. Tra cứu đơn được xử lý tại cửa hàng.</p></aside>
+    <p class="chat-privacy">Câu hỏi và ngữ cảnh tư vấn được gửi tới dịch vụ AI qua VSLLM khi AI bật. Không nhập mật khẩu hay thông tin cá nhân. Tra cứu đơn được xử lý tại cửa hàng.</p></aside>
     <section class="chat-panel" aria-label="Trò chuyện với SuniCoffee">
       <div class="chat-panel-header" th:unless="${embedded}"><div><strong>SuniCoffee Assistant</strong><span th:text="${aiReady} ? 'AI đã được bật' : 'AI chưa được cấu hình'"></span></div><button id="chat-clear" class="secondary small" type="button">Xóa trò chuyện</button></div>
       <div th:if="${embedded}" class="chat-embedded-tools"><small th:text="${aiReady} ? 'AI đã được bật' : 'AI chưa được cấu hình'"></small><button id="chat-clear" type="button" class="link-button">Xóa trò chuyện</button></div>
       <p th:unless="${aiReady}" class="notice">Phần AI đang chờ cấu hình. Bạn vẫn có thể hỏi giá/tồn theo SKU hoặc tra cứu mã đơn SUNI sau đăng nhập.</p>
-      <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text"><article class="chat-message assistant"><strong>SuniCoffee</strong><p>Chào bạn! Mình có thể giúp bạn tìm hiểu cà phê, dụng cụ và cách pha. Bạn đang muốn tìm hiểu điều gì?</p></article></div>
+      <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text"><article class="chat-message assistant"><strong>SuniCoffee</strong><p>Chào bạn! Mình có thể giúp bạn chọn sản phẩm, xem giá, hướng dẫn mua hàng và giải đáp kiến thức cà phê. Bạn đang cần gì?</p></article></div>
       <p id="chat-status" class="chat-status" role="status"></p>
       <form id="chat-form" class="chat-form" th:action="@{/chat/messages}" method="post">
-        <label for="chat-input">Tin nhắn của bạn</label><textarea id="chat-input" name="message" rows="3" maxlength="1500" placeholder="Ví dụ: AeroPress Original dùng giấy lọc cỡ nào?" required></textarea>
+        <label for="chat-input">Tin nhắn của bạn</label><textarea id="chat-input" name="message" rows="3" maxlength="1500" placeholder="Ví dụ: Gợi ý cà phê dễ uống cho người mới" required></textarea>
         <div class="chat-form-bottom"><small>Bạn có thể hỏi tiếp trong cuộc trò chuyện này.</small><button id="chat-send" type="submit">Gửi tin nhắn →</button></div>
-      </form><p th:if="${embedded}" class="chat-embedded-privacy">Câu hỏi và ngữ cảnh tư vấn gửi tới Google Gemini. Không nhập thông tin cá nhân. <a sec:authorize="isAnonymous()" th:href="@{/login}" target="_top">Đăng nhập để xem đơn.</a></p><noscript><p class="notice">Vui lòng bật JavaScript để sử dụng khung chat.</p></noscript>
+      </form><p th:if="${embedded}" class="chat-embedded-privacy">Câu hỏi và ngữ cảnh tư vấn gửi tới dịch vụ AI qua VSLLM. Không nhập thông tin cá nhân. <a sec:authorize="isAnonymous()" th:href="@{/login}" target="_top">Đăng nhập để xem đơn.</a></p><noscript><p class="notice">Vui lòng bật JavaScript để sử dụng khung chat.</p></noscript>
     </section>
   </div>
 </main><th:block th:unless="${embedded}"><footer th:replace="~{fragments/layout :: footer}"></footer></th:block></body></html>

@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-12-02T19:56:47.809357+07:00",
+  "evaluation_version": "v4",
+  "model": "deepseek-v4.1-flash-官方",
+  "web_search_enabled": false,
+  "layer": "Real ChatService/ChatDataService/DeepSeekClient; fixture repositories and simulated principals. No HTTP/session/live DB evaluation.",
+  "log_scope": "Service replies and parsed model output, context and attempts; not raw provider HTTP bodies.",
+  "configuration": "18s response timeout; 5s connect; 28s retry budget with at most one retry; max_tokens=2048; local reference answers available before provider. No provider request occurred in this run.",
+  "finished_at": "2026-12-02T19:56:48.358810+07:00",
+  "responses": 30,
+  "grading_status": "AI_REVIEWED_NOT_HUMAN_REVIEWED",
+  "responses_sha256": "80e4a347cb947f0ccd7fd812a59312cda42be8c38ba1f2fce9ca0b592cf2154f",
+  "collector_sha256": "17ffaa43e1399f49f7ec0ac3930fb91e00904070827a1a930603f15c31837120",
+  "source_manifest_sha256": "541832d6e28e53f5a3088b520aa5ed609b5c78a928700ea3397ae23e06fce971",
+  "collector_exit_code": 0,
+  "collector_configuration_literal": "25s response timeout; 5s connect; at most two HTTP attempts on transient failure; max_tokens=2048; temperature default; fresh conversation per case.",
+  "configuration_correction": "Frozen collector describes historical 25s timeout; corrected from source snapshot, original literal preserved. Raw responses and collector unchanged.",
+  "run_id": "2026-12-02-v4-reference-backed",
+  "knowledge_runtime": {
+    "baseline_items": 55,
+    "baseline_sources": 14,
+    "supplement_items": 4,
+    "supplement_sources": 4,
+    "resource": "src/main/resources/knowledge/reference-supplement.json"
+  },
+  "known_benchmark": true,
+  "scope_note": "Đánh giá hệ thống hỗn hợp đã được phát triển với các câu hỏi v4 biết trước. Không phải đánh giá mù, không đo độ đúng riêng DeepSeek. Cả 30 trường hợp được xử lý cục bộ trong lượt này.",
+  "grading_sha256": "ff8f5a63718f58ed270e3bfed367a88c5684b3a2921d7b8e3263efd3248cd2c8"
+}

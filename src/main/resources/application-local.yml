@@ -1,7 +1,7 @@
 # Finalized data is preserved; importing sample activity is an explicit opt-in.
 spring:
   config:
-    import: optional:file:.runtime/google.properties,optional:file:.runtime/chatbot.properties,optional:file:.runtime/tavily.properties,optional:file:.runtime/sepay.properties,optional:file:.runtime/mail.properties
+    import: optional:file:.runtime/google.properties,optional:file:.runtime/sepay.properties,optional:file:.runtime/mail.properties
   datasource:
     url: jdbc:h2:file:./.runtime/sunicoffee;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE
     username: sa

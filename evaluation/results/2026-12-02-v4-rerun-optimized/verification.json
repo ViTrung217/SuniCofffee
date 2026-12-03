@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-02T19:30:28.470479+07:00",
+  "case_count": 30,
+  "table_rows": 30,
+  "correct": 20,
+  "has_citation": 9,
+  "live_model_cases": 9,
+  "http_attempts": 9,
+  "provider_timeouts": 8,
+  "all_hashes_match": true,
+  "source_unchanged_since_snapshot": true,
+  "prior_v4_raw_grading_collector_manifest_and_workbook_unchanged": true,
+  "v1_v4_locks_verified": true,
+  "no_operational_database_writes": true,
+  "key_absent_from_all_deliverables": true,
+  "relative_markdown_links_valid": true,
+  "metadata_configuration_literal_corrected_transparently": true,
+  "replay": {
+    "source_patch_applies_to_base": true,
+    "reconstructed_java_resources_pom_match_manifest": true,
+    "files_checked": 244
+  },
+  "deliverable_sha256": {
+    "BANG-DANH-GIA.md": "657765a2b2a87e046baaf690e5662b66d85c2160a586e1aa8e58ac0a5f1e62b1",
+    "RUN-NOTES.md": "eaadd0123460d9b92ccb643063c900be72e7db38e17b01c8643a66606fbe827c",
+    "SO-SANH-HAI-LUOT-V4.md": "314e0357c0482995178925c62e15e919c6a872765002d3f7362448cc004ed8ec",
+    "SO-SANH-V3-V4.md": "f76fe8ad1a3c737ea67201ff557c3a7fbff11ca24aa0058387b1189620d39df7",
+    "collector.txt": "96f2ade11fa968a41409ce6ac3b9e814c18cd8aca461279a1e11a2a517e0cd64",
+    "comparison-v4.json": "025f3e608505651abfbbb4bbfa92986c8d77ebff1a2f1186a2b9359a014a483a",
+    "grading.json": "db266e1893833502ffca0cc9a032c133243816560f47f7ce08333265967ebb16",
+    "metadata.json": "c1ef020b6978d0c35efae0cb2bd9f8686b02a8152e455f7d26d39d1a23a8bf2e",
+    "replay-verification.json": "5b9c4be4041384f307432cb8de329fad121b5005507a961026ac5bff19232976",
+    "responses.json": "5b129010e36aaadb845c28b27605b0af8e2b5a3dc9c0b7ae0e8079b6ca2e1ed1",
+    "reviewer-sources.json": "ac110d1e61fd6530439e72cc387077426052ff47694b462947c07f71dac664de",
+    "source-manifest.json": "244ebcdadaa0514a12f44658c2bb0cf45ad4f0e8ce08231d04bc8a4e529820b1",
+    "source.patch": "6d57befc6cb4961e69aaabb21319f7dc640de47b34b4e3243d6ecf1438e23da5",
+    "summary.json": "0315a52ecab194ec828eff86cca9157269805629fcfcb4bcefef04a43452d700"
+  }
+}

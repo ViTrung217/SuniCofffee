@@ -56,6 +56,14 @@ public class ChatController {
         }
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(result);
     }
+    @ExceptionHandler({org.springframework.web.bind.MethodArgumentNotValidException.class,
+            org.springframework.http.converter.HttpMessageNotReadableException.class})
+    @ResponseBody
+    public ResponseEntity<ChatReply> invalidMessage() {
+        // Validation runs before privacy filtering. Do not let the default resolver log rejected values.
+        return ResponseEntity.badRequest().cacheControl(CacheControl.noStore())
+            .body(ChatReply.of("INVALID_REQUEST", "Tin nhắn hoặc tham số không hợp lệ. Vui lòng kiểm tra và gửi lại."));
+    }
     @GetMapping("/chat/sources/{id}") public String source(@PathVariable String id, Model model) {
         var source = knowledge.source(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         model.addAttribute("source", source);

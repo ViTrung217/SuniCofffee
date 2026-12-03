@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 public record AdviceNeeds(String brewing, String people, BigDecimal budgetVnd, String beans) {
     static final Pattern MONEY = Pattern.compile("(?iu)(?<![\\d.,])(\\d{1,3}(?:[., ]\\d{3})+|\\d{1,9}(?:[.,]\\d{1,2})?)\\s*(triệu|tr|nghìn|ngàn|k|vnd|đồng|đ)(?!\\p{L})");
     public static boolean knowledgeQuestion(String text) {
-        return Pattern.compile("\\b(tai sao|vi sao|khac|so sanh|the nao|la gi|cach |bao quan|giai thich|huong dan|co nen|co phai)\\b")
+        return Pattern.compile("\\b(tai sao|vi sao|khac|so sanh|the nao|la gi|cach |bao quan|giai thich|huong dan|co nen|co phai|co tu)\\b")
             .matcher(KnowledgeBase.normalize(text)).find();
     }
     public static boolean preferenceStatement(String text) {
@@ -17,10 +17,15 @@ public record AdviceNeeds(String brewing, String people, BigDecimal budgetVnd, S
             && !Pattern.compile("\\b(khong|chang|chua|dung|thoi|bo)\\b").matcher(n).find()
             && n.replaceAll("\\b(tu|van|toi|minh|muon|mua|may|pha|cho|nguoi|ngan|sach|trieu|tr|nghin|ngan|k|vnd|dong|d|arabica|robusta|hat|ca|phe|giam|tang|con|doi|sang|la|va|phin|espresso|french|press|aeropress|pour|over|v60)\\b|[0-9]+|\\s+", "").isEmpty();
     }
-    private static boolean negated(String text, int start) {
+    static boolean negated(String text, int start) {
         // Limit scope to the current clause, allowing a positive correction after a conjunction.
         String prefix = text.substring(0, start).replaceAll(".*\\b(nhung|ma|thay vao do|chuyen sang)\\b", "");
         return Pattern.compile("\\b(khong|chang|chua|dung|bo)\\b(?:\\s+\\w+){0,5}\\s*$").matcher(prefix).find();
+    }
+    static String normalizeClauses(String text) {
+        // Preserve sentence boundaries for negation; punctuation inside money stays in the money parser.
+        return Arrays.stream(text.split("[.!?;\\n]+|,(?![0-9])"))
+            .map(KnowledgeBase::normalize).collect(java.util.stream.Collectors.joining(" ; "));
     }
     public static AdviceNeeds from(List<ChatConversation.Turn> history, String question) {
         var questions = new ArrayList<>(history.stream().map(ChatConversation.Turn::question).toList());
@@ -29,7 +34,7 @@ public record AdviceNeeds(String brewing, String people, BigDecimal budgetVnd, S
         BigDecimal budget = null;
         for (String text : questions) {
             if (knowledgeQuestion(text)) continue; // Mentioning a bean/method in a comparison is not choosing it.
-            String normalized = KnowledgeBase.normalize(text);
+            String normalized = normalizeClauses(text);
             var method = Pattern.compile("\\b(pha may|may pha|espresso|pha phin|phin|french press|aeropress|pour over|v60)\\b").matcher(normalized);
             while (method.find()) {
                 String value = method.group().equals("may pha") ? "pha may" : method.group();

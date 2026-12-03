@@ -20,3 +20,7 @@ __pycache__/
 
 # Office locks are local editor state, not deliverables.
 ~$*.xlsx
+
+# Reviewed submission evidence must be available in a fresh checkout.
+!docs/verification/defense-20261203/service-race-maven.log
+!docs/verification/defense-20261203/http-maven.log

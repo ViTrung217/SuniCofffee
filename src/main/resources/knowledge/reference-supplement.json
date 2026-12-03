@@ -1,0 +1,69 @@
+{
+  "version": "2026-12-02",
+  "reviewed_by": "AI Codex; đối chiếu nguồn công khai ngày 02/12/2026, chưa có người duyệt độc lập",
+  "notice": "Tài liệu kiến thức chung; không phải đáp án evaluation hoặc dữ liệu hàng hóa SuniCoffee. Không tra web lúc trả lời.",
+  "items": [
+    {
+      "id": "REF-HONEY",
+      "title": "Honey và washed",
+      "content": "Sơ chế washed loại lớp nhầy trước khi làm khô. Sơ chế honey giữ lại lớp nhầy trên hạt trong giai đoạn phơi; lượng giữ lại có thể khác nhau. Tên honey không có nghĩa thêm mật ong. Quy trình và điều kiện phơi có thể tạo các kết quả hương vị khác nhau.",
+      "source_refs": [
+        "REF-SRC-HONEY"
+      ],
+      "applies_to": "Kiến thức cà phê tham khảo; không xác nhận giá, tồn kho, chính sách hoặc sản phẩm SuniCoffee"
+    },
+    {
+      "id": "REF-WATER",
+      "title": "Khoáng và độ kiềm của nước pha",
+      "content": "Khoáng hòa tan thay đổi khả năng chiết xuất của nước và có thể tương tác với các chất đã chiết xuất từ cà phê. Độ kiềm, thường liên quan bicarbonate, tạo khả năng đệm axit: trung hòa một phần axit nên ảnh hưởng độ chua cảm nhận. Độ kiềm quá cao có thể làm cà phê phẳng, mất cân bằng. Không phải càng nhiều khoáng càng ngon; cần xem cả thành phần khoáng và độ kiềm.",
+      "source_refs": [
+        "REF-SRC-WATER"
+      ],
+      "applies_to": "Kiến thức cà phê tham khảo; không xác nhận giá, tồn kho, chính sách hoặc sản phẩm SuniCoffee"
+    },
+    {
+      "id": "REF-STORAGE",
+      "title": "Bảo quản và đông lạnh hạt cà phê",
+      "content": "Bảo quản cà phê kín, tránh ẩm, nhiệt và ánh sáng; nên xay ngay trước khi pha. Có thể cân nhắc đông lạnh nếu dùng hộp hoặc túi thật kín khí. Cà phê dễ hút ẩm và mùi. Khi lấy ra, tránh mở lâu hoặc lấy ra đưa vào nhiều lần làm ngưng tụ hơi nước; chỉ lấy lượng vừa đủ dùng, bảo vệ phần còn lại trước khi có ngưng tụ. Đông lạnh không bảo đảm giữ hương vị vô thời hạn.",
+      "source_refs": [
+        "REF-SRC-STORAGE"
+      ],
+      "applies_to": "Kiến thức cà phê tham khảo; không xác nhận giá, tồn kho, chính sách hoặc sản phẩm SuniCoffee"
+    },
+    {
+      "id": "REF-DECAF",
+      "title": "Quy trình Swiss Water",
+      "content": "Swiss Water dùng nước và dịch chiết cà phê xanh (Green Coffee Extract, GCE) để caffeine khuếch tán từ hạt ra dịch. Bộ lọc carbon giữ caffeine trong dịch, rồi GCE được tái sử dụng trong chu trình. Quy trình này không dùng dung môi khử caffeine như methylene chloride. Không đồng nhất mọi loại decaf với Swiss Water và không suy ra lượng caffeine còn lại bằng không.",
+      "source_refs": [
+        "REF-SRC-DECAF"
+      ],
+      "applies_to": "Kiến thức cà phê tham khảo; không xác nhận giá, tồn kho, chính sách hoặc sản phẩm SuniCoffee"
+    }
+  ],
+  "sources": [
+    {
+      "id": "REF-SRC-HONEY",
+      "title": "Counter Culture Coffee — Honey Processing",
+      "location": "https://counterculturecoffee.com/blogs/counter-culture-coffee/coffee-basics-honey-processing-2",
+      "locator": "How the Honey Process Works"
+    },
+    {
+      "id": "REF-SRC-WATER",
+      "title": "SCA — Water and the Taste of Coffee (bài BRITA)",
+      "location": "https://sca.coffee/sca-news/news-from-our-partners/water-and-the-taste-of-coffee-ay9gh",
+      "locator": "Minerals; hydrogen carbonate buffer"
+    },
+    {
+      "id": "REF-SRC-STORAGE",
+      "title": "National Coffee Association — Storage and shelf life",
+      "location": "https://www.aboutcoffee.org/beans/storage-and-shelf-life/",
+      "locator": "Ideal storage; Freezing coffee beans"
+    },
+    {
+      "id": "REF-SRC-DECAF",
+      "title": "Swiss Water — Decaffeination Process",
+      "location": "https://www.swisswater.com/pages/coffee-decaffeination-process",
+      "locator": "Caffeine Migration; Organic Filtration & Renewal"
+    }
+  ]
+}

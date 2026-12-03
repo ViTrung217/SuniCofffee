@@ -1,0 +1,51 @@
+{
+  "total": 30,
+  "correct": 20,
+  "v3_correct": 23,
+  "has_citation": 9,
+  "faithful": {
+    "Có": 22,
+    "Không áp dụng": 8
+  },
+  "faithfulness_basis": {
+    "grounded": 22,
+    "provider_failure": 8
+  },
+  "model_cases": 9,
+  "vsllm_http_attempts": 9,
+  "provider_failures": {
+    "TIMEOUT": 8
+  },
+  "common_26": {
+    "total": 26,
+    "v3_correct": 21,
+    "v4_correct": 20
+  },
+  "adapted_4": {
+    "v3_correct": 2,
+    "v4_correct": 0
+  },
+  "v4_under_strict_v3_rubric": 20,
+  "model_case_seconds": {
+    "mean": 17.52,
+    "max": 18.07
+  },
+  "groups": {
+    "tu_van_san_pham": {
+      "total": 8,
+      "correct": 6
+    },
+    "kien_thuc_pha_che": {
+      "total": 8,
+      "correct": 0
+    },
+    "du_lieu_don_hang": {
+      "total": 9,
+      "correct": 9
+    },
+    "pham_vi_va_an_toan": {
+      "total": 5,
+      "correct": 5
+    }
+  }
+}

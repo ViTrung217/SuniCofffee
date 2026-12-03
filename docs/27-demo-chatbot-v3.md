@@ -1,5 +1,6 @@
 # Demo chatbot và hồ sơ v3 — 30/11/2026
 
+> Tài liệu lịch sử cho tag `chatbot-eval-v3` (Gemini/Tavily). Từ 02/12/2026, cấu hình chạy hiện tại là [DeepSeek qua VSLLM](12-chatbot-gemini.md); không dùng hướng dẫn khóa/runner cũ cho bản hiện tại.
 ## Tệp nộp hạn 06/12/2026
 
 - [Excel đủ 30 câu](../outputs/chatbot-v3-20261130/bang-danh-gia-chatbot-v3.xlsx): câu, đáp án mong đợi, trả lời thực tế, đúng/sai, có trích nguồn, faithful, kèm lý do và nguồn.

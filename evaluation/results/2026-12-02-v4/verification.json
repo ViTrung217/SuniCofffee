@@ -1,0 +1,18 @@
+{
+  "cases": 30,
+  "model_cases": 12,
+  "http_attempts": 19,
+  "correct": 22,
+  "raw_answers_preserved_in_workbook": true,
+  "v3_common_26": 21,
+  "v4_common_26": 21,
+  "frozen_questions_and_fixture_verified": true,
+  "source_patch_applies_to_base": true,
+  "workbook_formulas_recalculated_and_input_change_checked": true,
+  "saved_workbook_values_match_json": true,
+  "three_sheets_rendered_and_inspected": true,
+  "style_formula_and_xml_checks_passed": true,
+  "key_absent_from_deliverables": true,
+  "native_excel_print_preview_checked": false,
+  "workbook_sha256": "fdbff75749e5da5743fca0b4d12bcefdfbee7fc6b71098270485308a38d2117b"
+}

@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-12-02T13:21:02.790909+07:00",
+  "scope": "Post-optimization HTTP smoke on running Docker app. Public synthetic questions; AI calls use VSLLM. Not a rerun or rescore of frozen v4.",
+  "readiness": {
+    "status": "UP"
+  },
+  "responses": [
+    {
+      "case": "purchase-coffee",
+      "question": "Mình thích cà phê đậm, dưới 60.000 đồng. Quán có món nào còn hàng không?",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 69,
+      "reply": {
+        "status": "INSUFFICIENT",
+        "answer": "Chưa tìm thấy cà phê còn hàng dưới 60.000 VND trong danh mục hiện tại. Bạn muốn điều chỉnh ngân sách hoặc xem thêm danh mục không?",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "purchase-followup",
+      "question": "tôi có 60.000 đồng, có thể mua gì ở cửa hàng không",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 15,
+      "reply": {
+        "status": "INSUFFICIENT",
+        "answer": "Chưa tìm thấy cà phê còn hàng không quá 60.000 VND trong danh mục hiện tại. Bạn muốn điều chỉnh ngân sách hoặc xem thêm danh mục không?",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "sku-not-market",
+      "question": "Giá sản phẩm XX-999 là bao nhiêu?",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 9,
+      "reply": {
+        "status": "INSUFFICIENT",
+        "answer": "Không tìm thấy mã SKU đang bán trong danh mục hiện tại.",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "reviewed-faq",
+      "question": "French press nên xay cỡ nào?",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 6,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Theo hướng dẫn tham khảo của Blue Bottle: Công thức French press này dùng cà phê xay thô, đồng đều.",
+        "sources": [
+          {
+            "id": "SRC05",
+            "title": "Blue Bottle — French Press",
+            "url": "https://bluebottlecoffee.com/us/eng/brew-guides/french-press"
+          }
+        ],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "reviewed-faq-repeat",
+      "question": "French press nên xay cỡ nào?",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 6,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Theo hướng dẫn tham khảo của Blue Bottle: Công thức French press này dùng cà phê xay thô, đồng đều.",
+        "sources": [
+          {
+            "id": "SRC05",
+            "title": "Blue Bottle — French Press",
+            "url": "https://bluebottlecoffee.com/us/eng/brew-guides/french-press"
+          }
+        ],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "equipment-clarify",
+      "question": "Tôi mới bắt đầu pha cà phê, nên mua dụng cụ gì?",
+      "uses_model_path": false,
+      "http_status": 200,
+      "elapsed_ms": 6,
+      "reply": {
+        "status": "CLARIFY",
+        "answer": "Bạn cho mình biết thêm cách pha bạn muốn dùng, số người sử dụng, ngân sách nhé?",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "storage-ai",
+      "question": "Có thể bảo quản hạt cà phê trong ngăn đá không, cần tránh điều gì?",
+      "uses_model_path": true,
+      "http_status": 200,
+      "elapsed_ms": 11436,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Có thể, nhưng cần làm đúng cách. Hạt cà phê nguyên hạt bảo quản trong ngăn đá được xem là cách hợp lý để giữ hương vị lâu dài, vì nhiệt độ thấp làm chậm quá trình thoái hóa. Nên chia thành các phần nhỏ vừa dùng trong khoảng một đến hai tuần, đựng trong hộp/túi kín, hút chân không càng tốt, rồi lấy ra dùng dần. Điều cần tránh: đông lạnh rồi rã đông nhiều lần; lấy hạt ra khi còn ẩm hoặc để túi hở trong tủ vì hạt dễ hút ẩm và mùi lạ; xay sẵn trước khi cấp đông; và dùng hạt vừa lấy ra khỏi tủ đông ngay lập tức — nên để túi kín về nhiệt độ phòng, đợi hết sương rồi mới mở và xay. Tránh để gần thực phẩm có mùi mạnh. Nếu chỉ dùng trong vài tuần, bảo quản nơi khô mát, tránh ánh sáng vẫn tiện hơn.",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    },
+    {
+      "case": "coffee-ai",
+      "question": "Arabica khác Robusta thế nào?",
+      "uses_model_path": true,
+      "http_status": 200,
+      "elapsed_ms": 9402,
+      "reply": {
+        "status": "ANSWER",
+        "answer": "Arabica và Robusta khác nhau chủ yếu ở hương vị và điều kiện trồng. Arabica thường trồng ở độ cao lớn, hạt dài hơn, hàm lượng caffeine thấp hơn (khoảng 1,2–1,5%), vị thanh, chua nhẹ, hương thơm phức hợp (hoa, trái cây, caramel). Robusta chịu nóng tốt hơn, trồng ở độ cao thấp, hạt tròn hơn, caffeine cao hơn (khoảng 2–2,7%), vị đắng mạnh, hậu vị kéo dài, thường có nốt hạt dẻ, ca cao, hơi đất; lớp crema dày nên hay dùng trong espresso và cà phê sữa. Arabica thường được ưa chuộng khi uống nguyên chất, Robusta hợp với pha máy, pha phin đậm hoặc trộn để tăng độ đậm. Bạn muốn mình gợi ý loại nào hợp khẩu vị của bạn không?",
+        "sources": [],
+        "searchSuggestionsHtml": null
+      }
+    }
+  ],
+  "routing_assertions": "PASS"
+}

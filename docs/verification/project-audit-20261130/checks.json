@@ -1,0 +1,177 @@
+{
+  "checked_at": "2026-11-30T22:24:12.454560+07:00",
+  "source_commit": "62b941970c75c03713130aa109c69c9daa09502c",
+  "tests": {
+    "h2": {
+      "counts": {
+        "tests": 209,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "log_sha256": "4e4b9cc3f11d1b5cf2c5623f2b3082dc010bf80957ef29575c14252fad149565"
+    },
+    "mysql": {
+      "counts": {
+        "tests": 209,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "log_sha256": "6ff5110b9f691723cd600ccae90beb8369b8a9eb1cba38e4355fc6722bf296bc"
+    }
+  },
+  "reset_link_probe": {
+    "confirmed": true,
+    "scope": "Isolated H2, mocked mail, transactional rollback; asserting existing faulty behavior, not desired behavior",
+    "log_sha256": "3a52fa37b29595fd33174e3d085e6cf901ac03f0837bbdddb6ca325293810213"
+  },
+  "http": [
+    {
+      "path": "/actuator/health/readiness",
+      "status": 200,
+      "final_path": "/actuator/health/readiness"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "final_path": "/"
+    },
+    {
+      "path": "/products",
+      "status": 200,
+      "final_path": "/products"
+    },
+    {
+      "path": "/api/products",
+      "status": 200,
+      "final_path": "/api/products"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "final_path": "/login"
+    },
+    {
+      "path": "/register",
+      "status": 200,
+      "final_path": "/register"
+    },
+    {
+      "path": "/forgot-password",
+      "status": 200,
+      "final_path": "/forgot-password"
+    },
+    {
+      "path": "/chat",
+      "status": 200,
+      "final_path": "/chat"
+    },
+    {
+      "path": "/chat/sources/SRC14",
+      "status": 200,
+      "final_path": "/chat/sources/SRC14"
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "final_path": "/login"
+    },
+    {
+      "path": "/orders",
+      "status": 200,
+      "final_path": "/login"
+    },
+    {
+      "path": "/api/products?page=2147483647",
+      "status": 500
+    },
+    {
+      "path": "/products?page=2147483647",
+      "status": 500
+    },
+    {
+      "path": "/chat/messages",
+      "scenario": "overlong synthetic message; must reject before AI",
+      "status": 400
+    }
+  ],
+  "catalog": {
+    "active_products": 50,
+    "urls_checked": 100,
+    "failures": []
+  },
+  "chat_validation_log": {
+    "synthetic_rejected_message_logged": true,
+    "matching_lines": 1,
+    "logger": "DefaultHandlerExceptionResolver"
+  },
+  "syntax": {
+    "counts": {
+      "scripts/*.py": 15,
+      "scripts/*.sh": 5,
+      "src/main/resources/static/js/*.js": 8,
+      "scripts/*.mjs": 2
+    },
+    "errors": []
+  },
+  "helpers": [
+    {
+      "command": [
+        "python3",
+        "scripts/verify-chatbot-baseline.py"
+      ],
+      "exit": 0,
+      "output": "PASS: 55 knowledge entries; 14 sources; 30 questions (8/8/9/5); fixture totals; 10 SHA-256 locks.\nThis validates baseline integrity, not chatbot quality or live website availability.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify-chatbot-v2.py"
+      ],
+      "exit": 0,
+      "output": "PASS: v2 frozen; 30 questions, one run each, 8/8/9/5 groups, six isolated products and five orders.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify-chatbot-v3.py"
+      ],
+      "exit": 0,
+      "output": "PASS: v3 locked; 30 single-turn cases, 4 mandatory web cases, isolated fixtures.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/test-configure-sepay.py"
+      ],
+      "exit": 0,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.006s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/test-configure-google.py"
+      ],
+      "exit": 0,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/Users/vitrung/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/test-payment-lifecycle.mjs"
+      ],
+      "exit": 0,
+      "output": "PASS: payment cached-page recovery, ordinary load, and redirects for four payment states\n"
+    },
+    {
+      "command": [
+        "/Users/vitrung/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "scripts/test-storefront-lifecycle.mjs"
+      ],
+      "exit": 0,
+      "output": "PASS: carousel autoplay, hover/focus, offscreen/hidden tab, manual/OS reduced motion, swipe, keyboard, BFCache lifecycle\n"
+    }
+  ],
+  "broken_local_markdown_links": []
+}

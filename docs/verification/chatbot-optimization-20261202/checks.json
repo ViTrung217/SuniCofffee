@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-02T13:21:19.798138+07:00",
+  "model": "deepseek-v4.1-flash-官方",
+  "key_configured": true,
+  "key_absent_from_checked_sources_and_proofs": true,
+  "h2_pass": true,
+  "mysql_pass": true,
+  "tests_each": 214,
+  "frozen_v4_results_verified": [
+    "responses.json",
+    "collector.txt",
+    "source-manifest.json",
+    "grading.json"
+  ],
+  "history_and_v4_locks": "PASS",
+  "helper_checks": {
+    "sepay": 4,
+    "google": 2,
+    "payment_lifecycle": "PASS",
+    "storefront_lifecycle": "PASS",
+    "chat_js_syntax": "PASS"
+  },
+  "source_sha256": {
+    "src/main/java/vn/sunicoffee/chat/ChatService.java": "405fca4d1b0cbf3894197222bb12f64e8ad53b01f34fefaf424cc59339360348",
+    "src/main/java/vn/sunicoffee/chat/ChatDataService.java": "be321c5f8f34a5edabcce0d7354a87f5c43d1efd484062f9c47e68ba4eadec1d",
+    "src/main/java/vn/sunicoffee/chat/ChatConversation.java": "ba58e0767f2aeeb162746415ae14fd45e65f24c0716158c5d1a46c0739ba69ac",
+    "src/main/java/vn/sunicoffee/chat/ShoppingNeeds.java": "c7ba93d6dfe9f9e86fb8d4faf4d7c9f36e989f0dcf34fe2ac63f52813e14cd18",
+    "src/main/java/vn/sunicoffee/chat/ReviewedCoffeeAnswers.java": "2d9113acbe68da804ba3258324dace3577a6b589749c0d619b8f24c557f3ab9b",
+    "src/main/java/vn/sunicoffee/chat/KnowledgeBase.java": "9c0004d25e1eb4d101084da8cfd8d3ea5cc17788b18d30c702563090d4ba2383",
+    "src/main/java/vn/sunicoffee/chat/DeepSeekClient.java": "654ac47ba2e2f4794ca27e4abaf628dc682cf57421ba7f07c662d5d6ed958cea",
+    "src/main/resources/static/js/chat.js": "821cabc7169505f3ffeeefd4c94a607eca7c87c9d0eaee3787ec742bd98923b3",
+    "src/test/java/vn/sunicoffee/chat/ChatOptimizationTest.java": "36b2cd010da0fa04f3fa8bed8d560a1c3c416e0169c8f3bb91eee105d91be057"
+  },
+  "jar_sha256": "e2490f57a5ea35c56be586a693586b23d658bdcfd6ca124b2fa063e43ae2f552",
+  "running_image": "sha256:95b7d1f118cba332617bbc1dcb862bd0d4ffe3f0fed967cb1abfda17166f4ff3",
+  "http_routing_assertions": "PASS",
+  "http_cases": 8,
+  "live_model_answers": 2,
+  "http_sha256": "3dfaf627008e873212da8728f885bf037d6b953e29fd59f7c6765457023d1692"
+}

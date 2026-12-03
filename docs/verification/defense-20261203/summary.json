@@ -1,0 +1,71 @@
+{
+  "quantile_method": "nearest rank: sorted(all measured samples)[ceil(0.95*n)-1]",
+  "warmup_samples_excluded": 50,
+  "measured_samples": 500,
+  "failed_samples_excluded": 0,
+  "flows": {
+    "login": {
+      "label": "Đăng nhập",
+      "scope": "GET /login → POST /login → GET /cart để kiểm tra phiên đã đăng nhập",
+      "n": 100,
+      "success": 100,
+      "errors": 0,
+      "p50_ms": 83.43029150000001,
+      "p95_ms": 94.5965,
+      "max_ms": 104.716625
+    },
+    "search": {
+      "label": "Tìm sản phẩm",
+      "scope": "GET /products?q=PERF",
+      "n": 100,
+      "success": 100,
+      "errors": 0,
+      "p50_ms": 9.530854,
+      "p95_ms": 17.181834,
+      "max_ms": 23.614959
+    },
+    "product_detail": {
+      "label": "Xem chi tiết",
+      "scope": "GET /products/{id}",
+      "n": 100,
+      "success": 100,
+      "errors": 0,
+      "p50_ms": 24.138208,
+      "p95_ms": 35.540334,
+      "max_ms": 37.15775
+    },
+    "add_to_cart": {
+      "label": "Thêm vào giỏ",
+      "scope": "POST /cart/add → GET /cart",
+      "n": 100,
+      "success": 100,
+      "errors": 0,
+      "p50_ms": 16.687103999999998,
+      "p95_ms": 25.360791,
+      "max_ms": 36.681458
+    },
+    "checkout_cod": {
+      "label": "Đặt hàng COD",
+      "scope": "GET /checkout → POST /checkout → GET /orders/{id}",
+      "n": 100,
+      "success": 100,
+      "errors": 0,
+      "p50_ms": 39.2385205,
+      "p95_ms": 52.99725,
+      "max_ms": 61.7595
+    }
+  },
+  "http_races_passed": 10,
+  "http_races_with_overlapping_client_intervals": 10,
+  "raw_sha256": {
+    "latency-samples.json": "9569f4fec1f653df153b052296f1f030cbbb0cb1f0b544e862e553252d7c064f",
+    "http-races.json": "4eede9237d004ef441d74fd6e6c1b71187b650cb2d803692668d9f9df6bbd12a",
+    "http-metadata.json": "49bc227791455059ed6ed089fe15fca98a261df256aaaa925e12d844ddfa6dc8",
+    "service-race-maven.log": "23e337aa410b30fab7e568e85f3c7b002dd9f5e3f71449cf10f9bd3310289162",
+    "http-maven.log": "47bbe04541fab9e859fdc8fcc5a29b9cf49fb31a48d773d354cfd01b38e18955",
+    "checks.json": "fd60086e914db31e4c1d9651332bf0297a52c2a364da3e40b81d55da8e7b63a1",
+    "source-manifest.json": "18b93f8d617bb20320e579449c8aa26b39f1ecf0a09960382d97bde1797a1140",
+    "source.patch": "6c9d7d46625bc01c477e5298f5a838b1f6f2805b5cd5b1aae77434bfd7869648",
+    "git-audit.json": "92d65581d62596d1de395bfa5229e64a3c6be12d56faa2ee772a90371f3e4ae5"
+  }
+}

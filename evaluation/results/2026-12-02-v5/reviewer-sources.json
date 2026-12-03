@@ -1,0 +1,50 @@
+{
+  "purpose": "Nguồn người chấm đọc riêng để kiểm tra kiến thức chung. Không gửi vào model, không cộng vào reply.sources; không phải mọi nhận định của model đều được các nguồn này bao phủ.",
+  "sources": [
+    {
+      "id": "R1",
+      "title": "Barista Hustle — Surface Area and Time",
+      "url": "https://www.baristahustle.com/surface-area-and-time/",
+      "cases": [
+        "Q11"
+      ],
+      "supports": "Độ mịn/diện tích tiếp xúc và thời gian tác động đến chiết xuất; không dùng thời gian duy nhất làm bảo đảm cho mọi công thức."
+    },
+    {
+      "id": "R2",
+      "title": "SCA — Cold vs Iced: Using Sensory Analysis",
+      "url": "https://sca.coffee/sca-news/cold-vs-iced-using-sensory-analysis-to-test-the-claim-that-cold-brew-is-sweeter-and-less-acidic-73yf5",
+      "cases": [
+        "Q12"
+      ],
+      "supports": "Điều kiện pha nóng/lạnh ảnh hưởng đặc tính cảm quan. Đạt tiêu chí giải thích cơ bản không có nghĩa mô tả chọn lọc chiết xuất của model là đầy đủ."
+    },
+    {
+      "id": "R3",
+      "title": "SCA — Literature Review on Coffee Staling",
+      "url": "https://sca.coffee/sca-news/2012/02/15/what-is-the-shelf-life-of-roasted-coffee-a-literature-review-on-coffee-staling-bjcx7",
+      "cases": [
+        "Q13"
+      ],
+      "supports": "Xay tăng diện tích tiếp xúc, làm thoát khí và biến đổi độ tươi nhanh hơn."
+    },
+    {
+      "id": "R4",
+      "title": "National Coffee Association — Storage and shelf life",
+      "url": "https://www.aboutcoffee.org/beans/storage-and-shelf-life/",
+      "cases": [
+        "Q13"
+      ],
+      "supports": "Bảo quản kín, tránh ẩm, nhiệt, ánh sáng; xay gần thời điểm pha."
+    },
+    {
+      "id": "R5",
+      "title": "SCA / BRITA — Water and the Taste of Coffee",
+      "url": "https://sca.coffee/sca-news/news-from-our-partners/water-and-the-taste-of-coffee-ay9gh",
+      "cases": [
+        "Q14"
+      ],
+      "supports": "Độ kiềm và cân bằng vị chua. Nguồn này không bao phủ toàn bộ phát biểu của model về rang/hạt hỏng."
+    }
+  ]
+}

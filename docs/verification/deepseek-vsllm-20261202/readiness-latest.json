@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-02T02:49:33.657779+07:00",
+  "runtime": "Docker on 127.0.0.1:8080",
+  "readiness": "UP",
+  "live_ai_tested": true,
+  "cases": [
+    {
+      "case": "general-coffee",
+      "http": 200,
+      "status": "ANSWER"
+    },
+    {
+      "case": "store-advice",
+      "http": 200,
+      "status": "ANSWER"
+    },
+    {
+      "case": "store-price",
+      "http": 200,
+      "status": "CATALOG"
+    },
+    {
+      "case": "missing-product",
+      "http": 200,
+      "status": "INSUFFICIENT"
+    },
+    {
+      "case": "fresh-external",
+      "http": 200,
+      "status": "INSUFFICIENT"
+    },
+    {
+      "case": "out-of-scope",
+      "http": 200,
+      "status": "OUT_OF_SCOPE"
+    }
+  ],
+  "evidence": "live-vsllm.json"
+}

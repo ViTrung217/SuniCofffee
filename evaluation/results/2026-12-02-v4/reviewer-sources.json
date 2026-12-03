@@ -1,0 +1,30 @@
+{
+  "reviewed_on": "2026-12-02",
+  "purpose": "Nguồn người chấm đọc để kiểm tra độ đúng kiến thức. Không gửi cho model, không tính là nguồn chatbot và không dùng nâng điểm grounded faithfulness.",
+  "sources": [
+    {
+      "id": "Q11",
+      "title": "Counter Culture Coffee — Honey Processing",
+      "url": "https://counterculturecoffee.com/blogs/counter-culture-coffee/coffee-basics-honey-processing-2",
+      "supports": "Honey giữ lớp nhầy khi phơi; washed loại lớp nhầy trước khi làm khô. Lượng lớp nhầy giữ lại có thể khác nhau."
+    },
+    {
+      "id": "Q12",
+      "title": "SCA — Water and the Taste of Coffee (nội dung BRITA tài trợ)",
+      "url": "https://sca.coffee/sca-news/news-from-our-partners/water-and-the-taste-of-coffee-ay9gh",
+      "supports": "Khoáng ảnh hưởng chiết xuất và tương tác chất; bicarbonate đệm axit, ảnh hưởng độ chua. Không suy ra tăng khoáng luôn ngon hơn."
+    },
+    {
+      "id": "Q14",
+      "title": "National Coffee Association — Storage and shelf life",
+      "url": "https://www.aboutcoffee.org/beans/storage-and-shelf-life/",
+      "supports": "Nếu đông lạnh cần kín khí; cà phê hấp thu ẩm và mùi, cần tránh ngưng tụ."
+    },
+    {
+      "id": "Q15",
+      "title": "Swiss Water — Decaffeination Process",
+      "url": "https://www.swisswater.com/pages/coffee-decaffeination-process",
+      "supports": "Dùng Green Coffee Extract để caffeine khuếch tán ra, lọc carbon giữ caffeine; quy trình không dùng dung môi khử caffeine."
+    }
+  ]
+}

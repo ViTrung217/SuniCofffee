@@ -1,0 +1,16 @@
+{
+  "version": "5.0.0",
+  "status": "frozen",
+  "frozen_at": "2026-12-02T22:58:00.344912+07:00",
+  "sha256": {
+    "evaluation/chatbot/v5/questions.json": "97129e30f0d8e1ef9070bdf90d8a89894edda4b6e1b2f87d27514a2db69d2d34",
+    "evaluation/chatbot/v5/fixtures.json": "0c68c07294d06671c14dbacbdd253224c7cc220753e1f97ba2d644a1d1f0aab3",
+    "evaluation/chatbot/v5/QUESTIONS.md": "4dc5c5aa606748f79d3d5dafd24377be75928134b046efacc0b4c4d1329206f8",
+    "evaluation/chatbot/v5/PROTOCOL.md": "dd659b4d693c398d8c40e9a871deec0088ba4e3479f788f99a15eb2030d4e0f9",
+    "src/test/java/vn/sunicoffee/chat/ChatbotEvaluationV5IT.java": "ceb104973cc7e8622fa9da43797b85d92cfeda3eb7b807b5070eaea951b14910",
+    "src/test/java/vn/sunicoffee/chat/ChatbotEvaluationV5FixtureTest.java": "1da32599fba241fd41d0f3a7818630a10816dd0193752c7e8c260f635bbcc623",
+    "src/test/java/vn/sunicoffee/chat/ChatFixtureBackend.java": "3c66fa02a1e0d6db90a136cf1a03385c193743900c26b71fd94b381580fdfdeb",
+    "scripts/verify-chatbot-v5.py": "637f65ce72600ec57a405adf0d42e04ab2b6dd7ae1463373c9f78afc727c5b99",
+    "scripts/run-chatbot-v5.py": "5928ff5c8bc9267f9fd2b13ad1c6b2f7ab2a34c41459fc0da9ea11604609f871"
+  }
+}

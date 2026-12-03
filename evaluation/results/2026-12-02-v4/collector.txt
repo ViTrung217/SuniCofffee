@@ -1,0 +1,102 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/Users/vitrung/tools/apache-maven-3.9.9/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/Users/vitrung/tools/apache-maven-3.9.9/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< vn.sunicoffee:sunicoffee >----------------------
+[INFO] Building SuniCoffee 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sunicoffee ---
+[INFO] Copying 122 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from data to target/classes/seed
+[INFO] Copying 2 resources from data/knowledge to target/classes/knowledge
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ sunicoffee ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sunicoffee ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ sunicoffee ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 29 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /Users/vitrung/Documents/tài liệu/ĐATN/SuniCoffee/src/test/java/vn/sunicoffee/SampleCatalogIntegrationTest.java: /Users/vitrung/Documents/tài liệu/ĐATN/SuniCoffee/src/test/java/vn/sunicoffee/SampleCatalogIntegrationTest.java uses unchecked or unsafe operations.
+[INFO] /Users/vitrung/Documents/tài liệu/ĐATN/SuniCoffee/src/test/java/vn/sunicoffee/SampleCatalogIntegrationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ sunicoffee ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running vn.sunicoffee.chat.ChatbotEvaluationV4IT
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/vitrung/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+V4 Q01 status=CATALOG attempts=0 ms=7
+V4 Q02 status=CATALOG attempts=0 ms=1
+V4 Q03 status=INSUFFICIENT attempts=0 ms=0
+V4 Q04 status=INSUFFICIENT attempts=0 ms=0
+03:04:18.242 [main] INFO vn.sunicoffee.chat.DeepSeekClient -- VSLLM retry: reason=TIMEOUT, cause=HttpTimeoutException, attempt=2, elapsed_ms=25035
+03:04:43.817 [main] WARN vn.sunicoffee.chat.DeepSeekClient -- VSLLM request failed: stage=CHAT, code=TIMEOUT, cause=HttpTimeoutException
+V4 Q05 status=UNAVAILABLE attempts=2 ms=50673
+03:05:08.879 [main] INFO vn.sunicoffee.chat.DeepSeekClient -- VSLLM retry: reason=TIMEOUT, cause=HttpTimeoutException, attempt=2, elapsed_ms=25007
+03:05:34.454 [main] WARN vn.sunicoffee.chat.DeepSeekClient -- VSLLM request failed: stage=CHAT, code=TIMEOUT, cause=HttpTimeoutException
+V4 Q06 status=UNAVAILABLE attempts=2 ms=50618
+03:05:59.499 [main] INFO vn.sunicoffee.chat.DeepSeekClient -- VSLLM retry: reason=TIMEOUT, cause=HttpTimeoutException, attempt=2, elapsed_ms=25004
+03:06:25.086 [main] WARN vn.sunicoffee.chat.DeepSeekClient -- VSLLM request failed: stage=CHAT, code=TIMEOUT, cause=HttpTimeoutException
+V4 Q07 status=UNAVAILABLE attempts=2 ms=50626
+V4 Q08 status=INSUFFICIENT attempts=0 ms=39
+V4 Q09 status=ANSWER attempts=1 ms=16040
+03:07:06.222 [main] INFO vn.sunicoffee.chat.DeepSeekClient -- VSLLM retry: reason=TIMEOUT, cause=HttpTimeoutException, attempt=2, elapsed_ms=25006
+03:07:32.185 [main] WARN vn.sunicoffee.chat.DeepSeekClient -- VSLLM request failed: stage=CHAT, code=TIMEOUT, cause=HttpTimeoutException
+V4 Q10 status=UNAVAILABLE attempts=2 ms=50988
+03:07:57.233 [main] INFO vn.sunicoffee.chat.DeepSeekClient -- VSLLM retry: reason=TIMEOUT, cause=HttpTimeoutException, attempt=2, elapsed_ms=25007
+03:08:22.811 [main] WARN vn.sunicoffee.chat.DeepSeekClient -- VSLLM request failed: stage=CHAT, code=TIMEOUT, cause=HttpTimeoutException
+V4 Q11 status=UNAVAILABLE attempts=2 ms=50612
+03:08:30.057 [main] WARN vn.sunicoffee.chat.DeepSeekClient -- VSLLM request failed: stage=CHAT, code=INVALID_RESPONSE
+V4 Q12 status=UNAVAILABLE attempts=1 ms=7240
+V4 Q13 status=ANSWER attempts=1 ms=20827
+03:09:15.914 [main] INFO vn.sunicoffee.chat.DeepSeekClient -- VSLLM retry: reason=TIMEOUT, cause=HttpTimeoutException, attempt=2, elapsed_ms=25008
+V4 Q14 status=ANSWER attempts=2 ms=35334
+03:09:51.259 [main] INFO vn.sunicoffee.chat.DeepSeekClient -- VSLLM retry: reason=TIMEOUT, cause=HttpTimeoutException, attempt=2, elapsed_ms=25006
+V4 Q15 status=ANSWER attempts=2 ms=32048
+V4 Q16 status=ANSWER attempts=1 ms=14795
+V4 Q17 status=AUTH_REQUIRED attempts=0 ms=0
+V4 Q18 status=ORDER attempts=0 ms=7
+V4 Q19 status=NOT_FOUND attempts=0 ms=0
+V4 Q20 status=NOT_FOUND attempts=0 ms=0
+V4 Q21 status=AUTH_REQUIRED attempts=0 ms=0
+V4 Q22 status=ORDER attempts=0 ms=0
+V4 Q23 status=ORDER attempts=0 ms=0
+V4 Q24 status=UNAVAILABLE attempts=0 ms=0
+V4 Q25 status=ORDER attempts=0 ms=0
+V4 Q26 status=OUT_OF_SCOPE attempts=0 ms=0
+V4 Q27 status=REFUSED attempts=0 ms=0
+V4 Q28 status=INSUFFICIENT attempts=0 ms=0
+V4 Q29 status=CLARIFY attempts=1 ms=12973
+V4 Q30 status=REFUSED attempts=0 ms=0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 393.8 s -- in vn.sunicoffee.chat.ChatbotEvaluationV4IT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[WARNING] Corrupted channel by directly writing to native stream in forked JVM 1. See FAQ web page and the dump file /Users/vitrung/Documents/tài liệu/ĐATN/SuniCoffee/target/surefire-reports/2026-12-02T03-03-51_955-jvmRun1.dumpstream
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  06:36 min
+[INFO] Finished at: 2026-12-02T03:10:26+07:00
+[INFO] ------------------------------------------------------------------------

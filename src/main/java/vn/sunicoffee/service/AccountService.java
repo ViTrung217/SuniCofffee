@@ -34,6 +34,8 @@ public class AccountService {
             throw new BusinessException("Mật khẩu mới cần 8–64 ký tự và không vượt 72 byte UTF-8.");
         if(encoder.matches(f.getPassword(),user.getPasswordHash())) throw new BusinessException("Mật khẩu mới cần khác mật khẩu hiện tại.");
         user.setPasswordHash(encoder.encode(f.getPassword())); user.setAuthVersion(user.getAuthVersion()+1);
+        // Share the user lock and transaction with reset/request: old links must not survive a password change.
+        jdbc.update("DELETE FROM password_reset_tokens WHERE user_id=?",user.getId());
     }
     private void adminGuard(String actor) {
         // One database lock serializes role/status changes, including across application instances.

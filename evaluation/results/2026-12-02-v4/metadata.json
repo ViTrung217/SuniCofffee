@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-02T03:03:52.573239+07:00",
+  "evaluation_version": "v4",
+  "model": "deepseek-v4.1-flash-官方",
+  "web_search_enabled": false,
+  "layer": "Real ChatService/ChatDataService/DeepSeekClient; fixture repositories and simulated principals. No HTTP/session/live DB evaluation.",
+  "log_scope": "Service replies and parsed model output, context and attempts; not raw provider HTTP bodies.",
+  "configuration": "25s response timeout; 5s connect; at most two HTTP attempts on transient failure; max_tokens=2048; temperature default; fresh conversation per case.",
+  "finished_at": "2026-12-02T03:10:26.104575+07:00",
+  "responses": 30,
+  "grading_status": "AI_REVIEWED_NOT_HUMAN_REVIEWED",
+  "responses_sha256": "9b55369df9dc8aed604511b22f674d6c59db99739a2070ddbe8a396b4ce5410d",
+  "collector_sha256": "961555e2041496615f795491fba87e4aa6c2f0d942bb5398196c37cf1b8534cd",
+  "source_manifest_sha256": "ae6921848bc616850b1d6283ad5875ce5c09d88bab2a23a5d8a5ea94914657f2",
+  "collector_exit_code": 0,
+  "grading_sha256": "029287b923372e2309e55ee58b9d71382d38b56bab16c9963448fd34fea31948"
+}

@@ -1,0 +1,10 @@
+{
+  "tests": 214,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "checked_at": "2026-12-02T13:20:40.998218+07:00",
+  "command": "mvn -q -Ddebug=false -Dspring.datasource.url=<isolated mysql sunicoffee_test port 13306> verify",
+  "database": "MySQL test; migration tests explicitly using H2 remain H2",
+  "test_suites": 28
+}

@@ -15,7 +15,7 @@ Cập nhật hướng dẫn: 28/10/2026. Mục tiêu được xác nhận: bản
 | `demo` | Dựng lại dữ liệu minh họa trên máy riêng | Cùng tệp H2 cục bộ | Tự nạp khi bảng trống; không dùng trên máy công khai |
 | `test` | Kiểm thử tự động | H2 bộ nhớ, hoặc MySQL kiểm thử riêng | Không dùng dữ liệu cần giữ |
 
-MySQL đọc cấu hình kết nối tại `.runtime/mysql.properties`; các cấu hình Google, Gemini, SePay và email hiện có tiếp tục được đọc từ `.runtime/`. Dừng phiên 8080 cũ trước khi chạy JAR mới. Bỏ biến `SPRING_PROFILES_ACTIVE=local` hoặc `demo` cũ trong Terminal/IDE để dùng profile mặc định `mysql`.
+MySQL đọc cấu hình kết nối tại `.runtime/mysql.properties`; các cấu hình Google, SePay và email tiếp tục được đọc từ `.runtime/`; chatbot đọc `VSLLM_API_KEY` từ môi trường backend, xem [cấu hình hiện tại](12-chatbot-gemini.md). Dừng phiên 8080 cũ trước khi chạy JAR mới. Bỏ biến `SPRING_PROFILES_ACTIVE=local` hoặc `demo` cũ trong Terminal/IDE để dùng profile mặc định `mysql`.
 
 Profile `local` chỉ mở bản H2 trước chuyển, không đồng bộ giao dịch mới từ MySQL. Không dùng để chạy bản bàn giao hiện tại hoặc mở hai phiên cùng trỏ tệp H2.
 
@@ -23,7 +23,9 @@ Profile `local` chỉ mở bản H2 trước chuyển, không đồng bộ giao 
 
 ```bash
 python3 scripts/setup-mysql.py
-python3 scripts/verify-chatbot-baseline.py
+python3 scripts/verify-chatbot-history.py
+python3 scripts/verify-chatbot-v4.py
+python3 scripts/verify-chatbot-v5.py
 mvn -B verify
 bash scripts/run-local.sh
 ```
@@ -51,7 +53,7 @@ curl --fail http://127.0.0.1:8080/actuator/health
 curl --fail http://127.0.0.1:8080/actuator/health/readiness
 ```
 
-Health chỉ trả trạng thái, không lộ kết nối DB hoặc khóa. Readiness có kiểm tra DB; liveness tách khỏi DB. Health UP không có nghĩa Gemini còn hạn mức hay đã đạt điểm đánh giá chất lượng. Khi Gemini lỗi, các chức năng bán hàng/tra cứu đơn vẫn độc lập với AI.
+Health chỉ trả trạng thái, không lộ kết nối DB hoặc khóa. Readiness có kiểm tra DB; liveness tách khỏi DB. Health UP không có nghĩa DeepSeek qua VSLLM còn hạn mức hay đã đạt điểm đánh giá chất lượng. Khi DeepSeek qua VSLLM lỗi, các chức năng bán hàng/tra cứu đơn vẫn độc lập với AI.
 
 ## Nghiệm thu trước bảo vệ
 
@@ -70,28 +72,15 @@ Admin vào **Đơn hàng**, xác nhận đơn rồi nhập hãng/mã vận đơn
 
 Nhập/xuất ở **Kho**, không sửa trực tiếp tồn trên biểu mẫu sản phẩm. Phiếu sai được bù bằng phiếu ngược chiều có lý do. Báo cáo doanh thu dùng ngày hoàn thành, loại phí giao và chưa trừ giá vốn; không đồng nghĩa tiền COD đã thu.
 
-Cấu hình tùy chọn: `SHIPPING_FEE=0`, `PENDING_REMINDER_HOURS=48`; khởi động lại sau khi đổi. Phí mới không thay phí trên đơn đã đặt. Xem [chat với khách của admin](17-chat-khach-hang.md), [chatbot Gemini](12-chatbot-gemini.md) và [cách nạp danh mục 50 sản phẩm](../data/README-products.md).
+Cấu hình tùy chọn: `SHIPPING_FEE=0`, `PENDING_REMINDER_HOURS=48`; khởi động lại sau khi đổi. Phí mới không thay phí trên đơn đã đặt. Xem [chat với khách của admin](17-chat-khach-hang.md), [chatbot DeepSeek/VSLLM](12-chatbot-gemini.md) và [cách nạp danh mục 50 sản phẩm](../data/README-products.md).
 
 Khi diễn tập, dùng tài khoản và đơn giả lập: đặt → xác nhận → giao thành công → đối soát; thêm một đơn giao thất bại → nhận hoàn để kiểm tra tồn. Mở hai phiên khách/admin riêng để thử gửi/nhận chat. Kiểm tra desktop và chiều rộng 390 px, thao tác bàn phím, thông báo lỗi biểu mẫu và nút mở/thu nhỏ cửa sổ chat. Đây là checklist, không phải tuyên bố các bước đã được nghiệm thu trực quan.
 
 ## Đánh giá chatbot có thể chạy lại
 
-Bản mới nhất là [bảng v3](../evaluation/results/2026-11-30-v3/BANG-DANH-GIA.md), [Excel v3](../outputs/chatbot-v3-20261130/bang-danh-gia-chatbot-v3.xlsx), [log v3](../evaluation/results/2026-11-30-v3/responses.json), khóa tại tag `chatbot-eval-v3`. Đạt 23/30 theo chấm sơ bộ AI; giữ nguyên cả lỗi. Xem [quy trình v3](../evaluation/chatbot/v3/PROTOCOL.md) và [hướng dẫn demo](27-demo-chatbot-v3.md). Kiểm tra bằng `python3 scripts/verify-chatbot-v3.py` và tái tạo bảng bằng `python3 scripts/report-chatbot-v3.py`; hai lệnh này không gọi API. Muốn thu thập lại phải chọn thư mục mới và giữ nguyên kết quả cũ; lệnh gọi API nằm trong quy trình v3.
+Chatbot hiện dùng DeepSeek qua VSLLM; các kết quả [v3](../evaluation/results/2026-11-30-v3/BANG-DANH-GIA.md), [Excel](../outputs/chatbot-v3-20261130/bang-danh-gia-chatbot-v3.xlsx) và [log thô](../evaluation/results/2026-11-30-v3/responses.json) thuộc cấu hình Gemini/Tavily tại tag `chatbot-eval-v3`, không phải kết quả DeepSeek. Giữ nguyên cả các câu lỗi và điểm 23/30 lịch sử.
 
-Phần v2/v1 dưới đây giữ để tái lập lịch sử:
-
-Bản nộp hạn **06/12/2026** là [bảng v2 đã chạy 30 câu](../evaluation/results/2026-11-30-v2/BANG-DANH-GIA.md), kèm [Excel](../outputs/chatbot-v2-20261130/bang-danh-gia-chatbot-v2.xlsx) và [log thô](../evaluation/results/2026-11-30-v2/responses.json). V2 chốt ở tag `chatbot-eval-v2`, mỗi câu một lượt, dữ liệu kiểm thử tách biệt. Xem [quy trình v2](../evaluation/chatbot/v2/PROTOCOL.md) trước khi chạy lại bằng tên thư mục mới. Kiểm tra định nghĩa đã khóa bằng `python3 scripts/verify-chatbot-v2.py`; đối chiếu log/phiếu chấm và tái tạo bảng Markdown bằng `python3 scripts/report-chatbot-v2.py`. Thành công của bộ thu thập chỉ xác nhận đã ghi đủ 30 phản hồi, không có nghĩa cả 30 câu đúng.
-
-Lệnh dưới đây dành cho **v1 lịch sử, 30 × 3 lượt**:
-
-```bash
-mvn -B -Dtest=ChatbotEvaluationIT -Dchatbot.eval.live=true \
-  -Dchatbot.eval.output=evaluation/results/ten-dot-moi test
-```
-
-Lệnh này gọi Gemini thật, có thể tính phí/hạn mức; chỉ chạy khi chủ động đánh giá. Khóa đọc từ `GEMINI_API_KEY` hoặc tệp cục bộ đã được bỏ qua Git. Không đưa khóa vào tham số dòng lệnh. Mỗi câu là hội thoại mới, 30 câu × 3 lần; backend fixture tách biệt, không đọc/ghi đơn thật. Hệ thống chỉ gửi câu hỏi và tri thức truy xuất đến Gemini, không gửi đáp án/fixture. Mô hình và hash prompt/mã nguồn được ghi vào metadata.
-
-`ChatbotEvaluationIT` không tự chạy trong `mvn verify`. Thành công của bộ thu thập không đồng nghĩa đạt chất lượng. Kết quả nguyên văn, nguồn và dấu vết tra cứu nằm ngoài `evaluation/chatbot/v1`; chấm theo [quy trình đã khóa](../evaluation/chatbot/v1/PROTOCOL.md). Bộ thu thập kiểm tra tầng dịch vụ với danh tính mô phỏng; các kiểm thử tích hợp riêng kiểm tra HTTP, phiên và quyền trên DB thật. Phải nói rõ giới hạn này trong báo cáo.
+Kiểm tra các bộ đã khóa bằng `python3 scripts/verify-chatbot-history.py`. Runner cũ nằm ở [evaluation/legacy](../evaluation/legacy/README.md), ngoài Maven; muốn chạy lại dùng checkout riêng tại tag tương ứng và cấu hình cũ. Không dùng lệnh chạy Gemini trong bản DeepSeek hiện tại. Các kiểm thử tự động thông thường dùng phản hồi AI giả lập. Đã có [bộ 30 câu v4 chạy DeepSeek thật ở các nhánh AI](../evaluation/results/2026-12-02-v4/BANG-DANH-GIA.md), kết quả 22/30; [so sánh v3/v4](../evaluation/results/2026-12-02-v4/SO-SANH-V3-V4.md) tách 26 câu cùng rubric và 4 câu thay điều kiện nguồn. Chạy lại bằng `python3 scripts/run-chatbot-v4.py evaluation/results/ten-dot-moi`; không ghi đè kết quả đã lưu.
 
 ## Sao lưu và khôi phục thử
 
@@ -108,8 +97,8 @@ Giữ backup và `.runtime/` ngoài Git. Bản H2 trước chuyển vẫn đư�
 
 ## Giới hạn đã công bố
 
-Bản này chạy trên một máy và một tiến trình. Session, giới hạn đăng nhập/AI và lịch sử chatbot AI ở bộ nhớ; restart kết thúc phiên và ngữ cảnh AI. Tin nhắn khách–admin và trạng thái hội thoại lưu trong DB, vẫn còn sau khi đăng nhập lại; giới hạn gửi tin nhân viên được tính từ tin đã lưu. Gemini cần Internet và còn hạn mức; nếu không có AI, cửa hàng và tra cứu giá/tồn/đơn vẫn hoạt động. Không cần bật cổng ra Internet để bảo vệ đồ án.
+Bản này chạy trên một máy và một tiến trình. Session, giới hạn đăng nhập/AI và lịch sử chatbot AI ở bộ nhớ; restart kết thúc phiên và ngữ cảnh AI. Tin nhắn khách–admin và trạng thái hội thoại lưu trong DB, vẫn còn sau khi đăng nhập lại; giới hạn gửi tin nhân viên được tính từ tin đã lưu. DeepSeek qua VSLLM cần Internet và còn hạn mức; nếu không có AI, cửa hàng và tra cứu giá/tồn/đơn vẫn hoạt động. Không cần bật cổng ra Internet để bảo vệ đồ án.
 
-Trạng thái Gemini chỉ cho biết đã cấu hình, không bảo đảm dịch vụ luôn sẵn sàng. Xem phản hồi nguyên văn và kết quả chấm sơ bộ ở [biên bản nghiệm thu](14-nghiem-thu-1.0.0.md). Khi báo cáo điểm AI, nêu rõ Codex hỗ trợ chấm, không phải đánh giá mù bởi người độc lập.
+Trạng thái DeepSeek qua VSLLM chỉ cho biết đã cấu hình, không bảo đảm dịch vụ luôn sẵn sàng. Xem phản hồi nguyên văn và kết quả chấm sơ bộ ở [biên bản nghiệm thu](14-nghiem-thu-1.0.0.md). Khi báo cáo điểm AI, nêu rõ Codex hỗ trợ chấm, không phải đánh giá mù bởi người độc lập.
 
 Tham chiếu health/readiness: [Spring Boot Actuator endpoints](https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html).

@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-01T14:16:20.444414+07:00",
+  "base_commit": "62b941970c75c03713130aa109c69c9daa09502c",
+  "scope": "Fix A and B only; synthetic users, mock SMTP/Gemini; operational database unchanged",
+  "checks": {
+    "before": {
+      "tests": {
+        "total": 3,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "build_success": false,
+      "log_sha256": "ad8fa9c749b59b7ef4d3b8288156855e12a13e3bb9357e42625b30fe507ef88b"
+    },
+    "h2": {
+      "tests": {
+        "total": 213,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "build_success": true,
+      "log_sha256": "ea15afdb119ac207d804cb9adf1b56f6aed0cf5046c5ba714b49e5194fe9e8d4",
+      "private_chat_marker_absent_from_log": true
+    },
+    "mysql": {
+      "tests": {
+        "total": 213,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "build_success": true,
+      "log_sha256": "a2dd7d10546595b4ddac0534721a94142f8bae86b08259ce20b2395af8aefc43",
+      "private_chat_marker_absent_from_log": true
+    }
+  },
+  "source_sha256": {
+    "src/main/java/vn/sunicoffee/service/AccountService.java": "32303d757e9d158a365d62f2260f17a76de5650ae2070817b55282f062e63abd",
+    "src/main/java/vn/sunicoffee/web/ChatController.java": "a8535962ecaa594678493885bc9f156ce2f1aa4f3da265006494d64bc9be56a6",
+    "src/test/java/vn/sunicoffee/PasswordResetIntegrationTest.java": "d2eb4b6790ded9bc0530ad59878bb454bdbd6e2eb7ac5aecca1a09b5f86c77f5",
+    "src/test/java/vn/sunicoffee/ChatIntegrationTest.java": "37712021c10e2c155eb5cd358e8c08c93b35c0a036756c289e226e0462dccb8d"
+  },
+  "jar_sha256": "ca0894a042d45bf27fc0308f4e30ff3ed6a71922c984a88e4434bc9d72447fb2",
+  "notes": [
+    "Some migration tests explicitly use H2 in both Maven runs.",
+    "Before-fix regression failures are intentional; no failed test remains after the fixes.",
+    "Application containers were stopped before this task; no operational app/database was started."
+  ],
+  "docker_image_built": true
+}

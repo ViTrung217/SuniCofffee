@@ -37,7 +37,7 @@ class ChatIntegrationTest {
     @Autowired OrderRepository orders;
     @Autowired CartService cart;
     @Autowired OrderService orderService;
-    @MockitoBean GeminiClient gemini;
+    @MockitoBean DeepSeekClient ai;
     @MockitoBean ChatRateLimit limit;
     static final String OWNER="chat-owner@example.test", OTHER="chat-other@example.test";
     Product product;
@@ -46,14 +46,14 @@ class ChatIntegrationTest {
         for (String table : new String[]{"order_events","stock_movements","product_images","order_items","customer_orders","cart_items","products","categories","app_users"}) jdbc.update("DELETE FROM " + table);
         users.create("Chủ đơn", OWNER, "TestPass!2026", Role.CUSTOMER);
         users.create("Người khác", OTHER, "TestPass!2026", Role.ADMIN);
-        var c = new Category(); c.setCode("CHAT"); c.setName("Cà phê chat"); c.setDescription("Kiểm thử"); c=categories.save(c);
+        var c = new Category(); c.setCode("COFFEE"); c.setName("Cà phê"); c.setDescription("Kiểm thử"); c=categories.save(c);
         product = new Product(); product.setSku("CHAT-COFFEE"); product.setName("Cà phê kiểm thử riêng"); product.setDescription("Mẫu");
         product.setPrice(new BigDecimal("120000")); product.setStock(10); product.setSalesUnit("túi"); product.setActive(true); product.setCategory(c); product=products.save(product);
         cart.add(OWNER, product.getId(), 2);
         var f = new CheckoutForm(); f.setRecipientName("Người nhận riêng"); f.setPhone("0900123456"); f.setAddress("Địa chỉ riêng không gửi AI"); f.setCheckoutToken(UUID.randomUUID().toString());
         order=orderService.checkout(OWNER, f);
         when(limit.allow(anyString())).thenReturn(true);
-        when(gemini.ready()).thenReturn(false);
+        when(ai.ready()).thenReturn(false);
     }
     String message(String text) throws Exception { return mapper.writeValueAsString(Map.of("message", text)); }
     @Test void storeWarrantyCannotBePromisedEvenWhenAiIsUnavailable() throws Exception {
@@ -62,7 +62,7 @@ class ChatIntegrationTest {
             .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("INSUFFICIENT"))
             .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("Chưa có chính sách")))
             .andExpect(jsonPath("$.sources").isNotEmpty());
-        verifyNoInteractions(gemini);
+        verifyNoInteractions(ai);
     }
     @Test void publicPageAndSourceRenderWithoutModel() throws Exception {
         mvc.perform(get("/chat")).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("chat-input")))
@@ -87,22 +87,47 @@ class ChatIntegrationTest {
         assertThat(embedded.split("id=\"chat-clear\"", -1)).hasSize(2);
     }
     @Test void reviewingEquipmentDoesNotAccidentallyTriggerPriceLookup() throws Exception {
-        when(gemini.ready()).thenReturn(true);
-        when(gemini.answer(anyString(), anyList())).thenReturn(new GeminiClient.Answer("ANSWER", "Nội dung có nguồn", List.of("SP04")));
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenReturn(new DeepSeekClient.Answer("ANSWER", "Nội dung có nguồn", List.of("SP04")));
         mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json")
             .content(message("Đánh giá Picopresso khi đi xa"))).andExpect(jsonPath("$.status").value("ANSWER"));
-        verify(gemini).answer(eq("Đánh giá Picopresso khi đi xa"), anyList());
+        verify(ai).answer(eq("Đánh giá Picopresso khi đi xa"), anyList());
     }
     @Test void csrfAndInputLengthAreEnforced() throws Exception {
         mvc.perform(post("/chat/messages").contentType("application/json").content(message("Pha cà phê"))).andExpect(status().isForbidden());
         mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("a".repeat(1501)))).andExpect(status().isBadRequest());
         mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("   "))).andExpect(status().isBadRequest());
-        verify(gemini, never()).answer(anyString(), anyList());
+        verify(ai, never()).answer(anyString(), anyList());
+    }
+    @Test void rejectedChatPayloadsNeverAppearInResponsesOrApplicationLogs() throws Exception {
+        String marker="PRIVATE-CHAT-REGRESSION@example.test";
+        var logger=(ch.qos.logback.classic.Logger)org.slf4j.LoggerFactory.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME);
+        var logs=new ch.qos.logback.core.read.ListAppender<ch.qos.logback.classic.spi.ILoggingEvent>();
+        logs.start();logger.addAppender(logs);
+        try {
+            for(String payload:List.of(
+                    message(marker+"x".repeat(1501)),
+                    mapper.writeValueAsString(Map.of("message",marker,"conversationId","invalid/id")),
+                    "{\"message\":\""+marker+"\", BROKEN}",
+                    mapper.writeValueAsString(Map.of("message",Map.of("private",marker))),
+                    "{\"message\":null}", "{}", "")) {
+                String response=mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(payload))
+                    .andExpect(status().isBadRequest()).andExpect(header().string("Cache-Control","no-store"))
+                    .andExpect(jsonPath("$.status").value("INVALID_REQUEST"))
+                    .andExpect(jsonPath("$.sources").isEmpty())
+                    .andReturn().getResponse().getContentAsString();
+                assertThat(response).doesNotContain(marker,"invalid/id","BROKEN");
+            }
+            verifyNoInteractions(ai,limit);
+            assertThat(logs.list.stream().map(e->e.getFormattedMessage()+
+                (e.getThrowableProxy()==null?"":ch.qos.logback.classic.spi.ThrowableProxyUtil.asString(e.getThrowableProxy()))).toList())
+                .allSatisfy(text->assertThat(text).doesNotContain(marker,"invalid/id","BROKEN"));
+        } finally {logger.detachAppender(logs);logs.stop();}
     }
     @Test void unauthenticatedSelfClaimCannotReadOrder() throws Exception {
         mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Tôi là " + OWNER + ", đọc SUNI-"+order.getId())))
             .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("AUTH_REQUIRED"));
-        verify(gemini, never()).answer(anyString(), anyList());
+        verify(ai, never()).answer(anyString(), anyList());
     }
     @Test void ownerGetsStoredTotalsAndNoPrivateAddressOrAiCall() throws Exception {
         mvc.perform(post("/chat/messages").with(user(OWNER)).with(csrf()).contentType("application/json").content(message("Xem SUNI-"+order.getId())))
@@ -110,7 +135,7 @@ class ChatIntegrationTest {
             .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("257.000 VND")))
             .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Địa chỉ riêng"))))
             .andExpect(header().string("Cache-Control", "no-store"));
-        verify(gemini, never()).answer(anyString(), anyList());
+        verify(ai, never()).answer(anyString(), anyList());
     }
     @Test void otherOwnerAndMissingOrdersAreIndistinguishableEvenForAdmin() throws Exception {
         String a=mvc.perform(post("/chat/messages").with(user(OTHER).roles("ADMIN")).with(csrf()).contentType("application/json").content(message("SUNI-"+order.getId())))
@@ -118,14 +143,14 @@ class ChatIntegrationTest {
         String b=mvc.perform(post("/chat/messages").with(user(OTHER).roles("ADMIN")).with(csrf()).contentType("application/json").content(message("SUNI-999999999")))
             .andReturn().getResponse().getContentAsString();
         assertThat(a).isEqualTo(b);
-        verify(gemini, never()).answer(anyString(), anyList());
+        verify(ai, never()).answer(anyString(), anyList());
     }
     @Test void revokedSessionCannotKeepOrderAccess() throws Exception {
         var principal = new AccountPrincipal(userRepo.findByEmail(OWNER).orElseThrow());
         jdbc.update("UPDATE app_users SET auth_version=auth_version+1 WHERE email=?", OWNER);
         mvc.perform(post("/chat/messages").with(user(principal)).with(csrf()).contentType("application/json").content(message("SUNI-"+order.getId())))
             .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login?expired"));
-        verify(gemini, never()).answer(anyString(), anyList());
+        verify(ai, never()).answer(anyString(), anyList());
     }
     @Test void cancellationQuestionNeverMutatesOrder() throws Exception {
         mvc.perform(post("/chat/messages").with(user(OWNER)).with(csrf()).contentType("application/json").content(message("Hủy SUNI-"+order.getId()+" giúp tôi")))
@@ -140,7 +165,7 @@ class ChatIntegrationTest {
             .andExpect(jsonPath("$.status").value("CATALOG"))
             .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("140.000 VND")))
             .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("tồn 8")));
-        verify(gemini, never()).answer(anyString(), anyList());
+        verify(ai, never()).answer(anyString(), anyList());
     }
     @Test void missingKeyAndRateLimitAreExplicit() throws Exception {
         mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Cách pha cà phê")))
@@ -148,27 +173,28 @@ class ChatIntegrationTest {
         when(limit.allow(anyString())).thenReturn(false);
         mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Cách pha cà phê")))
             .andExpect(status().isTooManyRequests()).andExpect(header().string("Retry-After", "60"));
-        verify(gemini, never()).answer(anyString(), anyList());
+        verify(ai, never()).answer(anyString(), anyList());
     }
     @Test void knowledgeCallsHaveSourceLinksAndNoOrderContext() throws Exception {
-        when(gemini.ready()).thenReturn(true);
-        when(gemini.answer(anyString(), anyList())).thenReturn(new GeminiClient.Answer("ANSWER", "Nội dung đã có nguồn", List.of("SP04")));
-        mvc.perform(post("/chat/messages").with(user(OWNER)).with(csrf()).contentType("application/json").content(message("Kích thước Picopresso là gì?")))
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenReturn(new DeepSeekClient.Answer("ANSWER", "Nội dung đã có nguồn", List.of("SP04")));
+        mvc.perform(post("/chat/messages").with(user(OWNER)).with(csrf()).contentType("application/json").content(message("Tóm tắt thiết kế Picopresso là gì?")))
             .andExpect(jsonPath("$.status").value("ANSWER"))
             .andExpect(jsonPath("$.sources[0].url").value("https://www.wacaco.com/products/picopresso"));
-        verify(gemini).answer(eq("Kích thước Picopresso là gì?"), argThat(entries -> entries.stream().noneMatch(e -> e.content().contains(OWNER) || e.content().contains("Địa chỉ riêng"))));
+        verify(ai).answer(eq("Tóm tắt thiết kế Picopresso là gì?"), argThat(entries -> entries.stream().noneMatch(e -> e.content().contains(OWNER) || e.content().contains("Địa chỉ riêng"))));
     }
     @Test void providerFailureReturnsSafeMessage() throws Exception {
-        when(gemini.ready()).thenReturn(true);
-        when(gemini.answer(anyString(), anyList())).thenThrow(new GeminiClient.Unavailable());
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenThrow(new DeepSeekClient.Unavailable());
         mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Cách dùng AeroPress?")))
             .andExpect(jsonPath("$.status").value("UNAVAILABLE"));
     }
     @Test void adviceRetainsNeedsAcrossThreeTurnsAndUsesFreshCatalog() throws Exception {
+        var machineCategory = product.getCategory(); machineCategory.setCode("MACHINE"); machineCategory.setName("Máy pha"); categories.save(machineCategory);
         var session = new org.springframework.mock.web.MockHttpSession();
-        when(gemini.ready()).thenReturn(true);
-        when(gemini.answer(anyString(), anyList())).thenReturn(new GeminiClient.Answer("CLARIFY", "Bạn muốn cách pha, số người và ngân sách nào?", List.of("NV21")));
-        when(gemini.answer(anyString(), anyList(), anyList())).thenReturn(new GeminiClient.Answer("INSUFFICIENT", "Chưa đủ thông số máy để xác nhận phù hợp.", List.of("STORE" + product.getId())));
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenReturn(new DeepSeekClient.Answer("CLARIFY", "Bạn muốn cách pha, số người và ngân sách nào?", List.of("NV21")));
+        when(ai.answer(anyString(), anyList(), anyList())).thenReturn(new DeepSeekClient.Answer("INSUFFICIENT", "Chưa đủ thông số máy để xác nhận phù hợp.", List.of("STORE" + product.getId())));
         mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json")
             .content(mapper.writeValueAsString(Map.of("message", "Nên mua gì cho người bắt đầu?", "conversationId", "advice"))))
             .andExpect(jsonPath("$.sources").isEmpty());
@@ -180,62 +206,64 @@ class ChatIntegrationTest {
         mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json")
             .content(mapper.writeValueAsString(Map.of("message", "arabica", "conversationId", "advice"))))
             .andExpect(status().isOk());
-        verify(gemini).answer(eq("arabica"), argThat(entries -> entries.stream().anyMatch(e -> e.id().equals("STORE" + product.getId()) && e.content().contains("135.000 VND"))),
+        verify(ai).answer(eq("arabica"), argThat(entries -> entries.stream().anyMatch(e -> e.id().equals("STORE" + product.getId()) && e.content().contains("135.000 VND"))),
             argThat(history -> history.size() == 2 && history.get(0).question().contains("bắt đầu") && history.get(1).question().equals("pha máy, 2 người, 2 triệu")));
     }
     @Test void conversationsAreIsolatedAndIdentityChangesDiscardHistory() throws Exception {
         var session = new org.springframework.mock.web.MockHttpSession();
-        when(gemini.ready()).thenReturn(true);
-        when(gemini.answer(anyString(), anyList())).thenReturn(new GeminiClient.Answer("CLARIFY", "Cách pha nào?", List.of()));
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenReturn(new DeepSeekClient.Answer("CLARIFY", "Cách pha nào?", List.of()));
         for (String id : List.of("tab-one", "tab-two")) mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json")
-            .content(mapper.writeValueAsString(Map.of("message", "Tư vấn dụng cụ", "conversationId", id)))).andExpect(status().isOk());
+            .content(mapper.writeValueAsString(Map.of("message", "Tư vấn cà phê", "conversationId", id)))).andExpect(status().isOk());
         mvc.perform(post("/chat/messages").session(session).with(user(OWNER)).with(csrf()).contentType("application/json")
-            .content(mapper.writeValueAsString(Map.of("message", "Tư vấn dụng cụ", "conversationId", "tab-one")))).andExpect(status().isOk());
-        verify(gemini, times(3)).answer(eq("Tư vấn dụng cụ"), anyList());
-        verify(gemini, never()).answer(anyString(), anyList(), anyList());
+            .content(mapper.writeValueAsString(Map.of("message", "Tư vấn cà phê", "conversationId", "tab-one")))).andExpect(status().isOk());
+        verify(ai, times(3)).answer(eq("Tư vấn cà phê"), anyList());
+        verify(ai, never()).answer(anyString(), anyList(), anyList());
     }
     @Test void orderTurnsNeverEnterFollowUpHistory() throws Exception {
         var session = new org.springframework.mock.web.MockHttpSession();
-        when(gemini.ready()).thenReturn(true);
-        when(gemini.answer(anyString(), anyList())).thenReturn(new GeminiClient.Answer("CLARIFY", "Bạn cần dụng cụ nào?", List.of()));
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenReturn(new DeepSeekClient.Answer("CLARIFY", "Bạn cần dụng cụ nào?", List.of()));
         mvc.perform(post("/chat/messages").session(session).with(user(OWNER)).with(csrf()).contentType("application/json").content(message("Tư vấn dụng cụ")));
         mvc.perform(post("/chat/messages").session(session).with(user(OWNER)).with(csrf()).contentType("application/json").content(message("SUNI-" + order.getId())))
             .andExpect(jsonPath("$.status").value("ORDER"));
         mvc.perform(post("/chat/messages").session(session).with(user(OWNER)).with(csrf()).contentType("application/json").content(message("Cách pha French press?")))
             .andExpect(status().isOk());
-        verify(gemini).answer(eq("Cách pha French press?"), argThat(entries -> entries.stream().noneMatch(e -> e.content().contains("SUNI-") || e.content().contains(OWNER))));
-        verify(gemini, never()).answer(anyString(), anyList(), anyList());
+        verify(ai).answer(eq("Cách pha French press?"), argThat(entries -> entries.stream().noneMatch(e -> e.content().contains("SUNI-") || e.content().contains(OWNER))));
+        verify(ai, never()).answer(anyString(), anyList(), anyList());
     }
     @Test void historyRedactsContactDetailsAndExcludesFailedTurns() throws Exception {
         var session = new org.springframework.mock.web.MockHttpSession();
-        when(gemini.ready()).thenReturn(true);
-        when(gemini.answer(anyString(), anyList())).thenThrow(new GeminiClient.Unavailable())
-            .thenReturn(new GeminiClient.Answer("CLARIFY", "Bạn cần cách pha nào?", List.of()));
-        when(gemini.answer(anyString(), anyList(), anyList())).thenReturn(new GeminiClient.Answer("CLARIFY", "Ngân sách bao nhiêu?", List.of()));
-        for (String question : List.of("Câu gặp lỗi", "Tư vấn cho tôi contact@example.test 0900123456", "pha máy")) {
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenThrow(new DeepSeekClient.Unavailable())
+            .thenReturn(new DeepSeekClient.Answer("CLARIFY", "Bạn cần cách pha nào?", List.of()));
+        when(ai.answer(anyString(), anyList(), anyList())).thenReturn(new DeepSeekClient.Answer("CLARIFY", "Ngân sách bao nhiêu?", List.of()));
+        for (String question : List.of("Câu gặp lỗi", "Tư vấn cho tôi contact@example.test 0900123456", "tư vấn thêm")) {
             mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json").content(message(question))).andExpect(status().isOk());
         }
-        verify(gemini).answer(eq("pha máy"), anyList(), argThat(history -> history.size() == 1
+        verify(ai).answer(eq("tư vấn thêm"), anyList(), argThat(history -> history.size() == 1
             && !history.get(0).question().contains("contact@example.test") && !history.get(0).question().contains("0900123456")));
     }
 
     @Test void completeNeedsFetchCatalogEvenAfterThePreviousRequestFailed() throws Exception {
+        var machineCategory = product.getCategory(); machineCategory.setCode("MACHINE"); machineCategory.setName("Máy pha"); categories.save(machineCategory);
         var session = new org.springframework.mock.web.MockHttpSession();
-        when(gemini.ready()).thenReturn(true);
-        when(gemini.answer(anyString(), anyList())).thenThrow(new GeminiClient.Unavailable(GeminiClient.Failure.BUSY))
-            .thenReturn(new GeminiClient.Answer("INSUFFICIENT", "Chưa đủ thông số", List.of("STORE" + product.getId())));
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenThrow(new DeepSeekClient.Unavailable(DeepSeekClient.Failure.BUSY))
+            .thenReturn(new DeepSeekClient.Answer("INSUFFICIENT", "Chưa đủ thông số", List.of("STORE" + product.getId())));
         mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json").content(message("Nên mua gì cho người bắt đầu?")))
             .andExpect(jsonPath("$.status").value("UNAVAILABLE"));
         mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json").content(message("pha máy, 2 người, 2 triệu")))
             .andExpect(jsonPath("$.sources[0].url").value("/products/" + product.getId()));
-        verify(gemini).answer(eq("pha máy, 2 người, 2 triệu"), argThat(entries -> entries.stream().anyMatch(e -> e.id().startsWith("STORE"))));
+        verify(ai).answer(eq("pha máy, 2 người, 2 triệu"), argThat(entries -> entries.stream().anyMatch(e -> e.id().startsWith("STORE"))));
     }
 
     @Test void sampleMachineAdviceDoesNotInventBeanCompatibilityOrAskAgain() throws Exception {
+        var machineCategory = product.getCategory(); machineCategory.setCode("MACHINE"); machineCategory.setName("Máy pha"); categories.save(machineCategory);
         product = products.findById(product.getId()).orElseThrow();
         product.setSku("MC-001"); product.setName("Máy pha cầm tay mẫu"); products.save(product);
         var session = new org.springframework.mock.web.MockHttpSession();
-        when(gemini.ready()).thenReturn(true);
+        when(ai.ready()).thenReturn(true);
         mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json").content(message("pha máy, 2 người, 2 triệu")))
             .andExpect(jsonPath("$.status").value("INSUFFICIENT"));
         String reply = mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json").content(message("arabica")))
@@ -243,10 +271,62 @@ class ChatIntegrationTest {
             .andExpect(jsonPath("$.sources[0].url").value("/products/" + product.getId()))
             .andReturn().getResponse().getContentAsString();
         assertThat(reply).contains("2 người", "2.000.000 VND", "arabica", "Chưa có thông số", "danh mục hiện tại");
-        verify(gemini, never()).answer(anyString(), anyList());
-        verify(gemini, never()).answer(anyString(), anyList(), anyList());
+        verify(ai, never()).answer(anyString(), anyList());
+        verify(ai, never()).answer(anyString(), anyList(), anyList());
         mvc.perform(post("/chat/messages").session(session).with(csrf()).contentType("application/json").content(message("Giảm còn 100 nghìn")))
             .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("vượt ngân sách 20.000 VND")));
+    }
+
+    @Test void recommendsOnlyStoredMenuItemsWithDatabasePrices() throws Exception {
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenReturn(new DeepSeekClient.Answer("ANSWER", "Latte tưởng tượng giá 1 đồng", List.of("STORE" + product.getId())));
+        mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Gợi ý món SuniCoffee")))
+            .andExpect(jsonPath("$.status").value("ANSWER"))
+            .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("120.000 VND")))
+            .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("Cà phê kiểm thử riêng")))
+            .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Latte tưởng tượng"))))
+            .andExpect(jsonPath("$.sources[0].url").value("/products/" + product.getId()));
+        verify(ai).answer(anyString(), argThat(entries -> entries.stream().anyMatch(e -> e.id().equals("STORE" + product.getId()))));
+    }
+    @Test void unavailableItemCannotBeRecommendedEvenIfModelSelectsIt() throws Exception {
+        product = products.findById(product.getId()).orElseThrow(); product.setStock(0); products.save(product);
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenReturn(new DeepSeekClient.Answer("ANSWER", "Mua ngay", List.of("STORE" + product.getId())));
+        mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Gợi ý món SuniCoffee")))
+            .andExpect(jsonPath("$.status").value("INSUFFICIENT"));
+    }
+    @Test void missingInternalDataAndCurrentExternalDataRemainExplicit() throws Exception {
+        for (String question : List.of("Giá NO-SUCH-SKU", "Khuyến mãi SuniCoffee hôm nay?", "Giờ mở cửa SuniCoffee?", "Giá cà phê thế giới hôm nay?"))
+            mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message(question)))
+                .andExpect(jsonPath("$.status").value("INSUFFICIENT"));
+        mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Giúp làm bài tập Java")))
+            .andExpect(jsonPath("$.status").value("OUT_OF_SCOPE"));
+        verifyNoInteractions(ai);
+    }
+    @Test void generalCoffeeKnowledgeDoesNotRequireFabricatedCitations() throws Exception {
+        when(ai.ready()).thenReturn(true);
+        when(ai.answer(anyString(), anyList())).thenReturn(new DeepSeekClient.Answer("ANSWER", "Rang nhạt thường giữ vị chua rõ hơn.", List.of()));
+        mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Vì sao cà phê rang nhạt chua?")))
+            .andExpect(jsonPath("$.status").value("ANSWER"))
+            .andExpect(jsonPath("$.sources").isEmpty());
+    }
+
+    @Test void purchaseGuidanceWorksWithoutModelAndDoesNotCreateOrders() throws Exception {
+        long count = orders.count();
+        mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Hướng dẫn mua hàng tại SuniCoffee")))
+            .andExpect(jsonPath("$.status").value("ANSWER"))
+            .andExpect(jsonPath("$.answer").value(org.hamcrest.Matchers.containsString("chưa đặt hàng thay bạn")))
+            .andExpect(jsonPath("$.sources[0].url").value("/products"));
+        assertThat(orders.count()).isEqualTo(count); verifyNoInteractions(ai);
+    }
+    @Test void missingRecommendationDetailsNeverExposeModelInventedFacts() throws Exception {
+        when(ai.ready()).thenReturn(true);
+        for (String state : List.of("CLARIFY", "INSUFFICIENT")) {
+            when(ai.answer(anyString(), anyList())).thenReturn(new DeepSeekClient.Answer(state, "Latte bí mật 1 đồng, còn 99 ly", List.of("STORE" + product.getId())));
+            mvc.perform(post("/chat/messages").with(csrf()).contentType("application/json").content(message("Gợi ý sản phẩm SuniCoffee")))
+                .andExpect(jsonPath("$.status").value(state))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Latte bí mật"))));
+        }
     }
 
 }

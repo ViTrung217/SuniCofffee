@@ -27,6 +27,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class PasswordResetIntegrationTest {
     @Autowired PasswordResetService resets;
     @Autowired UserService users;
+    @Autowired AccountService accounts;
+    @Autowired org.springframework.transaction.PlatformTransactionManager transactions;
     @Autowired PasswordEncoder encoder;
     @Autowired JdbcTemplate db;
     @Autowired MockMvc mvc;
@@ -34,6 +36,53 @@ class PasswordResetIntegrationTest {
     private String token() {
         var captured=ArgumentCaptor.forClass(SimpleMailMessage.class);verify(mail,atLeastOnce()).send(captured.capture());
         return captured.getValue().getText().split("token=")[1].split("\\s")[0];
+    }
+    private vn.sunicoffee.web.form.PasswordForm passwordChange(String current, String next) {
+        var form=new vn.sunicoffee.web.form.PasswordForm();
+        form.setCurrentPassword(current);form.setPassword(next);form.setConfirmPassword(next);
+        return form;
+    }
+    @Test void authenticatedPasswordChangeInvalidatesOnlyThatUsersOutstandingResetLink() throws Exception {
+        var owner=users.create("Owner","change.reset@example.test","Password!123",Role.CUSTOMER);
+        var other=users.create("Other","other.reset@example.test","Password!123",Role.CUSTOMER);
+        resets.request(owner.getEmail());String old=token();
+        resets.request(other.getEmail());String otherToken=token();
+        long version=owner.getAuthVersion();
+        mvc.perform(post("/account/password").with(user(new AccountPrincipal(owner))).with(csrf())
+            .param("currentPassword","Password!123").param("password","Changed!123").param("confirmPassword","Changed!123"))
+            .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/login?passwordChanged"));
+        assertThat(owner.getAuthVersion()).isEqualTo(version+1);
+        assertThat(db.queryForObject("SELECT COUNT(*) FROM password_reset_tokens WHERE user_id=?",Integer.class,owner.getId())).isZero();
+        assertThatThrownBy(()->resets.reset(old,"OldLink!123","OldLink!123")).isInstanceOf(BusinessException.class);
+        assertThat(encoder.matches("Changed!123",owner.getPasswordHash())).isTrue();
+        resets.reset(otherToken,"OtherNew!123","OtherNew!123");
+        assertThat(encoder.matches("OtherNew!123",other.getPasswordHash())).isTrue();
+        resets.request(owner.getEmail());String fresh=token();
+        resets.reset(fresh,"FreshLink!123","FreshLink!123");
+        assertThat(encoder.matches("FreshLink!123",owner.getPasswordHash())).isTrue();
+    }
+    @Test void rejectedPasswordChangePreservesOutstandingResetLink() {
+        var owner=users.create("Owner","rejected.change@example.test","Password!123",Role.CUSTOMER);
+        resets.request(owner.getEmail());String old=token();
+        assertThatThrownBy(()->accounts.password(owner.getEmail(),passwordChange("Incorrect!123","Changed!123")))
+            .isInstanceOf(BusinessException.class);
+        resets.reset(old,"ValidReset!123","ValidReset!123");
+        assertThat(encoder.matches("ValidReset!123",owner.getPasswordHash())).isTrue();
+    }
+    @Test @Transactional(propagation=org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
+    void rollingBackPasswordChangeAlsoRestoresResetLink() {
+        var owner=users.create("Owner","rollback.change@example.test","Password!123",Role.CUSTOMER);
+        try {
+            resets.request(owner.getEmail());String old=token();
+            new org.springframework.transaction.support.TransactionTemplate(transactions).executeWithoutResult(tx->{
+                accounts.password(owner.getEmail(),passwordChange("Password!123","Changed!123"));
+                assertThat(db.queryForObject("SELECT COUNT(*) FROM password_reset_tokens WHERE user_id=?",Integer.class,owner.getId())).isZero();
+                tx.setRollbackOnly();
+            });
+            assertThat(encoder.matches("Password!123",accounts.byEmail(owner.getEmail()).getPasswordHash())).isTrue();
+            resets.reset(old,"AfterRollback!123","AfterRollback!123");
+            assertThat(encoder.matches("AfterRollback!123",accounts.byEmail(owner.getEmail()).getPasswordHash())).isTrue();
+        } finally {db.update("DELETE FROM app_users WHERE id=?",owner.getId());}
     }
     @Test void singleUseHashedTokenResetsPasswordAndRevokesSessions() {
         var u=users.create("Khách","reset@example.com","Password!123",Role.CUSTOMER);

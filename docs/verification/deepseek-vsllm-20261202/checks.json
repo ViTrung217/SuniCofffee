@@ -1,0 +1,444 @@
+{
+  "checked_at": "2026-12-02T02:01:29.788769+07:00",
+  "model": "deepseek-v4.1-flash-官方",
+  "endpoint": "https://vsllm.cc/v1/chat/completions",
+  "command": "mvn -B -Ddebug=false verify",
+  "database": "H2 isolated test database",
+  "totals": {
+    "tests": 203,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "suite": "vn.sunicoffee.ChatIntegrationTest",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.GoogleLoginIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.LoginThrottleTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.ManagementIntegrationTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.MigrationUpgradeTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.PasswordResetIntegrationTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.ProductEngagementIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.ReleaseIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.SampleActivityIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.SampleCatalogIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.SepayPaymentConcurrencyTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.SepayPaymentIntegrationTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.ShippingIntegrationTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.ShopIntegrationTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.SkuMigrationUpgradeTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.SupportConcurrencyTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.SupportIntegrationTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.TimestampPrecisionIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.UploadHttpIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.chat.AdviceNeedsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.chat.ChatConversationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.chat.ChatFixtureBackendTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.chat.ChatFlexibilityTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.chat.ChatRateLimitTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.chat.DeepSeekClientTest",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.chat.KnowledgeBaseTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "vn.sunicoffee.payment.SepayClientTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "additional_checks": {
+    "historical_v1_v2_v3_locks": "passed via scripts/verify-chatbot-history.py",
+    "payment_lifecycle": "passed",
+    "storefront_lifecycle": "passed",
+    "chat_javascript_syntax": "passed",
+    "sepay_configuration_helper": "4 tests passed",
+    "google_configuration_helper": "2 tests passed",
+    "git_diff_check": "passed",
+    "obsolete_provider_classes_in_jar": []
+  },
+  "jar_sha256": "cf679c5abe279d20e7e2856f4452561a512d091bf669507abe902cfb3444f42a",
+  "live_vsllm": {
+    "tested": true,
+    "checked_at": "2026-12-02T02:49:33.657779+07:00",
+    "model": "deepseek-v4.1-flash-官方",
+    "real_ai_answers": 2,
+    "http_cases": 6,
+    "http_200_cases": 6,
+    "evidence": "live-vsllm.json",
+    "latency_seconds": [
+      10.84,
+      23.24
+    ],
+    "scope": "Connectivity and routing smoke check; not full quality evaluation or SLA."
+  },
+  "mysql": {
+    "tested": true,
+    "checked_at": "2026-12-02T02:04:15.161156+07:00",
+    "database": "sunicoffee_test",
+    "host_port": 13306,
+    "totals": {
+      "tests": 203,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "suite": "vn.sunicoffee.ChatIntegrationTest",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.GoogleLoginIntegrationTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.LoginThrottleTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.ManagementIntegrationTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.MigrationUpgradeTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.PasswordResetIntegrationTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.ProductEngagementIntegrationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.ReleaseIntegrationTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.SampleActivityIntegrationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.SampleCatalogIntegrationTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.SepayPaymentConcurrencyTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.SepayPaymentIntegrationTest",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.ShippingIntegrationTest",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.ShopIntegrationTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.SkuMigrationUpgradeTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.SupportConcurrencyTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.SupportIntegrationTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.TimestampPrecisionIntegrationTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.UploadHttpIntegrationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.chat.AdviceNeedsTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.chat.ChatConversationTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.chat.ChatFixtureBackendTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.chat.ChatFlexibilityTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.chat.ChatRateLimitTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.chat.DeepSeekClientTest",
+        "tests": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.chat.KnowledgeBaseTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "vn.sunicoffee.payment.SepayClientTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "note": "Upgrade tests explicitly configured for H2 still run H2; normal integration tests including chatbot use the isolated MySQL database."
+  },
+  "application_deployed": true,
+  "historical_evaluations": "v1-v3 retained byte-identical; not DeepSeek quality results",
+  "docker": {
+    "image": "sha256:d1d1dbd40974d7c898ccab4ba466a77a39ffb7159bdb6da8221a4c7ca34f13fa",
+    "container": "sunicoffee-app-1",
+    "jar_matches_local": true,
+    "readiness": "UP",
+    "http_checks": "http.json",
+    "build": "docker build -t sunicoffee-app .",
+    "compose_build_note": "Direct Docker build used to avoid Compose Bake Unicode path normalization mismatch."
+  }
+}
