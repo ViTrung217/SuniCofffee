@@ -1,0 +1,10 @@
+{
+  "verified_on": "2026-12-04",
+  "source_commit": "bb7f1db42cf96493198d34b356cfafb6a2f2d232",
+  "clone_method": "Fresh local git clone --no-hardlinks of the handoff commit before pushing; same tracked objects as the commit to publish.",
+  "working_tree_clean_before_and_after": true,
+  "source_patch_empty": true,
+  "test_credentials": "Only ignored local MySQL test secret files supplied; no application runtime data or API key required.",
+  "result": "Both targeted MySQL tests pass; 10 HTTP last-item races pass and all 500 measured flow samples succeed.",
+  "scope": "Local reproducibility check, not production load or remote CI result."
+}

@@ -1,0 +1,20 @@
+{
+  "started_at" : "2026-12-04T00:15:20.926748+07:00",
+  "base_url" : "http://127.0.0.1:58594",
+  "database" : "sunicoffee_defense_20261204001506",
+  "mysql" : "8.4.13",
+  "isolation" : "REPEATABLE-READ",
+  "java" : "25.0.1",
+  "os" : "Mac OS X 26.0.1 aarch64",
+  "workers" : 5,
+  "iterations_per_worker" : 20,
+  "warmup_per_worker" : 2,
+  "http_timeout_seconds" : 30,
+  "login_limit_test_override" : 10000,
+  "login_limit_application_default" : 20,
+  "scope" : "Real local HTTP + Spring + MySQL; 5 closed-loop workers, no think time. HTML responses only, no browser assets/JS/TLS. Synthetic fixtures; no external API.",
+  "performance_final_stock" : 390,
+  "performance_orders_including_warmup" : 110,
+  "passed" : true,
+  "finished_at" : "2026-12-04T00:15:30.130833+07:00"
+}

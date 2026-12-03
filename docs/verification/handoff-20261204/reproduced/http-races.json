@@ -1,0 +1,421 @@
+[ {
+  "round" : 1,
+  "product_id" : 1,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "http://127.0.0.1:58594/orders/1",
+    "stock_error" : false,
+    "end_offset_ms" : 50.229125,
+    "order_created" : true,
+    "start_offset_ms" : 0.753542,
+    "http_status" : 302,
+    "customer" : "A"
+  }, {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 60.224667,
+    "order_created" : false,
+    "start_offset_ms" : 0.742042,
+    "http_status" : 200,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 1,
+    "user_id" : 1,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 2,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 1
+  } ],
+  "passed" : true
+}, {
+  "round" : 2,
+  "product_id" : 2,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "http://127.0.0.1:58594/orders/2",
+    "stock_error" : false,
+    "end_offset_ms" : 21.932667,
+    "order_created" : true,
+    "start_offset_ms" : 0.142542,
+    "http_status" : 302,
+    "customer" : "A"
+  }, {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 29.413167,
+    "order_created" : false,
+    "start_offset_ms" : 0.133917,
+    "http_status" : 200,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 2,
+    "user_id" : 3,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 4,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 2
+  } ],
+  "passed" : true
+}, {
+  "round" : 3,
+  "product_id" : 3,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "http://127.0.0.1:58594/orders/3",
+    "stock_error" : false,
+    "end_offset_ms" : 16.237209,
+    "order_created" : true,
+    "start_offset_ms" : 0.138209,
+    "http_status" : 302,
+    "customer" : "A"
+  }, {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 23.740917,
+    "order_created" : false,
+    "start_offset_ms" : 0.130125,
+    "http_status" : 200,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 3,
+    "user_id" : 5,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 6,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 3
+  } ],
+  "passed" : true
+}, {
+  "round" : 4,
+  "product_id" : 4,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "http://127.0.0.1:58594/orders/4",
+    "stock_error" : false,
+    "end_offset_ms" : 13.668291,
+    "order_created" : true,
+    "start_offset_ms" : 0.148166,
+    "http_status" : 302,
+    "customer" : "A"
+  }, {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 20.824041,
+    "order_created" : false,
+    "start_offset_ms" : 0.138458,
+    "http_status" : 200,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 4,
+    "user_id" : 7,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 8,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 4
+  } ],
+  "passed" : true
+}, {
+  "round" : 5,
+  "product_id" : 5,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "http://127.0.0.1:58594/orders/5",
+    "stock_error" : false,
+    "end_offset_ms" : 13.557666,
+    "order_created" : true,
+    "start_offset_ms" : 0.145916,
+    "http_status" : 302,
+    "customer" : "A"
+  }, {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 20.365708,
+    "order_created" : false,
+    "start_offset_ms" : 0.136,
+    "http_status" : 200,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 5,
+    "user_id" : 9,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 10,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 5
+  } ],
+  "passed" : true
+}, {
+  "round" : 6,
+  "product_id" : 6,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "http://127.0.0.1:58594/orders/6",
+    "stock_error" : false,
+    "end_offset_ms" : 14.619083,
+    "order_created" : true,
+    "start_offset_ms" : 0.22575,
+    "http_status" : 302,
+    "customer" : "A"
+  }, {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 21.385,
+    "order_created" : false,
+    "start_offset_ms" : 0.215333,
+    "http_status" : 200,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 6,
+    "user_id" : 11,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 12,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 6
+  } ],
+  "passed" : true
+}, {
+  "round" : 7,
+  "product_id" : 7,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 18.451833,
+    "order_created" : false,
+    "start_offset_ms" : 0.162625,
+    "http_status" : 200,
+    "customer" : "A"
+  }, {
+    "location" : "http://127.0.0.1:58594/orders/7",
+    "stock_error" : false,
+    "end_offset_ms" : 12.454875,
+    "order_created" : true,
+    "start_offset_ms" : 0.15275,
+    "http_status" : 302,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 7,
+    "user_id" : 14,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 13,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 7
+  } ],
+  "passed" : true
+}, {
+  "round" : 8,
+  "product_id" : 8,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 18.299292,
+    "order_created" : false,
+    "start_offset_ms" : 0.159125,
+    "http_status" : 200,
+    "customer" : "A"
+  }, {
+    "location" : "http://127.0.0.1:58594/orders/8",
+    "stock_error" : false,
+    "end_offset_ms" : 12.357458,
+    "order_created" : true,
+    "start_offset_ms" : 0.14975,
+    "http_status" : 302,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 8,
+    "user_id" : 16,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 15,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 8
+  } ],
+  "passed" : true
+}, {
+  "round" : 9,
+  "product_id" : 9,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "http://127.0.0.1:58594/orders/9",
+    "stock_error" : false,
+    "end_offset_ms" : 11.702416,
+    "order_created" : true,
+    "start_offset_ms" : 0.153541,
+    "http_status" : 302,
+    "customer" : "A"
+  }, {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 17.432166,
+    "order_created" : false,
+    "start_offset_ms" : 0.1445,
+    "http_status" : 200,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 9,
+    "user_id" : 17,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 18,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 9
+  } ],
+  "passed" : true
+}, {
+  "round" : 10,
+  "product_id" : 10,
+  "initial_stock" : 1,
+  "initial_carts" : 2,
+  "attempts" : [ {
+    "location" : "http://127.0.0.1:58594/orders/10",
+    "stock_error" : false,
+    "end_offset_ms" : 11.834916,
+    "order_created" : true,
+    "start_offset_ms" : 0.152541,
+    "http_status" : 302,
+    "customer" : "A"
+  }, {
+    "location" : "",
+    "stock_error" : true,
+    "end_offset_ms" : 17.952833,
+    "order_created" : false,
+    "start_offset_ms" : 0.144166,
+    "http_status" : 200,
+    "customer" : "B"
+  } ],
+  "final_stock" : 0,
+  "orders" : [ {
+    "id" : 10,
+    "user_id" : 19,
+    "status" : "PENDING",
+    "quantity" : 1,
+    "unit_price" : 95000,
+    "total" : 95000
+  } ],
+  "remaining_carts" : [ {
+    "user_id" : 20,
+    "quantity" : 1
+  } ],
+  "stock_movements" : [ {
+    "type" : "SALE",
+    "quantity_delta" : -1,
+    "balance_after" : 0,
+    "order_id" : 10
+  } ],
+  "passed" : true
+} ]

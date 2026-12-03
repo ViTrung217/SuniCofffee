@@ -1,0 +1,14 @@
+{
+  "captured_at": "2026-12-04T00:15:06.479791+07:00",
+  "canonical_repository": "https://github.com/ViTrung217/SuniCofffee",
+  "tag": "progress-2026-11-29",
+  "tag_object_type": "tag",
+  "tag_object_sha": "1289ff789f846a7e3bea224a0552da1e65189fec",
+  "tag_target_commit": "8edef4adf27b817297780141479ff2df4490e99a",
+  "baseline_commit": "74c27bb1a102e18d635c2612adf7b500454bce29",
+  "report_cleanup_commit": "308dbe2b24c0412d84a4d426b5be7651c3834214",
+  "local_head": "bb7f1db42cf96493198d34b356cfafb6a2f2d232",
+  "remote_refs": "62b941970c75c03713130aa109c69c9daa09502c\trefs/heads/main\n1289ff789f846a7e3bea224a0552da1e65189fec\trefs/tags/progress-2026-11-29\n8edef4adf27b817297780141479ff2df4490e99a\trefs/tags/progress-2026-11-29^{}",
+  "report_changes_after_tag": "bb7f1db42cf96493198d34b356cfafb6a2f2d232 2026-12-04T00:14:36+07:00 Deliver reproducible DeepSeek chatbot and defense test evidence\n308dbe2b24c0412d84a4d426b5be7651c3834214 2026-11-29T23:28:28+07:00 Remove redundant reports and consolidate project documentation",
+  "application_diff_tag_to_cleanup": ""
+}
