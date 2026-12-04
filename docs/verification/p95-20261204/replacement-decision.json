@@ -1,0 +1,10 @@
+{
+  "decided_at": "2026-12-04T08:50:54.505609+07:00",
+  "previous_run": ".runtime/p95-acceptance-20261204",
+  "reason": "Previous run invalid due to clock/workload interruptions, not due to p95 or error-rate failure.",
+  "same_source_commit": "e2f376d03b8084a42767a2a1c0985f14e8adbaa6",
+  "same_plan_sha256": "3f46ec8c39d1f40c446e47a64453e22700ab4f046d6cca4187bdc230e32f8d62",
+  "replacement_run": ".runtime/p95-acceptance-20261204-replacement",
+  "additional_environment_control": "macOS caffeinate -disu keeps the host awake while the collector runs; no application/test/threshold changes.",
+  "review": "Inspect wall-clock start intervals and Hikari discontinuity warnings before accepting the numerical verdict. Preserve both runs."
+}

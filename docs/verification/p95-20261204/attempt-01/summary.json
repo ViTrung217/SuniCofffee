@@ -1,0 +1,74 @@
+{
+  "outcome": "PASS",
+  "valid": true,
+  "source_commit": "e2f376d03b8084a42767a2a1c0985f14e8adbaa6",
+  "decision_status": "STUDENT_SELECTED_BEFORE_RUN",
+  "flows": {
+    "login": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 122.4448955,
+      "p95_ms": 132.759292,
+      "max_ms": 154.2075,
+      "threshold_ms": 500,
+      "passed": true
+    },
+    "search": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 32.736437499999994,
+      "p95_ms": 60.585666,
+      "max_ms": 92.324708,
+      "threshold_ms": 200,
+      "passed": true
+    },
+    "product_detail": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 81.9046875,
+      "p95_ms": 129.973,
+      "max_ms": 149.200917,
+      "threshold_ms": 200,
+      "passed": true
+    },
+    "add_to_cart": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 57.1823335,
+      "p95_ms": 95.219333,
+      "max_ms": 102.860584,
+      "threshold_ms": 300,
+      "passed": true
+    },
+    "checkout_cod": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 135.561083,
+      "p95_ms": 221.343875,
+      "max_ms": 259.362375,
+      "threshold_ms": 500,
+      "passed": true
+    }
+  },
+  "http_429": 0,
+  "raw_sha256": {
+    "host.json": "93c3bfba52bee5432ab7e28f41e7ef8ea3ef8b8f02a246205cec8cf0aa65e242",
+    "plan.json": "3f46ec8c39d1f40c446e47a64453e22700ab4f046d6cca4187bdc230e32f8d62",
+    "source.json": "b7938900f4bbe6c1e0fc6e16792dc493a909033f6bc38282fd25f7080d2aaaf3",
+    "samples.json": "68844f3b9d5aaff7a4783399d3a9b1c06f381ecbee248dc2c6361f89385b46be",
+    "maven.txt": "52bf3dfa5c83bff48a66962596f556e354e8e46cf70842f607f01b529104ca92",
+    "samples.jsonl": "e462ae32591be1b24e4154842aeb35a921b5f985ab2f1107a3a5474c40c58135",
+    "environment.json": "0210ba9b98ea023288f5432cf27589f733471f5e1c446876ce07bdd8f6818389",
+    "execution.json": "445091a4d09b5737b046511931dfc538ee987c8dca522fc3ffc3db8275682936"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "attempt": "attempt-01",
+  "acceptance_outcome": "INVALID",
+  "automatic_numeric_outcome": "PASS",
+  "reason": "Observed wall-clock gaps depart substantially from the declared paced workload. Do not treat numerical thresholds alone as acceptance. Cause of clock/workload discontinuity not established.",
+  "clock_gaps_over_10s": [
+    {
+      "previous_start": "2026-12-04T01:20:38.538509+07:00",
+      "next_start": "2026-12-04T01:36:39.473476+07:00",
+      "gap_seconds": 960.934967,
+      "next_warmup": true
+    },
+    {
+      "previous_start": "2026-12-04T01:36:42.725065+07:00",
+      "next_start": "2026-12-04T01:52:44.617281+07:00",
+      "gap_seconds": 961.892216,
+      "next_warmup": true
+    },
+    {
+      "previous_start": "2026-12-04T01:52:47.857663+07:00",
+      "next_start": "2026-12-04T02:10:15.739997+07:00",
+      "gap_seconds": 1047.882334,
+      "next_warmup": true
+    },
+    {
+      "previous_start": "2026-12-04T02:10:15.739997+07:00",
+      "next_start": "2026-12-04T02:27:21.654936+07:00",
+      "gap_seconds": 1025.914939,
+      "next_warmup": true
+    },
+    {
+      "previous_start": "2026-12-04T02:27:24.899996+07:00",
+      "next_start": "2026-12-04T02:42:34.780777+07:00",
+      "gap_seconds": 909.880781,
+      "next_warmup": true
+    },
+    {
+      "previous_start": "2026-12-04T02:42:38.018979+07:00",
+      "next_start": "2026-12-04T02:58:39.962704+07:00",
+      "gap_seconds": 961.943725,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T02:58:39.962704+07:00",
+      "next_start": "2026-12-04T03:16:09.840356+07:00",
+      "gap_seconds": 1049.877652,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T03:16:13.084106+07:00",
+      "next_start": "2026-12-04T03:28:23.994851+07:00",
+      "gap_seconds": 730.910745,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T03:29:06.243676+07:00",
+      "next_start": "2026-12-04T03:44:36.477993+07:00",
+      "gap_seconds": 930.234317,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T03:44:39.728660+07:00",
+      "next_start": "2026-12-04T04:00:22.658693+07:00",
+      "gap_seconds": 942.930033,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T04:00:25.909758+07:00",
+      "next_start": "2026-12-04T04:16:10.816641+07:00",
+      "gap_seconds": 944.906883,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T04:17:00.261163+07:00",
+      "next_start": "2026-12-04T04:33:36.432566+07:00",
+      "gap_seconds": 996.171403,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T04:33:36.432566+07:00",
+      "next_start": "2026-12-04T04:35:22.369156+07:00",
+      "gap_seconds": 105.93659,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T04:36:07.869847+07:00",
+      "next_start": "2026-12-04T04:53:43.068115+07:00",
+      "gap_seconds": 1055.198268,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T04:54:31.872376+07:00",
+      "next_start": "2026-12-04T04:59:35.516993+07:00",
+      "gap_seconds": 303.644617,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T05:00:17.766799+07:00",
+      "next_start": "2026-12-04T05:18:02.142981+07:00",
+      "gap_seconds": 1064.376182,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T05:18:05.396845+07:00",
+      "next_start": "2026-12-04T05:22:38.125271+07:00",
+      "gap_seconds": 272.728426,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T05:22:41.372806+07:00",
+      "next_start": "2026-12-04T05:39:10.611228+07:00",
+      "gap_seconds": 989.238422,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T05:39:13.865837+07:00",
+      "next_start": "2026-12-04T05:41:19.600185+07:00",
+      "gap_seconds": 125.734348,
+      "next_warmup": false
+    }
+  ],
+  "elapsed_wall_seconds": 15681.892614,
+  "model_or_threshold_changed": false,
+  "source_commit": "e2f376d03b8084a42767a2a1c0985f14e8adbaa6",
+  "measured_errors": {
+    "login": 0,
+    "search": 0,
+    "product_detail": 0,
+    "add_to_cart": 0,
+    "checkout_cod": 0
+  }
+}

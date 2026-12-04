@@ -1,0 +1,72 @@
+{
+  "attempt": "attempt-02",
+  "acceptance_outcome": "INVALID",
+  "automatic_numeric_outcome": "FAIL",
+  "reason": "Observed wall-clock gaps depart substantially from the declared paced workload. Do not treat numerical thresholds alone as acceptance. Cause of clock/workload discontinuity not established.",
+  "clock_gaps_over_10s": [
+    {
+      "previous_start": "2026-12-04T08:51:19.571412+07:00",
+      "next_start": "2026-12-04T08:55:29.053628+07:00",
+      "gap_seconds": 249.482216,
+      "next_warmup": true
+    },
+    {
+      "previous_start": "2026-12-04T08:56:14.490599+07:00",
+      "next_start": "2026-12-04T08:57:01.745042+07:00",
+      "gap_seconds": 47.254443,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T08:57:43.994681+07:00",
+      "next_start": "2026-12-04T08:58:31.456809+07:00",
+      "gap_seconds": 47.462128,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T08:59:16.964587+07:00",
+      "next_start": "2026-12-04T09:09:02.782100+07:00",
+      "gap_seconds": 585.817513,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T09:09:45.065213+07:00",
+      "next_start": "2026-12-04T09:12:41.432731+07:00",
+      "gap_seconds": 176.367518,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T09:13:26.936837+07:00",
+      "next_start": "2026-12-04T09:16:40.682469+07:00",
+      "gap_seconds": 193.745632,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T09:17:22.932556+07:00",
+      "next_start": "2026-12-04T09:24:44.308950+07:00",
+      "gap_seconds": 441.376394,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T09:25:29.804065+07:00",
+      "next_start": "2026-12-04T09:41:28.013860+07:00",
+      "gap_seconds": 958.209795,
+      "next_warmup": false
+    },
+    {
+      "previous_start": "2026-12-04T09:41:28.013860+07:00",
+      "next_start": "2026-12-04T09:57:57.878852+07:00",
+      "gap_seconds": 989.864992,
+      "next_warmup": false
+    }
+  ],
+  "elapsed_wall_seconds": 4969.547965,
+  "model_or_threshold_changed": false,
+  "source_commit": "e2f376d03b8084a42767a2a1c0985f14e8adbaa6",
+  "measured_errors": {
+    "login": 0,
+    "search": 0,
+    "product_detail": 40,
+    "add_to_cart": 40,
+    "checkout_cod": 40
+  }
+}

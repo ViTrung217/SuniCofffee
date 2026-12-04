@@ -56,3 +56,7 @@ Cấu hình limiter bằng vận hành không làm môi trường test trở th�
 4. Đọc bảng Đạt/Không đạt/Không hợp lệ và giữ toàn bộ log. Chép nguyên bộ kết quả vào thư mục bằng chứng, commit kết quả bằng commit tiếp theo; không sửa nguồn của lượt đã đo.
 
 Collector: [run-p95-acceptance.py](../scripts/run-p95-acceptance.py). Test HTTP: [P95AcceptanceIT.java](../src/test/java/vn/sunicoffee/P95AcceptanceIT.java). Công thức và đối chiếu: [report-p95-acceptance.py](../scripts/report-p95-acceptance.py). Phần lập kế hoạch, công cụ và tài liệu có hỗ trợ AI Codex.
+
+## 5. Kết quả thực hiện
+
+Đã commit kế hoạch trước đo tại `e2f376d03b8084a42767a2a1c0985f14e8adbaa6`. Hai lần thu thập đều giữ lại; hiện **chưa có kết quả nghiệm thu hợp lệ** do gián đoạn thời gian, lượt thay thế còn vượt tỷ lệ lỗi. Xem [báo cáo và log](33-ket-qua-ke-hoach-p95-20261204.md). Không áp ngược ngưỡng vào số đo cũ và không tiếp tục chạy lại đến khi được điểm đẹp.

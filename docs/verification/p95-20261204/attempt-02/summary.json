@@ -1,0 +1,74 @@
+{
+  "outcome": "FAIL",
+  "valid": true,
+  "source_commit": "e2f376d03b8084a42767a2a1c0985f14e8adbaa6",
+  "decision_status": "STUDENT_SELECTED_BEFORE_RUN",
+  "flows": {
+    "login": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 124.29487499999999,
+      "p95_ms": 132.710542,
+      "max_ms": 133.95925,
+      "threshold_ms": 500,
+      "passed": true
+    },
+    "search": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 9.4019585,
+      "p95_ms": 15.154375,
+      "max_ms": 32.85025,
+      "threshold_ms": 200,
+      "passed": true
+    },
+    "product_detail": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 40,
+      "error_rate": 0.4,
+      "p50_ms": 20.030603999999997,
+      "p95_ms": 31.172917,
+      "max_ms": 34.616041,
+      "threshold_ms": 200,
+      "passed": false
+    },
+    "add_to_cart": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 40,
+      "error_rate": 0.4,
+      "p50_ms": 11.497708,
+      "p95_ms": 19.394125,
+      "max_ms": 34.109458,
+      "threshold_ms": 300,
+      "passed": false
+    },
+    "checkout_cod": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 40,
+      "error_rate": 0.4,
+      "p50_ms": 27.7683535,
+      "p95_ms": 50.171208,
+      "max_ms": 184.753583,
+      "threshold_ms": 500,
+      "passed": false
+    }
+  },
+  "http_429": 0,
+  "raw_sha256": {
+    "host.json": "93c3bfba52bee5432ab7e28f41e7ef8ea3ef8b8f02a246205cec8cf0aa65e242",
+    "plan.json": "3f46ec8c39d1f40c446e47a64453e22700ab4f046d6cca4187bdc230e32f8d62",
+    "source.json": "46839af2001a9698f207bb84aa88bbadc12c3ea1bad3fac01f4375c9c90dd732",
+    "samples.json": "eaa15da507d7d7d0fa306c09b43872dc23e38bf1e18dbe7230ceb94ad1513c7d",
+    "maven.txt": "54b4e3ecfe062d0bec8c5f2cc28ea661e50c33ec9af9b0b8a29acf3f5bcaa5f2",
+    "samples.jsonl": "2ae7d54a6cefe942105d6885b09c786ac84117cb4094673722a2dc80d06097a2",
+    "environment.json": "1e0840047ca0b0ccc4c197087593e3df1244dbeb13a7a938ee6760e9cd067886",
+    "execution.json": "445091a4d09b5737b046511931dfc538ee987c8dca522fc3ffc3db8275682936"
+  }
+}
