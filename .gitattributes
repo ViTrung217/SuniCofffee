@@ -9,3 +9,4 @@ docs/verification/defense-20261203/*-maven.log -whitespace
 docs/verification/handoff-20261204/*-maven.txt -whitespace
 docs/verification/handoff-20261204/reproduced/*-maven.log -whitespace
 docs/verification/p95-20261204/**/maven.txt -whitespace
+docs/verification/p95-20261205/**/maven.txt -whitespace

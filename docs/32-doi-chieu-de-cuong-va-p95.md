@@ -60,3 +60,7 @@ Collector: [run-p95-acceptance.py](../scripts/run-p95-acceptance.py). Test HTTP:
 ## 5. Kết quả thực hiện
 
 Đã commit kế hoạch trước đo tại `e2f376d03b8084a42767a2a1c0985f14e8adbaa6`. Hai lần thu thập đều giữ lại; hiện **chưa có kết quả nghiệm thu hợp lệ** do gián đoạn thời gian, lượt thay thế còn vượt tỷ lệ lỗi. Xem [báo cáo và log](33-ket-qua-ke-hoach-p95-20261204.md). Không áp ngược ngưỡng vào số đo cũ và không tiếp tục chạy lại đến khi được điểm đẹp.
+
+## 6. Cập nhật lượt hợp lệ ngày 05/12/2026
+
+Đã có [lượt thay thế hợp lệ](34-ket-qua-p95-20261205.md), chạy từ commit `98b258bbc0026a1a376f94d561ed6c156066d948` sau xác nhận máy hoạt động liên tục. Cả năm luồng đạt ngưỡng đã chọn và lỗi 0/100 mỗi luồng; giữ limiter 20/phút/IP. Các lượt gián đoạn ngày 04/12 và lỗi khởi động ngày 05/12 tiếp tục được giữ trong hồ sơ, không thay log hoặc áp ngược ngưỡng.

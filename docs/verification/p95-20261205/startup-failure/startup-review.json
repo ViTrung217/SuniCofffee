@@ -1,0 +1,7 @@
+{
+  "outcome": "INVALID_STARTUP",
+  "measured_samples": 0,
+  "reason": "Spring context failed with connection refused to MySQL test port 13306. Test container was subsequently observed exited with code 137; exact cause not established.",
+  "source_unchanged": true,
+  "not_retried_for_score": true
+}

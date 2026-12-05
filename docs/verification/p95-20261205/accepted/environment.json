@@ -1,0 +1,23 @@
+{
+  "started_at" : "2026-12-05T09:42:16.605348+07:00",
+  "java" : "25.0.1",
+  "os" : "Mac OS X 26.0.1 aarch64",
+  "mysql" : "8.4.13",
+  "database" : "sunicoffee_p95_20261205094209",
+  "isolation" : "REPEATABLE-READ",
+  "login_limit_per_minute_per_ip" : 20,
+  "login_limiter_override" : false,
+  "login_start_spacing_ms" : 3250,
+  "http_timeout_seconds" : 30,
+  "workers" : 5,
+  "measured_per_flow" : 100,
+  "warmup_per_flow" : 10,
+  "scope" : "Real localhost HTTP, one application process and isolated MySQL. Login phase paced across one source IP; four shopping flows run as concurrent closed-loop journeys after authentication. No assets, JavaScript rendering, TLS or external APIs.",
+  "completed" : true,
+  "final_stock" : 390,
+  "order_count" : 110,
+  "sold_quantity" : 110,
+  "sale_delta" : -110,
+  "remaining_cart_lines" : 0,
+  "finished_at" : "2026-12-05T09:48:14.512902+07:00"
+}

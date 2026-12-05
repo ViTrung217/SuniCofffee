@@ -1,0 +1,9 @@
+{
+  "decided_at": "2026-12-05T09:42:08.784417+07:00",
+  "reason": "Restart after pre-sampling database connection failure. Test MySQL restarted and TCP handshake verified. No samples were collected by the failed invocation.",
+  "source_commit": "98b258bbc0026a1a376f94d561ed6c156066d948",
+  "plan_sha256": "3f46ec8c39d1f40c446e47a64453e22700ab4f046d6cca4187bdc230e32f8d62",
+  "failed_invocation": ".runtime/p95-acceptance-20261205",
+  "new_run": ".runtime/p95-acceptance-20261205-stable",
+  "user_confirmed_awake": true
+}

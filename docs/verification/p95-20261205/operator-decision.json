@@ -1,0 +1,11 @@
+{
+  "decided_at": "2026-12-05T09:40:45.034802+07:00",
+  "user_confirmation": "Máy đang mở và sẵn sàng hoạt động liên tục 10 phút.",
+  "reason": "Replacement for two interrupted runs; operator confirmed prior sleep/lid closure. Not selected based on numerical p95.",
+  "source_commit": "98b258bbc0026a1a376f94d561ed6c156066d948",
+  "plan_sha256": "3f46ec8c39d1f40c446e47a64453e22700ab4f046d6cca4187bdc230e32f8d62",
+  "environment_control": "caffeinate -disu while collector runs",
+  "prior_runs": "docs/verification/p95-20261204",
+  "new_run": ".runtime/p95-acceptance-20261205",
+  "thresholds_or_test_code_changed": false
+}

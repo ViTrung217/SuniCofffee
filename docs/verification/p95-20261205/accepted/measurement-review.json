@@ -1,0 +1,19 @@
+{
+  "reviewed_on": "2026-12-05",
+  "acceptance_outcome": "PASS",
+  "automatic_outcome": "PASS",
+  "clock_and_workload_stable": true,
+  "wall_duration_seconds": 357.907554,
+  "login_interarrival_min_seconds": 3.244633,
+  "login_interarrival_max_seconds": 3.255047,
+  "hikari_clock_warnings": 0,
+  "source_matches_committed_revision": true,
+  "source_commit": "98b258bbc0026a1a376f94d561ed6c156066d948",
+  "plan_unchanged_since_pre_run_commit": "e2f376d03b8084a42767a2a1c0985f14e8adbaa6",
+  "json_and_jsonl_match": true,
+  "raw_hashes_valid": true,
+  "all_failed_samples_in_denominator": true,
+  "operator_confirmed_awake": true,
+  "environment_control": "caffeinate -disu",
+  "scope": "Accepted only for the fixed local workload and student-selected thresholds, not advisor approval or a production SLA. Prior invalid runs retained."
+}

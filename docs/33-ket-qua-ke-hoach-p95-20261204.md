@@ -1,5 +1,7 @@
 # Kết quả thực hiện kế hoạch p95 — 04/12/2026
 
+**Cập nhật 05/12:** đã có [lượt thay thế hợp lệ](34-ket-qua-p95-20261205.md). Báo cáo này vẫn giữ kết luận không hợp lệ đối với riêng hai lượt ngày 04/12.
+
 **Chưa có lượt nghiệm thu hợp lệ.** Ngưỡng được chọn và commit trước khi đo; không thay đổi sau khi xem kết quả. Có hai lần thu thập, cả hai đều được giữ nguyên. Lần thứ hai được quyết định thay thế do gián đoạn thời gian của lần đầu, không phải để chọn lại điểm thấp hơn.
 
 Commit mã và kế hoạch trước cả hai lượt: `e2f376d03b8084a42767a2a1c0985f14e8adbaa6`. Đây là ngưỡng sinh viên lựa chọn theo gợi ý GVHD; không ghi là GVHD đã phê duyệt.
