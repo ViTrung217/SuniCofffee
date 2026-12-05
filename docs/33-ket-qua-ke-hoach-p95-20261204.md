@@ -34,3 +34,11 @@ Mỗi thư mục giữ summary.json và AUTO-RESULTS.md do công thức sinh ra,
 Không tự chạy thêm lần thứ ba. Cần xác định và khắc phục việc đồng hồ/máy bị gián đoạn, giữ máy hoạt động liên tục trong khoảng 7–10 phút và thống nhất một lượt thay thế được ghi rõ lý do. Giữ nguyên ngưỡng; nếu sửa công cụ hoặc tiêu chí lỗi của hành trình thì commit thay đổi trước lượt đó. Các số đo 03/12 tiếp tục chỉ là tham chiếu.
 
 Phần chuẩn bị, chạy và kiểm tra bằng chứng có hỗ trợ AI Codex. Báo cáo này ghi nhận vấn đề của phép đo, không phải giấy xác nhận nghiệm thu của GVHD.
+
+## Bổ sung xác nhận của sinh viên — 05/12/2026
+
+Sinh viên xác nhận máy có ngủ hoặc gập màn hình trong lúc chạy. Thông tin này phù hợp với các khoảng gián đoạn đã ghi nhận; không còn coi điều kiện máy liên tục hoạt động là được bảo đảm. Đây là xác nhận vận hành của sinh viên, không phải bằng chứng độc lập về nguyên nhân từng phản hồi lỗi hoặc từng cảnh báo đồng hồ.
+
+Hai lượt cũ tiếp tục không dùng làm nghiệm thu; giữ nguyên log, số đo và ngưỡng. Chỉ thực hiện lượt thay thế sau khi sinh viên xác nhận có thể giữ máy mở và hoạt động liên tục khoảng 10 phút. Công cụ, rate limit 20/phút/IP và số mẫu giữ nguyên; mọi lượt mới vẫn phải ghi commit trước đo.
+
+[Xác nhận được lưu](verification/p95-20261204/operator-confirmation-20261205.json).

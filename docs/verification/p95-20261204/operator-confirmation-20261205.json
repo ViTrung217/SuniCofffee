@@ -1,0 +1,8 @@
+{
+  "recorded_on": "2026-12-05",
+  "source": "Student response in the project conversation",
+  "reported_condition": "Máy có ngủ hoặc gập màn hình trong lúc chạy.",
+  "interpretation": "The reported sleep/lid closure is consistent with recorded long wall-clock gaps. It supports rejecting the interrupted runs; it does not independently prove the cause of each HTTP failure or each clock warning.",
+  "historical_verdict": "Both previous runs remain unsuitable for acceptance. Raw logs, numerical results, thresholds and source commits are unchanged.",
+  "next_run_condition": "Await confirmation that the machine can remain open and awake for approximately 10 minutes. Use the same thresholds, 20/min/IP login limiter and sample counts; record a new committed source revision before collection."
+}
