@@ -18,6 +18,7 @@ public class SecurityConfig {
             .orElseThrow(() -> new UsernameNotFoundException("Tài khoản không tồn tại"));
     }
     @Bean SecurityFilterChain securityFilterChain(HttpSecurity http,UserRepository users,org.springframework.beans.factory.ObjectProvider<org.springframework.security.oauth2.client.registration.ClientRegistrationRepository> clients,vn.sunicoffee.service.GoogleAccountService google,@org.springframework.beans.factory.annotation.Value("${app.security.login-attempts-per-minute:20}") int loginLimit) throws Exception {
+        var successHandler = new RoleAwareAuthenticationSuccessHandler();
         if(clients.getIfAvailable()!=null) {
             var delegate=new org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService();
             http.oauth2Login(oauth -> oauth.loginPage("/login")
@@ -29,7 +30,7 @@ public class SecurityConfig {
                         throw new org.springframework.security.oauth2.core.OAuth2AuthenticationException(new org.springframework.security.oauth2.core.OAuth2Error("account_conflict"));
                     }
                 }))
-                .defaultSuccessUrl("/",false).failureUrl("/login?googleError"));
+                .successHandler(successHandler).failureUrl("/login?googleError"));
         }
         return http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/health", "/actuator/health/liveness", "/actuator/health/readiness").permitAll()
@@ -40,10 +41,11 @@ public class SecurityConfig {
                 .requestMatchers("/support", "/support/**").hasRole("CUSTOMER")
                 .anyRequest().authenticated())
             .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
-            .formLogin(form -> form.loginPage("/login").usernameParameter("email").defaultSuccessUrl("/",false).permitAll())
+            .formLogin(form -> form.loginPage("/login").usernameParameter("email").successHandler(successHandler).permitAll())
             .logout(logout -> logout.logoutSuccessUrl("/?logout"))
             .addFilterBefore(new LoginThrottleFilter(loginLimit),org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class)
-            .addFilterBefore(new AccountStateFilter(users),org.springframework.security.web.access.intercept.AuthorizationFilter.class)
+            .addFilterBefore(new AdminAreaFilter(),org.springframework.security.web.access.intercept.AuthorizationFilter.class)
+            .addFilterBefore(new AccountStateFilter(users),AdminAreaFilter.class)
             .build(); // CSRF protection and session fixation protection remain enabled.
     }
 }

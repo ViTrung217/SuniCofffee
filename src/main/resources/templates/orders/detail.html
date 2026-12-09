@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<html th:classappend="${adminWorkspace} ? 'admin-workspace' : ''" lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Chi tiết đơn hàng')}"></head>
 <body><header th:replace="~{fragments/layout :: header}"></header>
 <main id="main-content" class="container">

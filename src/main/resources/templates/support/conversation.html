@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<html th:classappend="${adminWorkspace} ? 'admin-workspace' : ''" lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head><th:block th:replace="~{fragments/layout :: assets}"></th:block><meta name="_csrf" th:content="${_csrf.token}"><title>Chat với cửa hàng · SuniCoffee</title><link rel="stylesheet" th:href="@{/css/support.css}"><script defer th:src="@{/js/support.js}"></script></head>
 <body th:classappend="${embedded} ? 'support-embedded' : ''">
 <th:block th:unless="${embedded}"><header th:replace="~{fragments/layout :: header}"></header></th:block>

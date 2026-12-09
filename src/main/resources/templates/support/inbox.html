@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<!DOCTYPE html><html th:classappend="${adminWorkspace} ? 'admin-workspace' : ''" lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Chat khách hàng')}"></head>
 <body><header th:replace="~{fragments/layout :: header}"></header><main id="main-content" class="container">
 <nav th:replace="~{fragments/layout :: adminnav}"></nav><h1>Chat khách hàng</h1><p class="muted">Hộp thư chung của quản trị. Mở một hội thoại để đọc và trả lời; tin chưa đọc được tính chung cho đội ngũ quản trị.</p>

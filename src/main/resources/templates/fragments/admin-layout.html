@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body><th:block th:fragment="header">
+<a class="skip-link" href="#main-content">Đến nội dung chính</a>
+<button class="admin-backdrop" type="button" aria-label="Đóng điều hướng" tabindex="-1" hidden></button>
+<aside class="admin-sidebar" id="admin-sidebar" aria-label="Khu quản trị">
+<a class="admin-brand" th:href="@{/admin/revenue}"><span class="admin-brand-mark">S</span><span>SuniCoffee<small>MANAGEMENT WORKSPACE</small></span></a>
+<div class="admin-sidebar-heading"><span>ĐIỀU HÀNH CỬA HÀNG</span><button class="admin-nav-close" type="button" aria-label="Đóng điều hướng">×</button></div>
+<nav class="admin-navigation" aria-label="Điều hướng quản trị">
+<a th:href="@{/admin/revenue}" th:aria-current="${adminSection == 'revenue'} ? 'page' : null"><span aria-hidden="true">▥</span>Phân tích</a>
+<a th:href="@{/admin/orders}" th:aria-current="${adminSection == 'orders'} ? 'page' : null"><span aria-hidden="true">▤</span>Đơn hàng</a>
+<a th:href="@{/admin/products}" th:aria-current="${adminSection == 'products'} ? 'page' : null"><span aria-hidden="true">▦</span>Sản phẩm</a>
+<a th:href="@{/admin/categories}" th:aria-current="${adminSection == 'categories'} ? 'page' : null"><span aria-hidden="true">◫</span>Danh mục</a>
+<a th:href="@{/admin/inventory}" th:aria-current="${adminSection == 'inventory'} ? 'page' : null"><span aria-hidden="true">⇄</span>Nhập / xuất kho</a>
+<a th:href="@{/admin/support}" th:aria-current="${adminSection == 'support'} ? 'page' : null"><span aria-hidden="true">▣</span>Hộp thư khách hàng</a>
+<a th:href="@{/admin/users}" th:aria-current="${adminSection == 'users'} ? 'page' : null"><span aria-hidden="true">◎</span>Tài khoản</a>
+</nav>
+<div class="admin-sidebar-bottom"><p><span class="admin-role-dot"></span> Không gian dành cho quản trị viên</p><a th:href="@{/account}" th:aria-current="${adminSection == 'account'} ? 'page' : null">Hồ sơ &amp; bảo mật <span aria-hidden="true">↗</span></a><form th:action="@{/logout}" method="post"><button class="admin-logout">Đăng xuất <span aria-hidden="true">→</span></button></form></div>
+</aside>
+<header class="admin-topbar"><div class="admin-topbar-start"><button type="button" class="admin-menu-toggle" aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở điều hướng quản trị">☰</button><div><span class="admin-breadcrumb">Không gian quản trị <span aria-hidden="true">/</span></span><strong th:text="${adminPageTitle}">Phân tích</strong></div></div><a class="admin-identity" th:href="@{/account}"><span class="admin-avatar" aria-hidden="true">A</span><span><b>Quản trị viên</b><small sec:authentication="name"></small></span><span aria-hidden="true">⌄</span></a></header>
+</th:block></body></html>

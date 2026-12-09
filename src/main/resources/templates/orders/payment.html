@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<!DOCTYPE html><html th:classappend="${adminWorkspace} ? 'admin-workspace' : ''" lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Thanh toán QR')}"></head>
 <body><header th:replace="~{fragments/layout :: header}"></header>
 <main id="main-content" class="container">

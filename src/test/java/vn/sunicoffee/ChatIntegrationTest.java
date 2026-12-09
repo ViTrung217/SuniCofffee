@@ -137,12 +137,21 @@ class ChatIntegrationTest {
             .andExpect(header().string("Cache-Control", "no-store"));
         verify(ai, never()).answer(anyString(), anyList());
     }
-    @Test void otherOwnerAndMissingOrdersAreIndistinguishableEvenForAdmin() throws Exception {
-        String a=mvc.perform(post("/chat/messages").with(user(OTHER).roles("ADMIN")).with(csrf()).contentType("application/json").content(message("SUNI-"+order.getId())))
-            .andExpect(jsonPath("$.status").value("NOT_FOUND")).andReturn().getResponse().getContentAsString();
-        String b=mvc.perform(post("/chat/messages").with(user(OTHER).roles("ADMIN")).with(csrf()).contentType("application/json").content(message("SUNI-999999999")))
-            .andReturn().getResponse().getContentAsString();
+    @Test void otherOwnerAndMissingOrdersAreIndistinguishable() throws Exception {
+        String visitor = "chat-other-customer@example.test";
+        users.create("Khách khác", visitor, "TestPass!2026", Role.CUSTOMER);
+        String a=mvc.perform(post("/chat/messages").with(user(visitor).roles("CUSTOMER")).with(csrf()).contentType("application/json").content(message("SUNI-"+order.getId())))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("NOT_FOUND")).andReturn().getResponse().getContentAsString();
+        String b=mvc.perform(post("/chat/messages").with(user(visitor).roles("CUSTOMER")).with(csrf()).contentType("application/json").content(message("SUNI-999999999")))
+            .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(a).isEqualTo(b);
+        verify(ai, never()).answer(anyString(), anyList());
+    }
+    @Test void adminCannotUseCustomerChatToReadAnyOrder() throws Exception {
+        for (String number : new String[]{"SUNI-"+order.getId(), "SUNI-999999999"}) {
+            mvc.perform(post("/chat/messages").with(user(OTHER).roles("ADMIN")).with(csrf())
+                .contentType("application/json").content(message(number))).andExpect(status().isForbidden());
+        }
         verify(ai, never()).answer(anyString(), anyList());
     }
     @Test void revokedSessionCannotKeepOrderAccess() throws Exception {

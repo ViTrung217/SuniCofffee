@@ -145,7 +145,7 @@ class PasswordResetIntegrationTest {
     @Test void profileSupportLinkRespectsRole() throws Exception {
         var admin=users.create("Quản trị","link.admin@example.com","Password!123",Role.ADMIN);
         var customer=users.create("Khách","link.customer@example.com","Password!123",Role.CUSTOMER);
-        mvc.perform(get("/account").with(user(new AccountPrincipal(admin)))).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("href=\"/admin/support\">Chat với cửa hàng")));
+        mvc.perform(get("/account").with(user(new AccountPrincipal(admin)))).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Hồ sơ quản trị")));
         mvc.perform(get("/account").with(user(new AccountPrincipal(customer)))).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("href=\"/support\">Chat với cửa hàng")));
     }
 }

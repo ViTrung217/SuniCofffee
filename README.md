@@ -32,6 +32,7 @@ Bản triển khai dùng dữ liệu đã chốt: chuyển database và thư m�
 | Nhóm | Nội dung |
 | --- | --- |
 | Khách hàng | Đăng ký/đăng nhập Google hoặc mật khẩu, yêu thích, đánh giá, hồ sơ, đổi/khôi phục mật khẩu qua email (cần SMTP), tìm/lọc sản phẩm, giỏ riêng, đặt COD/QR SePay, xem và hủy đơn còn chờ xác nhận |
+| Quản trị | Đăng nhập vào thẳng Phân tích (`/admin/revenue`), sidebar quản lý riêng trên máy tính/điện thoại; có hồ sơ và đổi mật khẩu, không dùng giỏ hàng/đặt hàng/chatbot của khách |
 | Sản phẩm | Danh mục, thêm/sửa/ngừng bán, thư viện tối đa 6 ảnh JPG/PNG, mỗi ảnh tối đa 5 MB, kiểm tra nội dung ảnh |
 | Tài khoản | Phân quyền, khóa/mở, vô hiệu hóa phiên khi đổi quyền/mật khẩu; giữ ít nhất một admin hoạt động |
 | Kho | Nhật ký tồn đầu/nhập/xuất, trừ khi đặt, hoàn khi hủy/nhận hàng hoàn; giao dịch và khóa tồn |
@@ -40,6 +41,8 @@ Bản triển khai dùng dữ liệu đã chốt: chuyển database và thư m�
 | Chat nhân viên | Khách đăng nhập trao đổi trực tiếp với admin; hộp thư, số chưa đọc, đóng/mở lại và lịch sử lưu DB |
 | Chatbot | DeepSeek qua VSLLM (`deepseek-v4.1-flash-官方`), 55 mục tri thức có nguồn và kiến thức cà phê chung, ngữ cảnh hội thoại, giá/tồn hiện hành; không tra web, chỉ tra cứu đơn thuộc tài khoản đã xác thực |
 | Vận hành | MySQL Docker, H2 dự phòng/kiểm thử, Flyway, health/readiness, graceful shutdown, backup/restore kiểm tra |
+
+Vai trò quản trị lấy từ tài khoản trong database, không suy ra từ tên email. Cả đăng nhập mật khẩu và Google đều dùng cùng quy tắc: admin luôn vào Phân tích (bỏ qua trang đã lưu trước đăng nhập); khách tiếp tục trang đang cần truy cập. Với phiên admin, URL mua hàng chuyển về Phân tích, yêu cầu ghi dữ liệu mua hàng trả HTTP 403. Muốn kiểm tra trải nghiệm khách, đăng xuất và dùng tài khoản khách riêng.
 
 QR SePay đã có mã tích hợp, cần cấu hình tài khoản và kiểm chứng với dịch vụ thật; xem [hướng dẫn SePay](docs/18-thanh-toan-sepay.md). Khôi phục mật khẩu qua email đã có luồng xử lý; cần cấu hình SMTP theo [hướng dẫn](docs/20-khoi-phuc-mat-khau.md). API hãng vận chuyển, khuyến mại, đa chi nhánh và giá vốn/lợi nhuận nằm ngoài phạm vi đồ án đã chốt. Không mô tả các mục này là chức năng đã triển khai.
 

@@ -26,7 +26,7 @@ public class AdminController {
     }
     @org.springframework.beans.factory.annotation.Autowired private OrderHistoryService history;
     @org.springframework.beans.factory.annotation.Autowired private ShippingPolicy shipping;
-    @GetMapping String home() { return "redirect:/admin/products"; }
+    @GetMapping String home() { return "redirect:/admin/revenue"; }
     @GetMapping("/products") String products(@RequestParam(defaultValue="") String q,@RequestParam(defaultValue="0") int page,Model m) {
         if(q.length()>100) q=q.substring(0,100);
         m.addAttribute("products",products.search(q,null,true,PageRequest.of(Math.max(0,page),20,Sort.by("id")))); m.addAttribute("q",q); return "admin/products";
