@@ -1,0 +1,41 @@
+{
+  "base_commit": "e06847a8dc2090254e233c954d16e78c250dd639",
+  "source_sha256": {
+    "src/main/java/vn/sunicoffee/service/ProductSearchService.java": "6e2e69cee3a69bd6c429cc6a9184fb1e5c401a0ada7f3fa0dcfe612d1f7e2db7",
+    "src/test/java/vn/sunicoffee/ShopIntegrationTest.java": "1e06678506175f1385b3db6cca4ecffed3d3ed6bff9568bed2fc6fcb741801a0",
+    "src/test/java/vn/sunicoffee/SampleCatalogIntegrationTest.java": "9e8b1da6c543d6557ee1455f7ed8dc0b0bbae80d30a64beeb3fcfbfec6b4ff1a"
+  },
+  "before_fix": {
+    "tests": 2,
+    "errors": 2,
+    "cause": "Page offset exceeds Integer.MAX_VALUE"
+  },
+  "first_full_run": {
+    "tests": 255,
+    "errors": 1,
+    "reason": "Existing ranked-search test still expected empty results for an unsupported offset; updated to the explicit HTTP 400 contract while retaining the supported boundary check."
+  },
+  "h2_full": {
+    "tests": 255,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mysql_regression": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "database": "sunicoffee_pagination_20261212235510",
+    "mysql": "8.4.13"
+  },
+  "redaction": "Local project/home path replaced in published log copies. Test data are synthetic. Raw originals retained locally.",
+  "log_sha256": {
+    "before-fix.txt": "e506d6da0d4512de3e68e1bc7d12c527650e22adfe8f97366ec1ae702d4b2d7f",
+    "after-fix.txt": "2b8d45a5a4f93427fbe553c167214407139350514581bf043bb8ffff0655fef5",
+    "h2-first-pass.txt": "065123716f5f59738c2b4330062cb8bf96b96b2a11ac86ea6165e0f18c5fe146",
+    "h2-verify.txt": "42e5cc996fe6b71650fc1aa1c1be832833d4935c78ee121d6b4e429cde32932b",
+    "mysql-regression.txt": "dcb399b796a7b0ceee625d35dbda402f55277ddc3f6f8a765ffc1b944c1e1933"
+  }
+}

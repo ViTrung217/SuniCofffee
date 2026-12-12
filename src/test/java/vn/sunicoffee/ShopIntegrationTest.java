@@ -82,6 +82,31 @@ class ShopIntegrationTest {
         var u=users.findByEmail("new@example.test").orElseThrow(); assertThat(u.getRole()).isEqualTo(Role.CUSTOMER);
         assertThat(u.getPasswordHash()).isNotEqualTo("NewPass!2026"); assertThat(encoder.matches("NewPass!2026",u.getPasswordHash())).isTrue();
     }
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints={178956971,Integer.MAX_VALUE})
+    void oversizedCatalogPageIsRejectedBeforeQuery(int page) throws Exception {
+        for(String path:new String[]{"/","/products","/api/products"}) {
+            for(String query:new String[]{"","cà phê"}) {
+                mvc.perform(get(path).param("page",Integer.toString(page)).param("q",query))
+                    .andExpect(status().isBadRequest());
+                mvc.perform(get(path).param("page",Integer.toString(page)).param("q",query)
+                        .param("category",category.getId().toString()))
+                    .andExpect(status().isBadRequest());
+            }
+        }
+    }
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(ints={-1,0,1,178956970})
+    void supportedCatalogPagesKeepExistingBehavior(int page) throws Exception {
+        for(String query:new String[]{"","cà phê"}) {
+            mvc.perform(get("/products").param("page",Integer.toString(page)).param("q",query))
+                .andExpect(status().isOk());
+            mvc.perform(get("/api/products").param("page",Integer.toString(page)).param("q",query))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.page").value(Math.max(0,page)))
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.items.length()").value(page<=0?1:0));
+        }
+    }
     @Test void registrationRejectsInvalidAndDuplicateData() throws Exception {
         mvc.perform(post("/register").with(csrf()).param("fullName","").param("email","bad").param("password","short").param("confirmPassword","x"))
             .andExpect(status().isOk()).andExpect(model().attributeHasErrors("form"));

@@ -1,0 +1,47 @@
+{
+  "readiness": "UP",
+  "checks": [
+    {
+      "path": "/",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "path": "/products",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "path": "/api/products",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "path": "/?page=2147483647",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "path": "/products?page=2147483647",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "path": "/api/products?page=2147483647",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "path": "/api/products?page=178956971&q=ca%20phe",
+      "expected": 400,
+      "actual": 400
+    },
+    {
+      "path": "/api/products?page=178956970",
+      "expected": 200,
+      "actual": 200
+    }
+  ],
+  "read_only": true,
+  "environment": "Docker app on localhost:8080, MySQL operational database; GET requests only."
+}

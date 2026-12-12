@@ -62,8 +62,11 @@ class SampleCatalogIntegrationTest {
         assertThat(first.getContent()).hasSize(12);
         assertThat(second.getContent()).isNotEmpty();
         assertThat(first.getContent()).extracting(Product::getId).doesNotContainAnyElementsOf(second.getContent().stream().map(Product::getId).toList());
-        assertThat(searchService.search("ca phe",null,Integer.MAX_VALUE).getContent()).isEmpty();
-        assertThat(searchService.search("ca phe",null,Integer.MAX_VALUE).getTotalElements()).isEqualTo(first.getTotalElements());
+        assertThat(searchService.search("ca phe",null,Integer.MAX_VALUE/12).getContent()).isEmpty();
+        assertThat(searchService.search("ca phe",null,Integer.MAX_VALUE/12).getTotalElements()).isEqualTo(first.getTotalElements());
+        assertThatThrownBy(()->searchService.search("ca phe",null,Integer.MAX_VALUE))
+            .isInstanceOfSatisfying(org.springframework.web.server.ResponseStatusException.class,
+                ex->assertThat(ex.getStatusCode()).isEqualTo(org.springframework.http.HttpStatus.BAD_REQUEST));
     }
     @Test void relatedProductsAreSameCategoryVisibleAndRankedByAvailabilityThenPrice() throws Exception {
         importer.refresh();

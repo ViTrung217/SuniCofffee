@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import vn.sunicoffee.domain.Product;
 import vn.sunicoffee.repository.ProductRepository;
 
@@ -21,6 +23,9 @@ public class ProductSearchService {
         String q=query==null?"":query.strip();
         if(q.length()>100) q=q.substring(0,100);
         var pageable=PageRequest.of(Math.max(0,page),12,Sort.by("id"));
+        // JPA accepts only int offsets; validate both SQL and ranked-search requests consistently.
+        if(pageable.getOffset()>Integer.MAX_VALUE)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Số trang vượt giới hạn hỗ trợ.");
         if(q.isEmpty()) return products.search("",category,false,pageable);
         String normalized=normalize(q).replaceAll("\\bphee\\b","phe");
         if(normalized.isEmpty()) return Page.empty(pageable);
