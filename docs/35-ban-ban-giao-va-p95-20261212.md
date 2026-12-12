@@ -32,6 +32,34 @@ Kết quả ngày 05/12 giữ nguyên để tham chiếu. Phép đo mới vẫn 
 
 ## 3. Kết quả
 
-Chưa thu mẫu tại thời điểm commit quyết định trước đo. Kết quả, commit chạy, cấu hình máy, tỷ lệ lỗi, log và kiểm tra tính toàn vẹn sẽ được bổ sung sau lượt đo, kể cả khi không đạt.
+**Kết quả: cả 5 luồng đạt ngưỡng đã chọn, lỗi 0/100 ở từng luồng.** Đây là kết luận cho điều kiện đo local, không phải xác nhận nghiệm thu của GVHD.
+
+Commit mã được đo: **`c751a0fae82fa7b3893627c2e16734aa8009be07`**. Commit này đã chứa bản sửa phân trang và kế hoạch trước khi thu mẫu. Thời gian Việt Nam: **12/12/2026 23:56:30 → 13/12/2026 00:02:27**, khoảng 357,49 giây. Tên thư mục giữ ngày bắt đầu đợt làm việc. Không lấy số đo 05/12 gắn cho bản mới.
+
+| Luồng | Mẫu đo | Lỗi | p95 thực tế | Ngưỡng | Đối chiếu |
+| --- | --- | --- | --- | --- | --- |
+| Đăng nhập | 100 | 0/100 (0%) | 128,73 ms | ≤500 ms | Đạt |
+| Tìm sản phẩm | 100 | 0/100 (0%) | 17,90 ms | ≤200 ms | Đạt |
+| Chi tiết sản phẩm | 100 | 0/100 (0%) | 34,65 ms | ≤200 ms | Đạt |
+| Thêm giỏ | 100 | 0/100 (0%) | 24,64 ms | ≤300 ms | Đạt |
+| Đặt COD | 100 | 0/100 (0%) | 55,22 ms | ≤500 ms | Đạt |
+
+Đủ **500 mẫu đo + 50 warmup**, không loại mẫu lỗi, không retry hoặc chạy lại riêng luồng. Không có HTTP 429. Hai tệp JSON/JSONL khớp; đã tính lại nearest-rank và đối chiếu 298 hash tệp nguồn không đổi. Kế hoạch giữ nguyên byte so với lượt 05/12. Khoảng bắt đầu các lần login là 3,245–3,255 giây; không có cảnh báo Hikari clock leap/thread starvation; `caffeinate` hoạt động trong suốt tiến trình đo.
+
+Môi trường: Apple M3 Pro, RAM 18 GiB, macOS 26.0.1, Java 25.0.1, Spring Boot 3.5.16, MySQL 8.4.13 (REPEATABLE-READ). Backend đo chạy trên host, MySQL kiểm thử trong Docker cổng 13306. Sau lượt đo có 110 đơn (gồm warmup), tồn từ 500 xuống 390, SALE -110, giỏ rỗng. Không tạo đơn trên database vận hành.
+
+Ứng dụng Docker tại cổng 8080 cũng đã được cập nhật từ JAR qua kiểm thử: readiness UP và 8/8 kiểm tra GET thực tế đạt; trang quá lớn trả 400. Đây là kiểm chứng HTTP chức năng riêng, không phải môi trường dùng đo p95 trên host.
+
+Bằng chứng: [bảng kết quả và cách đo](verification/p95-20261212/accepted/RESULTS.md), [550 bản ghi](verification/p95-20261212/accepted/samples.jsonl), [môi trường](verification/p95-20261212/accepted/environment.json), [máy/Docker](verification/p95-20261212/accepted/host.json), [log Maven](verification/p95-20261212/accepted/maven.txt), [commit/hash nguồn](verification/p95-20261212/accepted/source.json), [kiểm tra tính toàn vẹn và thời gian](verification/p95-20261212/accepted/measurement-review.json), [HTTP ứng dụng local](verification/pagination-20261212/http.json).
+
+Commit bổ sung bộ kết quả này chỉ thay tài liệu/bằng chứng, không sửa mã ứng dụng, kiểm thử, công cụ đo hoặc kế hoạch của `c751a0f`. Khi trích số đo, dùng commit mã chạy này thay vì nhầm với commit lưu báo cáo sau đo. Có thể kiểm tra bằng `git diff c751a0f HEAD -- src scripts pom.xml compose.yaml evaluation/performance`.
+
+Tái lập trên checkout của commit mã chạy, sau khi chuẩn bị MySQL theo hướng dẫn dự án và giữ máy mở:
+
+```bash
+caffeinate -disu python3 scripts/run-p95-acceptance.py .runtime/p95-new-run
+```
+
+Mỗi lần chạy phải dùng thư mục mới. Không bảo đảm số mili giây giống hệt khi đổi máy hoặc tải nền. Các log lịch sử và lượt kiểm thử lỗi trước sửa vẫn được giữ nguyên.
 
 Mã sửa, kiểm thử và tài liệu có hỗ trợ AI Codex.

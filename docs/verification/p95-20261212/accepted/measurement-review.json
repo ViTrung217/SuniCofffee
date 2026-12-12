@@ -1,0 +1,20 @@
+{
+  "source_commit": "c751a0fae82fa7b3893627c2e16734aa8009be07",
+  "all_source_hashes_match": true,
+  "source_file_count": 298,
+  "plan_identical_to_20261205": true,
+  "samples_json_matches_jsonl": true,
+  "measured": 500,
+  "warmup": 50,
+  "nearest_rank_independently_recomputed": true,
+  "login_spacing_seconds": {
+    "min": 3.245088,
+    "max": 3.255079
+  },
+  "elapsed_wall_seconds": 357.490845,
+  "clock_warnings": [],
+  "sleep_prevention": "caffeinate -disu for the entire collector process",
+  "configured_secret_scan_passed": true,
+  "secret_scan_scope": "Exact configured MySQL passwords and VSLLM key, no claim of universal secret/PII detection. Request bodies, cookies and CSRF tokens are not collected.",
+  "operational_data": "Read-only HTTP smoke checks only; all performance writes are on isolated MySQL fixtures."
+}

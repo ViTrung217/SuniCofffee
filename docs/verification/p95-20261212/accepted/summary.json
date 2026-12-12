@@ -1,0 +1,75 @@
+{
+  "outcome": "PASS",
+  "valid": true,
+  "source_commit": "c751a0fae82fa7b3893627c2e16734aa8009be07",
+  "decision_status": "STUDENT_SELECTED_BEFORE_RUN",
+  "flows": {
+    "login": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 122.38647900000001,
+      "p95_ms": 128.725125,
+      "max_ms": 133.650375,
+      "threshold_ms": 500,
+      "passed": true
+    },
+    "search": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 10.5690835,
+      "p95_ms": 17.904541,
+      "max_ms": 18.585833,
+      "threshold_ms": 200,
+      "passed": true
+    },
+    "product_detail": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 26.373479,
+      "p95_ms": 34.654375,
+      "max_ms": 46.084875,
+      "threshold_ms": 200,
+      "passed": true
+    },
+    "add_to_cart": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 17.874625,
+      "p95_ms": 24.641,
+      "max_ms": 35.778666,
+      "threshold_ms": 300,
+      "passed": true
+    },
+    "checkout_cod": {
+      "samples": 100,
+      "warmup": 10,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 42.5335205,
+      "p95_ms": 55.21675,
+      "max_ms": 58.814917,
+      "threshold_ms": 500,
+      "passed": true
+    }
+  },
+  "http_429": 0,
+  "raw_sha256": {
+    "host.json": "93c3bfba52bee5432ab7e28f41e7ef8ea3ef8b8f02a246205cec8cf0aa65e242",
+    "plan.json": "3f46ec8c39d1f40c446e47a64453e22700ab4f046d6cca4187bdc230e32f8d62",
+    "source.json": "5a425dcf9366a36ce314f027de62bbe0520a1f9f406f2dc45abef84ead673ce7",
+    "samples.json": "f61bc1adba51b1fd3fc2506edfa5d54a8d0f7573eb4279a3fb56866f74af3541",
+    "measurement-review.json": "a9d905e89abe2f6c42c7bb26f03dceed8aaaee8777bb467457483a12e8781c4d",
+    "maven.txt": "b9a8e4d490d4103f251ddfc1acd3a7cac2158a6c73787b976ffd1113642adc72",
+    "samples.jsonl": "689d435c5015c93a02c4bf7e7052c3f80235c06abac0886cc951522a20fd1704",
+    "environment.json": "a40acb2099806c8aecacae5d85bd5dbe32b3d6843790abf9420f063958b9c6ea",
+    "execution.json": "445091a4d09b5737b046511931dfc538ee987c8dca522fc3ffc3db8275682936"
+  }
+}

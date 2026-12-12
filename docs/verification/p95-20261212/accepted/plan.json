@@ -1,0 +1,20 @@
+{
+  "id": "p95-acceptance-20261204",
+  "selected_on": "2026-12-04",
+  "decision_status": "STUDENT_SELECTED_BEFORE_RUN",
+  "decision_basis": "Sinh viên chọn theo các mức GVHD đã gợi ý, sau khi GVHD giao sinh viên tự đo và chọn. Không ghi là GVHD đã phê duyệt chính thức. Không suy ngược ngưỡng từ kết quả lượt chốt.",
+  "scope": "Tổng thời gian HTTP và kiểm tra phản hồi ở client cho mỗi luồng đã định nghĩa; không phải chỉ một API call hoặc render trình duyệt.",
+  "threshold_ms": {"login": 500, "search": 200, "product_detail": 200, "add_to_cart": 300, "checkout_cod": 500},
+  "max_error_rate": 0.01,
+  "measured_per_flow": 100,
+  "warmup_per_flow": 10,
+  "workers": 5,
+  "quantile": "nearest-rank ceil(0.95*n), tính trên toàn bộ mẫu đo kể cả lỗi, không trung bình theo worker",
+  "login_rate_limit_per_minute_per_ip": 20,
+  "login_spacing_ms": 3250,
+  "load_shape": "Một tiến trình ứng dụng, một IP localhost. Pha đăng nhập: 10 warmup rồi 100 mẫu, giãn bắt đầu luồng 3250ms toàn cục; chờ lịch nằm ngoài latency và được lưu riêng. Sau đó tái sử dụng 5 phiên đã xác thực: 10 warmup rồi 100 hành trình bốn luồng mua hàng, tối đa 5 worker đồng thời, không think time.",
+  "fixture": "50 sản phẩm tổng hợp, 5 khách; cùng mua P95-001 giá 95000, tồn đầu 500; các sản phẩm khác tồn 500; COD, phí giao theo cấu hình mặc định 0.",
+  "failure_policy": "Không thử lại request lỗi, không chạy lại riêng luồng sai, không loại mẫu lỗi. HTTP 429, timeout, phản hồi không đạt điều kiện nghiệp vụ đều là lỗi. Thiếu mẫu/dirty source/sai cấu hình là lượt không hợp lệ, không kết luận đạt.",
+  "historical_policy": "Các lượt 03/12 và kiểm tra tái lập đầu 04/12 chỉ là tham chiếu; không áp ngược ngưỡng mới để nghiệm thu.",
+  "single_final_run": true
+}
