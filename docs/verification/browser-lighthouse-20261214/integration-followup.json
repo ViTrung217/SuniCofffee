@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-12-14T15:36:06.857178+00:00",
+  "smtp": {
+    "provider": "Gmail",
+    "recipient_authorized_by_user": true,
+    "credentials_configured_locally": true,
+    "password_or_email_in_evidence": false,
+    "enabled": false,
+    "emails_sent": 0,
+    "attempts": [
+      {
+        "smtp_authenticated": false,
+        "email_sent": false,
+        "error_type": "SMTPServerDisconnected"
+      },
+      {
+        "checked_at": "2026-12-14T15:33:53.793340+00:00",
+        "host": "smtp.gmail.com",
+        "port": 465,
+        "transport": "implicit TLS",
+        "authenticated": false,
+        "email_sent": false,
+        "error_type": "SMTPServerDisconnected",
+        "stage": "authenticate",
+        "elapsed_seconds": 1.18
+      },
+      {
+        "checked_at": "2026-12-14T15:35:10.162971+00:00",
+        "host": "smtp.gmail.com",
+        "port": 465,
+        "auth_mechanism": "LOGIN",
+        "authenticated": false,
+        "email_sent": false,
+        "ehlo_status": 250,
+        "advertised_auth": " LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH",
+        "tls_version": "TLSv1.2",
+        "error_type": "SMTPAuthenticationError",
+        "smtp_status": 535,
+        "stage": "authenticate"
+      }
+    ],
+    "status": "Blocked on valid provider credentials; LOGIN returned SMTP 535. No email sent and password-reset sending remains disabled."
+  },
+  "google": {
+    "method": "Safari native UI, real Google provider",
+    "steps_completed": [
+      "Application login link opened Google account chooser",
+      "Selected user-authorized account",
+      "Google displayed re-login prompt for SuniCoffee",
+      "Continue returned to local application account linking form"
+    ],
+    "identity_verified_by_application": true,
+    "application_login_complete": false,
+    "status": "Existing local account requires password confirmation before linking; user requested to complete locally. No password/token stored in evidence."
+  },
+  "safari": {
+    "additional_check": "Escape closes product zoom and returns focus to zoom opener",
+    "passed": true,
+    "scope": "Native desktop UI; authenticated purchase/admin/mobile still not tested"
+  }
+}

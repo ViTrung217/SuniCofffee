@@ -9,8 +9,8 @@
 | Safari | Đã kiểm tra sơ bộ 4 thao tác công khai trên Safari thật bằng điều khiển UI macOS; chưa kiểm thử mua hàng/quản trị hoặc mobile. SafariDriver chưa được chạy lại; WebKit Playwright trước đó lỗi khởi động. |
 | Lighthouse | Đã chạy đủ 12 lượt, có JSON/HTML gốc. Có các hạn chế hiệu năng và accessibility cần công bố bên dưới. Không có ngưỡng điểm nghiệm thu được khai trước nên không tự kết luận đạt. |
 | SePay thật | API live trả HTTP 200, `status=success` cho truy vấn chỉ đọc có mã kiểm thử duy nhất; **chưa có chuyển khoản thật và đối soát đơn end-to-end**. |
-| SMTP thật | Chưa nghiệm thu; đang chờ nhà cung cấp, cấu hình gửi và địa chỉ nhận được người dùng chỉ định. |
-| Google OAuth thật | Ứng dụng trả 302 đến `accounts.google.com`, callback đúng `localhost:8080`; chưa hoàn tất đăng nhập thật end-to-end. Cần người dùng đăng nhập Google để hoàn tất. |
+| SMTP thật | Đã thử Gmail với thông tin người dùng lưu local; SMTP LOGIN trả 535 (không chấp nhận xác thực). Chưa gửi thư, chưa nghiệm thu. |
+| Google OAuth thật | Đã đi qua Google thật và callback về form liên kết của SuniCoffee. Tài khoản local cùng email cần người dùng xác nhận mật khẩu; chưa có phiên đăng nhập ứng dụng hoàn chỉnh. |
 
 **Chưa đủ để tuyên bố cả ba tích hợp ngoài đã nghiệm thu thật.** Không dùng kiểm thử mô phỏng, cấu hình có sẵn hoặc HTTP 200 của SePay để thay cho giao dịch thực tế.
 
@@ -97,3 +97,11 @@ Không chạy Lighthouse đồng thời với runner trình duyệt. Script kh�
 [Bản ghi quan sát Safari](verification/browser-lighthouse-20261214/safari-native-smoke.json) do công cụ tổng hợp từ thao tác UI, không phải log assertion tự động hoặc ảnh gốc. Trạng thái Safari chưa chạy trong `runner-status.json` là của lượt Playwright trước; bản ghi bổ sung này không thay đổi dữ liệu lịch sử.
 
 Người dùng đã chỉ định Gmail và địa chỉ nhận thử. Cấu hình Gmail STARTTLS được chuẩn bị tại `.runtime/mail.properties`, vẫn tắt chức năng gửi và để trống mật khẩu ứng dụng. Chưa gửi thư hoặc nghiệm thu SMTP. Địa chỉ cá nhân và mật khẩu không đưa vào bằng chứng Git.
+
+## 8. Tiến độ nghiệm thu tích hợp — lượt tiếp theo
+
+[Bản ghi tiếp tục](verification/browser-lighthouse-20261214/integration-followup.json): đã kiểm tra Gmail qua TLS, nhưng chưa xác thực thành công. Cổng 587 và phép thử xác thực mặc định trên 465 bị ngắt kết nối; phép thử LOGIN riêng trên 465 nhận SMTP 535. Đây là thất bại xác thực, không phải bằng chứng gửi email thành công. Không lưu phản hồi chứa địa chỉ cá nhân hoặc thông tin bí mật. Chưa bật tính năng quên mật khẩu trong môi trường vận hành.
+
+Trên Safari thật, đã chọn tài khoản Google được người dùng chỉ định và tiếp tục đăng nhập lại vào SuniCoffee. Google callback về ứng dụng, ứng dụng xác minh danh tính và yêu cầu mật khẩu SuniCoffee để liên kết với tài khoản local đã có. Người dùng cần tự xác nhận bước này; chưa được tính là nghiệm thu đăng nhập end-to-end. Bản kiểm tra redirect trước đó vẫn được giữ nguyên.
+
+Đã xác nhận thêm thao tác Escape đóng ảnh phóng to và trả focus về nút mở ảnh. Không thay số liệu 54 kiểm tra Chrome/Firefox hoặc 12 lượt Lighthouse.
