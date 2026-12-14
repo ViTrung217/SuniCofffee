@@ -1,0 +1,91 @@
+# Nghiệm thu trình duyệt, Lighthouse và tích hợp ngoài — 14/12/2026
+
+## 1. Kết luận và phần còn thiếu
+
+| Hạng mục | Trạng thái có bằng chứng |
+| --- | --- |
+| p95 năm luồng | Đã đo trên mã ứng dụng `c751a0fae82fa7b3893627c2e16734aa8009be07`; 5/5 luồng đạt ngưỡng đã chọn trong điều kiện local. Xem [báo cáo p95](35-ban-ban-giao-va-p95-20261212.md). |
+| Chrome và Firefox | Hoàn tất 54 lượt kiểm tra, 0 lỗi kiểm tra, 0 ngoại lệ JavaScript chưa xử lý; hai kích thước màn hình. Firefox là bản Playwright, không phải bản retail. |
+| Safari | Chưa nghiệm thu. SafariDriver yêu cầu người dùng bật **Allow remote automation**. WebKit Playwright cũng chưa chạy được do tiến trình trình duyệt lỗi segmentation fault; không tính thành kết quả Safari. |
+| Lighthouse | Đã chạy đủ 12 lượt, có JSON/HTML gốc. Có các hạn chế hiệu năng và accessibility cần công bố bên dưới. Không có ngưỡng điểm nghiệm thu được khai trước nên không tự kết luận đạt. |
+| SePay thật | API live trả HTTP 200, `status=success` cho truy vấn chỉ đọc có mã kiểm thử duy nhất; **chưa có chuyển khoản thật và đối soát đơn end-to-end**. |
+| SMTP thật | Chưa nghiệm thu; đang chờ nhà cung cấp, cấu hình gửi và địa chỉ nhận được người dùng chỉ định. |
+| Google OAuth thật | Ứng dụng trả 302 đến `accounts.google.com`, callback đúng `localhost:8080`; chưa hoàn tất đăng nhập thật end-to-end. Cần người dùng đăng nhập Google để hoàn tất. |
+
+**Chưa đủ để tuyên bố cả ba tích hợp ngoài đã nghiệm thu thật.** Không dùng kiểm thử mô phỏng, cấu hình có sẵn hoặc HTTP 200 của SePay để thay cho giao dịch thực tế.
+
+## 2. Mốc mã nguồn và môi trường
+
+Đầu đợt làm việc, Git HEAD là `fb49d37e3eec4b95d065389195731e2d120068e6`; phần ứng dụng không khác commit đã đo p95 `c751a0fae82fa7b3893627c2e16734aa8009be07` trong `src`, `pom.xml` và Dockerfile. Đợt này chỉ thêm công cụ và bằng chứng kiểm thử, chưa sửa mã ứng dụng.
+
+JAR dùng kiểm thử và JAR đang chạy trong Docker có cùng SHA-256:
+
+`8e71c10df7bd7eb4173408e0ad64e64f3528669ee4f0c29bb6cb79e4d4b80e93`
+
+Môi trường kiểm thử riêng: `http://127.0.0.1:18091`, MySQL 8.4.13 trên cổng 13306, schema riêng, 50 sản phẩm và 4 danh mục do dự án biên soạn. Tài khoản/đơn COD được tạo bằng dữ liệu giả; không sao chép dữ liệu khách hàng vận hành. AI, SePay, Google và SMTP tắt trong môi trường trình duyệt. Vì vậy kết quả COD không phải bằng chứng thanh toán SePay.
+
+Máy, RAM, CPU, dấu vết artifact và cấu hình dữ liệu: [environment.json](verification/browser-lighthouse-20261214/environment.json). Cấu hình đo khai trước: [plan.json](verification/browser-lighthouse-20261214/plan.json).
+
+## 3. Kiểm thử đa trình duyệt
+
+| Trình duyệt thực thi | Viewport | Số kiểm tra đạt | Ngoại lệ JS |
+| --- | --- | --- | --- |
+| Google Chrome 158.0.8127.108 | 1440 × 900 | 13/13 | 0 |
+| Google Chrome 158.0.8127.108 | 390 × 844 | 14/14 | 0 |
+| Firefox Playwright 153.0 | 1440 × 900 | 13/13 | 0 |
+| Firefox Playwright 153.0 | 390 × 844 | 14/14 | 0 |
+
+Phạm vi: trang chủ, tìm kiếm/câu không có kết quả, phân trang quá lớn trả 400, ảnh/phóng to sản phẩm, đăng ký, đăng nhập, thêm/sửa/xóa giỏ, đặt COD và lịch sử đơn, chặn khách truy cập quản trị, điều hướng admin vào phân tích, các trang quản trị, tách vai trò và thao tác Escape của menu màn hình hẹp. Thao tác logout trong runner gửi form của trang bằng JavaScript; không đánh giá đầy đủ khả năng tìm nút logout bằng mắt. Ảnh toàn trang được chụp tự động, chưa cuộn để kích hoạt tất cả ảnh lazy-load/hiệu ứng reveal; một số nội dung ngoài viewport còn mờ hoặc chưa tải trong ảnh. Kiểm tra ảnh tải thành công chỉ áp dụng ảnh chính trang sản phẩm. Màn hình hẹp là viewport desktop thu nhỏ, không phải điện thoại thật hay Safari iOS.
+
+[Log kiểm tra và ảnh](verification/browser-lighthouse-20261214/browser/) · [Trạng thái runner](verification/browser-lighthouse-20261214/browser/runner-status.json) · [Script](../scripts/browser-acceptance.cjs).
+
+Runner kết thúc mã 1 do WebKit crash lúc khởi tạo trang, **sau khi hoàn tất 54 kiểm tra Chrome/Firefox**. Không che lỗi này và không ghi WebKit/Safari là đạt. Dữ liệu JSON gốc được giữ nguyên; các trường hợp chưa chạy không được tính vào 54 lượt đạt. Các bước kiểm thử quản trị không bao gồm sửa/xóa hàng hóa hoặc chuyển trạng thái giao hàng.
+
+## 4. Lighthouse
+
+Lighthouse **13.8.0**, Chrome headless, trang chủ và danh mục; mỗi trang chạy mobile/desktop, mỗi cấu hình 3 lượt, chạy tuần tự sau khi kết thúc kiểm thử trình duyệt. Mobile dùng preset mặc định với mạng/CPU mô phỏng; desktop dùng `--preset=desktop`. Cấu hình thực tế, user agent và cảnh báo nằm trong từng JSON. Không chạy tải song song, không loại lượt điểm thấp, không chặn tài nguyên để cải thiện điểm.
+
+Điểm dưới đây là **trung vị của 3 lượt**, khoảng trong ngoặc là min–max của Performance; LCP và TBT cũng là trung vị riêng từng metric.
+
+| Trang | Cấu hình | Performance | Accessibility | Best practices | SEO | LCP | TBT |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Trang chủ | mobile | 75 (45–75) | 96 | 100 | 92 | 10.431 s | 34.0 ms |
+| Trang chủ | desktop | 93 (93–93) | 96 | 100 | 92 | 1.784 s | 0.0 ms |
+| Danh mục | mobile | 100 (100–100) | 95 | 100 | 92 | 1.504 s | 0.0 ms |
+| Danh mục | desktop | 75 (69–75) | 95 | 100 | 92 | 11.086 s | 0.0 ms |
+
+[Toàn bộ số đo và khoảng dao động](verification/browser-lighthouse-20261214/lighthouse/summary.json) · [12 bộ JSON/HTML gốc](verification/browser-lighthouse-20261214/lighthouse/).
+
+Các vấn đề phát hiện:
+
+- Trang chủ mobile có LCP khoảng 10,43 giây. Audit cảnh báo ảnh tải nặng; lượt đầu Performance 45, hai lượt sau 75. TBT lượt đầu khoảng 2.177 ms được giữ trong số liệu, không loại bỏ.
+- Danh mục desktop chưa có điểm hiệu năng cao bằng mobile; kết quả khác nhau theo viewport, nội dung nhìn thấy và cơ chế tải ảnh. Điểm mobile 100 không chứng minh cuộn toàn bộ danh mục mượt trên điện thoại thật.
+- Cả hai trang có cảnh báo độ tương phản màu và nội dung `robots.txt` không hợp lệ trong môi trường local.
+- Các điểm số là phép đo phòng thí nghiệm trên localhost, không phải Core Web Vitals của người dùng thật hoặc SLA production. Không sửa ảnh/CSS trong đợt này; nếu sửa cần chốt lại commit ứng dụng và cân nhắc đo lại bản bàn giao.
+
+## 5. Hoàn tất tích hợp thật
+
+1. **SMTP:** người dùng chỉ định nhà cung cấp và email nhận; điền cấu hình gửi vào `.runtime/mail.properties` (đã chuẩn bị mẫu tắt sẵn, bị Git ignore). Sau đó bật chức năng, gửi yêu cầu quên mật khẩu từ ứng dụng, xác nhận email đến, mở link để đặt lại mật khẩu, kiểm tra link dùng lần hai bị từ chối. Bằng chứng chỉ giữ kết quả và thời gian; che email, token, mật khẩu. Chưa gửi email trong đợt này.
+2. **Google OAuth:** [bước redirect đã được kiểm tra](verification/browser-lighthouse-20261214/google-readiness.json). Công cụ điều khiển trình duyệt hiện báo `browser access host is unavailable`, nên chưa mở được phiên đăng nhập để bàn giao thao tác. Người dùng có thể mở `http://localhost:8080/login`, chọn đăng nhập Google trên trình duyệt thật, hoàn tất đồng ý/OTP nếu có. Sau callback, kiểm tra phiên SuniCoffee, vai trò và đăng xuất. Không cung cấp mật khẩu/OTP cho công cụ; ảnh bàn giao che email/avatar. Chỉ đến trang Google chưa đủ kết luận đăng nhập thành công.
+3. **SePay:** tạo đơn kiểm thử với số tiền/mã thanh toán xác định; người dùng kiểm tra người nhận và tự chuyển khoản. Backend kiểm tra đối soát, tiền nhận/trạng thái đơn và gọi kiểm tra lại để xác nhận không ghi nhận trùng. Giữ bằng chứng đã che số tài khoản, mã giao dịch riêng và thông tin cá nhân. Chưa thực hiện chuyển tiền trong đợt này.
+
+[Kiểm tra kết nối SePay](verification/browser-lighthouse-20261214/sepay-connectivity.json) là truy vấn trực tiếp read-only đến provider, không phải lượt gọi từ luồng thanh toán ứng dụng và không chứng minh đối soát thành công.
+
+## 6. Tái chạy
+
+Dùng mã ứng dụng tại commit nêu trên, build JAR với Java 21+ và Maven, chuẩn bị MySQL kiểm thử theo cấu hình dự án. Các lệnh dưới chạy ở thư mục gốc repo; dừng preview cũ nếu cổng 18091 đang bận. Công cụ Playwright 1.62.1 và Lighthouse 13.8.0 được cài ngoài mã ứng dụng.
+
+```bash
+APPLICATION_COMMIT=c751a0fae82fa7b3893627c2e16734aa8009be07 python3 scripts/start-browser-acceptance.py
+
+# NODE_PATH trỏ tới thư mục node_modules chứa playwright.
+# BROWSER_ADMIN_PASSWORD là mật khẩu fixture cục bộ trong script khởi tạo,
+# tuyệt đối không dùng tài khoản admin vận hành.
+BROWSER_RESULT_DIR=.runtime/browser-rerun node scripts/browser-acceptance.cjs
+
+# LIGHTHOUSE_CLI trỏ tới lighthouse/cli/index.js đã cài; NODE_BIN trỏ Node.
+# CHROME_PATH trỏ tới Chrome đã cài.
+AUDIT_OUTPUT_DIR=.runtime/lighthouse-rerun python3 scripts/lighthouse-acceptance.py
+```
+
+Không chạy Lighthouse đồng thời với runner trình duyệt. Script khởi tạo tạo schema mới và lưu PID tại `.runtime/browser-acceptance-20261214/preview.pid`; dừng đúng tiến trình khi xong. Lưu tất cả lượt chạy, kể cả lỗi. Không đưa `.runtime`, khóa dịch vụ hay log chứa dữ liệu thật vào Git. Thư mục bằng chứng chỉ gồm trang công khai/dữ liệu giả và kết quả đã giới hạn thông tin.

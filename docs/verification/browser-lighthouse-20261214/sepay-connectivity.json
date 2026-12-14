@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-14T03:04:49.997660+00:00",
+  "provider": "SePay",
+  "mode": "live",
+  "operation": "Read-only transactions query filtered by unique synthetic acceptance code and configured account",
+  "payment_performed": false,
+  "end_to_end_accepted": false,
+  "http_status": 200,
+  "provider_status": "success",
+  "returned_count": 0,
+  "has_more": false,
+  "limitation": "Confirms API connectivity/authentication only when successful; does not prove real transfer, correct payment reconciliation, or duplicate protection end-to-end."
+}

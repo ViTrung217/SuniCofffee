@@ -1,0 +1,31 @@
+{
+  "source_commit": "fb49d37e3eec4b95d065389195731e2d120068e6",
+  "application_commit": "c751a0fae82fa7b3893627c2e16734aa8009be07",
+  "jar_sha256": "8e71c10df7bd7eb4173408e0ad64e64f3528669ee4f0c29bb6cb79e4d4b80e93",
+  "base_url": "http://127.0.0.1:18091",
+  "database": "sunicoffee_browser_20261214095935",
+  "mysql": "8.4.13",
+  "seeded_products": 50,
+  "seeded_categories": 4,
+  "product": {
+    "id": 1,
+    "sku": "CF-001",
+    "name": "Cà phê hạt Suni A 250 g",
+    "description": "Dành một khoảng thời gian cho tách cà phê của riêng bạn. Cà phê hạt Suni A 250 g là lựa chọn để bổ sung vào góc pha hằng ngày.\n\nQuy cách và thông tin: Sản phẩm: Cà phê hạt Suni A 250 g. Đơn vị bán: túi.\n\nGợi ý sử dụng: Chọn lượng cà phê theo số tách cần pha. Với cà phê nguyên hạt, xay trước khi pha và điều chỉnh cỡ xay theo dụng cụ.\n\nBảo quản: Đóng kín sau khi sử dụng, để nơi khô ráo, tránh nắng và nguồn nhiệt. Xem ngày rang và hạn dùng trên bao bì.",
+    "price": 95000,
+    "stock": 30,
+    "salesUnit": "túi",
+    "category": "Cà phê",
+    "imageUrl": "/images/products/cf-001.png"
+  },
+  "external_services_enabled": false,
+  "test_data": "50 project-authored sample catalogue products and synthetic users. No operational customer data copied.",
+  "admin_fixture": "browser-admin@example.test",
+  "os": "macOS-26.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "physical_memory_bytes": 19327352832,
+  "cpu": "Apple M3 Pro",
+  "playwright_version": "1.62.1",
+  "browser_script_sha256": "c61ab3ab25093363fdea3a391cced2b56a09920ef9f510187dd4a0d3d46123d1",
+  "lighthouse_script_sha256": "d599e6772285976008f3be463a1f6a44ffe31988402fdf8a92f1e2126d671f06"
+}

@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-12-14T03:04:20.484615+00:00",
+  "exit_code": 1,
+  "completed_contexts": 4,
+  "passed_checks": 54,
+  "failed_checks": 0,
+  "incomplete_engine": "webkit-playwright",
+  "error": "WebKit pw_run.sh child process Segmentation fault: 11; browserContext.newPage: Target page, context or browser has been closed",
+  "safari": "Not tested: safaridriver requires Allow remote automation enabled by user",
+  "note": "Raw results preserved. Exit 1 is a browser tool startup failure; not a successful WebKit test and not an observed SuniCoffee application failure."
+}

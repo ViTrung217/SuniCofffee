@@ -1,0 +1,337 @@
+{
+  "started_at": "2026-12-14T03:02:46.743Z",
+  "base_url": "http://127.0.0.1:18091",
+  "synthetic_data": true,
+  "results": [
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.108",
+      "mode": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "checks": [
+        {
+          "name": "Homepage renders and fits viewport",
+          "passed": true,
+          "duration_ms": 923
+        },
+        {
+          "name": "Catalogue search and empty results",
+          "passed": true,
+          "duration_ms": 92
+        },
+        {
+          "name": "Oversized page rejected without HTTP 500",
+          "passed": true,
+          "duration_ms": 42
+        },
+        {
+          "name": "Product image loads and zoom opens",
+          "passed": true,
+          "duration_ms": 1619
+        },
+        {
+          "name": "Register synthetic customer",
+          "passed": true,
+          "duration_ms": 1141
+        },
+        {
+          "name": "Customer login",
+          "passed": true,
+          "duration_ms": 1151
+        },
+        {
+          "name": "Add, update, remove and re-add cart item",
+          "passed": true,
+          "duration_ms": 4512
+        },
+        {
+          "name": "COD checkout and order detail",
+          "passed": true,
+          "duration_ms": 1911,
+          "detail": {
+            "order_path": "/orders/1"
+          }
+        },
+        {
+          "name": "Order appears in customer history",
+          "passed": true,
+          "duration_ms": 52
+        },
+        {
+          "name": "Customer denied admin access",
+          "passed": true,
+          "duration_ms": 28
+        },
+        {
+          "name": "Admin login redirects to analytics",
+          "passed": true,
+          "duration_ms": 1199
+        },
+        {
+          "name": "Admin navigation and role separation",
+          "passed": true,
+          "duration_ms": 402
+        },
+        {
+          "name": "No uncaught JavaScript exceptions",
+          "passed": true,
+          "duration_ms": 1
+        }
+      ],
+      "javascript_errors": []
+    },
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.108",
+      "mode": "narrow",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        {
+          "name": "Homepage renders and fits viewport",
+          "passed": true,
+          "duration_ms": 267
+        },
+        {
+          "name": "Catalogue search and empty results",
+          "passed": true,
+          "duration_ms": 74
+        },
+        {
+          "name": "Oversized page rejected without HTTP 500",
+          "passed": true,
+          "duration_ms": 26
+        },
+        {
+          "name": "Product image loads and zoom opens",
+          "passed": true,
+          "duration_ms": 1442
+        },
+        {
+          "name": "Register synthetic customer",
+          "passed": true,
+          "duration_ms": 1081
+        },
+        {
+          "name": "Customer login",
+          "passed": true,
+          "duration_ms": 1106
+        },
+        {
+          "name": "Add, update, remove and re-add cart item",
+          "passed": true,
+          "duration_ms": 6261
+        },
+        {
+          "name": "COD checkout and order detail",
+          "passed": true,
+          "duration_ms": 1639,
+          "detail": {
+            "order_path": "/orders/2"
+          }
+        },
+        {
+          "name": "Order appears in customer history",
+          "passed": true,
+          "duration_ms": 36
+        },
+        {
+          "name": "Customer denied admin access",
+          "passed": true,
+          "duration_ms": 24
+        },
+        {
+          "name": "Admin login redirects to analytics",
+          "passed": true,
+          "duration_ms": 1186
+        },
+        {
+          "name": "Admin navigation and role separation",
+          "passed": true,
+          "duration_ms": 201
+        },
+        {
+          "name": "Admin mobile menu keyboard handling",
+          "passed": true,
+          "duration_ms": 32
+        },
+        {
+          "name": "No uncaught JavaScript exceptions",
+          "passed": true,
+          "duration_ms": 0
+        }
+      ],
+      "javascript_errors": []
+    },
+    {
+      "browser": "firefox-playwright",
+      "version": "153.0",
+      "mode": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "checks": [
+        {
+          "name": "Homepage renders and fits viewport",
+          "passed": true,
+          "duration_ms": 419
+        },
+        {
+          "name": "Catalogue search and empty results",
+          "passed": true,
+          "duration_ms": 239
+        },
+        {
+          "name": "Oversized page rejected without HTTP 500",
+          "passed": true,
+          "duration_ms": 45
+        },
+        {
+          "name": "Product image loads and zoom opens",
+          "passed": true,
+          "duration_ms": 1333
+        },
+        {
+          "name": "Register synthetic customer",
+          "passed": true,
+          "duration_ms": 1031
+        },
+        {
+          "name": "Customer login",
+          "passed": true,
+          "duration_ms": 1017
+        },
+        {
+          "name": "Add, update, remove and re-add cart item",
+          "passed": true,
+          "duration_ms": 3851
+        },
+        {
+          "name": "COD checkout and order detail",
+          "passed": true,
+          "duration_ms": 1608,
+          "detail": {
+            "order_path": "/orders/3"
+          }
+        },
+        {
+          "name": "Order appears in customer history",
+          "passed": true,
+          "duration_ms": 44
+        },
+        {
+          "name": "Customer denied admin access",
+          "passed": true,
+          "duration_ms": 28
+        },
+        {
+          "name": "Admin login redirects to analytics",
+          "passed": true,
+          "duration_ms": 1093
+        },
+        {
+          "name": "Admin navigation and role separation",
+          "passed": true,
+          "duration_ms": 241
+        },
+        {
+          "name": "No uncaught JavaScript exceptions",
+          "passed": true,
+          "duration_ms": 0
+        }
+      ],
+      "javascript_errors": []
+    },
+    {
+      "browser": "firefox-playwright",
+      "version": "153.0",
+      "mode": "narrow",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        {
+          "name": "Homepage renders and fits viewport",
+          "passed": true,
+          "duration_ms": 158
+        },
+        {
+          "name": "Catalogue search and empty results",
+          "passed": true,
+          "duration_ms": 101
+        },
+        {
+          "name": "Oversized page rejected without HTTP 500",
+          "passed": true,
+          "duration_ms": 28
+        },
+        {
+          "name": "Product image loads and zoom opens",
+          "passed": true,
+          "duration_ms": 1262
+        },
+        {
+          "name": "Register synthetic customer",
+          "passed": true,
+          "duration_ms": 1010
+        },
+        {
+          "name": "Customer login",
+          "passed": true,
+          "duration_ms": 1029
+        },
+        {
+          "name": "Add, update, remove and re-add cart item",
+          "passed": true,
+          "duration_ms": 6638
+        },
+        {
+          "name": "COD checkout and order detail",
+          "passed": true,
+          "duration_ms": 1670,
+          "detail": {
+            "order_path": "/orders/4"
+          }
+        },
+        {
+          "name": "Order appears in customer history",
+          "passed": true,
+          "duration_ms": 54
+        },
+        {
+          "name": "Customer denied admin access",
+          "passed": true,
+          "duration_ms": 31
+        },
+        {
+          "name": "Admin login redirects to analytics",
+          "passed": true,
+          "duration_ms": 1115
+        },
+        {
+          "name": "Admin navigation and role separation",
+          "passed": true,
+          "duration_ms": 285
+        },
+        {
+          "name": "Admin mobile menu keyboard handling",
+          "passed": true,
+          "duration_ms": 43
+        },
+        {
+          "name": "No uncaught JavaScript exceptions",
+          "passed": true,
+          "duration_ms": 0
+        }
+      ],
+      "javascript_errors": []
+    }
+  ]
+}

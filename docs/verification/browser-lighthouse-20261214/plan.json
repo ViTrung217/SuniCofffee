@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-14T03:02:59.580441+00:00",
+  "application_commit": "c751a0fae82fa7b3893627c2e16734aa8009be07",
+  "jar_sha256": "8e71c10df7bd7eb4173408e0ad64e64f3528669ee4f0c29bb6cb79e4d4b80e93",
+  "lighthouse_version": "13.8.0",
+  "paths": [
+    "/",
+    "/products"
+  ],
+  "presets": [
+    "mobile (Lighthouse default)",
+    "desktop"
+  ],
+  "repetitions": 3,
+  "execution": "Sequential; no concurrent browser journey or load test",
+  "categories": [
+    "performance",
+    "accessibility",
+    "best-practices",
+    "seo"
+  ],
+  "aggregation": "Keep all reports; median of each metric and score per page/preset, with minimum and maximum. Never select only best run.",
+  "acceptance_threshold": null,
+  "interpretation": "Descriptive local audit; no predeclared score threshold, no production SLA claim. Narrow viewport browser tests do not simulate a physical mobile device.",
+  "browser_cases": "See scripts/browser-acceptance.cjs; synthetic accounts and COD orders only; external providers disabled."
+}

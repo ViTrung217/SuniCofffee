@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-14T03:07:36.354307+00:00",
+  "scope": "Application authorization redirect only; no Google authentication completed",
+  "end_to_end_accepted": false,
+  "browser_control": "Unavailable: browser access host is unavailable",
+  "http_status": 302,
+  "destination_host": "accounts.google.com",
+  "requested_scopes": [
+    "openid email profile"
+  ],
+  "redirect_uri": [
+    "http://localhost:8080/login/oauth2/code/google"
+  ],
+  "state_present": true
+}
