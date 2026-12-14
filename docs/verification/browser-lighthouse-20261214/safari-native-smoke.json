@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-12-14T15:28:13.289738+00:00",
+  "browser": "Safari",
+  "version": "26.0.1 (21622.1.22.11.15)",
+  "method": "Native macOS UI controlled with CUA; observations from accessibility tree, not SafariDriver",
+  "base_url": "http://localhost:8080",
+  "scope": "Anonymous read-only smoke test on running Docker app; not isolated checkout test",
+  "checks": [
+    {
+      "name": "Homepage",
+      "observed": "SuniCoffee heading, catalogue and navigation visible",
+      "passed": true
+    },
+    {
+      "name": "Search through header form",
+      "observed": "CF-001 search navigated to /products?q=CF-001 and showed exactly 1 product",
+      "passed": true
+    },
+    {
+      "name": "Product detail",
+      "observed": "Clicked search result; /products/1 shows SKU CF-001, price 95.000 VND and inventory information",
+      "passed": true
+    },
+    {
+      "name": "Image zoom",
+      "observed": "Click opened enlarged image container and close control",
+      "passed": true
+    }
+  ],
+  "not_tested": [
+    "Authenticated purchase",
+    "Admin flows",
+    "Narrow/mobile viewport",
+    "JavaScript console errors",
+    "Google authentication completion",
+    "Closing zoom with Escape (user switched to Settings during action)"
+  ],
+  "stopped_reason": "User changed active Safari surface to Settings; automation stopped to avoid interfering",
+  "evidence_type": "Agent-recorded observation summary; no raw screenshot or automated assertion log saved"
+}

@@ -6,7 +6,7 @@
 | --- | --- |
 | p95 năm luồng | Đã đo trên mã ứng dụng `c751a0fae82fa7b3893627c2e16734aa8009be07`; 5/5 luồng đạt ngưỡng đã chọn trong điều kiện local. Xem [báo cáo p95](35-ban-ban-giao-va-p95-20261212.md). |
 | Chrome và Firefox | Hoàn tất 54 lượt kiểm tra, 0 lỗi kiểm tra, 0 ngoại lệ JavaScript chưa xử lý; hai kích thước màn hình. Firefox là bản Playwright, không phải bản retail. |
-| Safari | Chưa nghiệm thu. SafariDriver yêu cầu người dùng bật **Allow remote automation**. WebKit Playwright cũng chưa chạy được do tiến trình trình duyệt lỗi segmentation fault; không tính thành kết quả Safari. |
+| Safari | Đã kiểm tra sơ bộ 4 thao tác công khai trên Safari thật bằng điều khiển UI macOS; chưa kiểm thử mua hàng/quản trị hoặc mobile. SafariDriver chưa được chạy lại; WebKit Playwright trước đó lỗi khởi động. |
 | Lighthouse | Đã chạy đủ 12 lượt, có JSON/HTML gốc. Có các hạn chế hiệu năng và accessibility cần công bố bên dưới. Không có ngưỡng điểm nghiệm thu được khai trước nên không tự kết luận đạt. |
 | SePay thật | API live trả HTTP 200, `status=success` cho truy vấn chỉ đọc có mã kiểm thử duy nhất; **chưa có chuyển khoản thật và đối soát đơn end-to-end**. |
 | SMTP thật | Chưa nghiệm thu; đang chờ nhà cung cấp, cấu hình gửi và địa chỉ nhận được người dùng chỉ định. |
@@ -89,3 +89,11 @@ AUDIT_OUTPUT_DIR=.runtime/lighthouse-rerun python3 scripts/lighthouse-acceptance
 ```
 
 Không chạy Lighthouse đồng thời với runner trình duyệt. Script khởi tạo tạo schema mới và lưu PID tại `.runtime/browser-acceptance-20261214/preview.pid`; dừng đúng tiến trình khi xong. Lưu tất cả lượt chạy, kể cả lỗi. Không đưa `.runtime`, khóa dịch vụ hay log chứa dữ liệu thật vào Git. Thư mục bằng chứng chỉ gồm trang công khai/dữ liệu giả và kết quả đã giới hạn thông tin.
+
+## 7. Bổ sung kiểm tra Safari bằng UI macOS
+
+Đã mở Safari thật 26.0.1 (21622.1.22.11.15), vào trang chủ cổng 8080, tìm `CF-001` bằng form, mở chi tiết và mở ảnh phóng to. Bốn thao tác hiển thị đúng theo quan sát cây accessibility. Đây là kiểm tra sơ bộ **chỉ đọc trên ứng dụng Docker**, không cùng môi trường database riêng và không cộng vào 54 kiểm tra Chrome/Firefox. Chưa kiểm thử mua hàng, quản trị, mobile, lỗi console hay hoàn tất Google OAuth. Khi người dùng mở Cài đặt Safari, công cụ dừng thao tác để tránh can thiệp.
+
+[Bản ghi quan sát Safari](verification/browser-lighthouse-20261214/safari-native-smoke.json) do công cụ tổng hợp từ thao tác UI, không phải log assertion tự động hoặc ảnh gốc. Trạng thái Safari chưa chạy trong `runner-status.json` là của lượt Playwright trước; bản ghi bổ sung này không thay đổi dữ liệu lịch sử.
+
+Người dùng đã chỉ định Gmail và địa chỉ nhận thử. Cấu hình Gmail STARTTLS được chuẩn bị tại `.runtime/mail.properties`, vẫn tắt chức năng gửi và để trống mật khẩu ứng dụng. Chưa gửi thư hoặc nghiệm thu SMTP. Địa chỉ cá nhân và mật khẩu không đưa vào bằng chứng Git.
