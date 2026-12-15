@@ -10,11 +10,11 @@ Cập nhật tích hợp gần nhất: **15/12/2026**. Giữ nguyên số đo ng
 | Chrome và Firefox | Hoàn tất 54 lượt kiểm tra, 0 lỗi kiểm tra, 0 ngoại lệ JavaScript chưa xử lý; hai kích thước màn hình. Firefox là bản Playwright, không phải bản retail. |
 | Safari | Đã kiểm tra sơ bộ 4 thao tác công khai trên Safari thật bằng điều khiển UI macOS; chưa kiểm thử mua hàng/quản trị hoặc mobile. SafariDriver chưa được chạy lại; WebKit Playwright trước đó lỗi khởi động. |
 | Lighthouse | Đã chạy đủ 12 lượt, có JSON/HTML gốc. Có các hạn chế hiệu năng và accessibility cần công bố bên dưới. Không có ngưỡng điểm nghiệm thu được khai trước nên không tự kết luận đạt. |
-| SePay thật | Đã thay bằng đơn **2.000 VND** trên database kiểm thử riêng (đơn cũ 1.000 VND đã hủy) và gọi kiểm tra SePay live qua backend; hiện UNPAID, nhận 0 VND. Đã mở QR để người dùng tự kiểm tra và chuyển tiền nếu đồng ý. **Chưa nghiệm thu đối soát tiền thật**; [bằng chứng đơn mới](verification/integrations-20261215/sepay-2000-prepared.json). |
+| SePay thật | **Đã kiểm chứng một giao dịch thật 2.000 VND:** SUNI-2 chuyển từ UNPAID sang PAID, nhận đủ tiền, đúng 1 biên nhận. Kiểm tra lại sau 37,92 giây không tăng tiền/biên nhận/lịch sử; Safari hiển thị thành công. [Bằng chứng](verification/integrations-20261215/sepay-paid.json). |
 | SMTP thật | Đã thử Gmail với thông tin người dùng lưu local; SMTP LOGIN trả 535 (không chấp nhận xác thực). Chưa gửi thư, chưa nghiệm thu. |
 | Google OAuth thật | **Đã hoàn tất luồng thật ngày 15/12:** Google → phiên khách hàng SuniCoffee → trang cá nhân → đăng xuất → trang cá nhân chuyển về login. Phạm vi: một tài khoản khách hàng đã liên kết; [bằng chứng](verification/integrations-20261215/google-oauth.json). |
 
-**Chưa đủ để tuyên bố cả ba tích hợp ngoài đã nghiệm thu thật.** Không dùng kiểm thử mô phỏng, cấu hình có sẵn hoặc HTTP 200 của SePay để thay cho giao dịch thực tế.
+**Đã có bằng chứng luồng thật cho Google OAuth và SePay trong phạm vi thử nêu trên; SMTP chưa nghiệm thu.** Không suy rộng một giao dịch thành mọi tình huống ngân hàng đều được kiểm chứng. Bảng mục 1 là trạng thái mới nhất; các mục 7–10 giữ lịch sử chuẩn bị/thất bại trước đó, kết quả thanh toán cuối cùng ở mục 11.
 
 ## 2. Mốc mã nguồn và môi trường
 
@@ -69,7 +69,7 @@ Các vấn đề phát hiện:
 
 1. **SMTP:** người dùng chỉ định nhà cung cấp và email nhận; điền cấu hình gửi vào `.runtime/mail.properties` (đã chuẩn bị mẫu tắt sẵn, bị Git ignore). Sau đó bật chức năng, gửi yêu cầu quên mật khẩu từ ứng dụng, xác nhận email đến, mở link để đặt lại mật khẩu, kiểm tra link dùng lần hai bị từ chối. Bằng chứng chỉ giữ kết quả và thời gian; che email, token, mật khẩu. Chưa gửi email trong đợt này.
 2. **Google OAuth:** đã hoàn tất lượt đăng nhập/đăng xuất thật ngày 15/12 bằng điều khiển Safari native, sau khi người dùng tự xác nhận liên kết. Xem mục 9. Kết quả kiểm tra redirect và lỗi kết nối công cụ ban đầu được giữ làm lịch sử; không dùng chúng thay cho lượt đăng nhập thành công.
-3. **SePay:** tạo đơn kiểm thử với số tiền/mã thanh toán xác định; người dùng kiểm tra người nhận và tự chuyển khoản. Backend kiểm tra đối soát, tiền nhận/trạng thái đơn và gọi kiểm tra lại để xác nhận không ghi nhận trùng. Giữ bằng chứng đã che số tài khoản, mã giao dịch riêng và thông tin cá nhân. Chưa thực hiện chuyển tiền trong đợt này.
+3. **SePay:** đã hoàn tất một lượt chuyển khoản thật 2.000 VND do người dùng thực hiện, đối soát backend và kiểm tra lặp không ghi nhận trùng. Xem mục 11; dữ liệu tài khoản/mã giao dịch riêng không đưa vào Git.
 
 [Kiểm tra kết nối SePay](verification/browser-lighthouse-20261214/sepay-connectivity.json) là truy vấn trực tiếp read-only đến provider, không phải lượt gọi từ luồng thanh toán ứng dụng và không chứng minh đối soát thành công.
 
@@ -127,3 +127,25 @@ Theo yêu cầu người dùng do ngân hàng yêu cầu số tiền chuyển t�
 Đơn mới: tổng 2.000 VND, phí vận chuyển 0, SePay live, UNPAID, đã nhận 0 VND, chưa có biên nhận. Đã kiểm tra trường amount của URL QR là 2000 và giao diện Safari hiển thị SUNI-2, 2.000 đồng, Chưa thanh toán. Dùng **QR mới tại `http://127.0.0.1:18092/orders/2/payment`**, không dùng QR đơn SUNI-1 đã hủy. Chưa thực hiện chuyển khoản hoặc xác nhận đối soát thành công.
 
 [Bản ghi đổi đơn](verification/integrations-20261215/sepay-2000-prepared.json). Bản ghi chuẩn bị 1.000 VND ở mục 9 được giữ làm lịch sử; số tiền cần chuyển cho lượt nghiệm thu hiện tại là **2.000 VND**.
+
+## 11. Đối soát SePay thật thành công — 15/12/2026
+
+Người dùng xác nhận đã chuyển tiền cho đơn kiểm thử **SUNI-2, 2.000 VND**. Backend đang chạy đúng JAR nêu tại mục 2 trên schema kiểm thử riêng; SePay dùng chế độ live. Không tạo biên nhận thủ công hoặc cập nhật SQL để gán PAID. Các thao tác database trong bước đối soát chỉ đọc.
+
+| Kiểm tra | Lần 1 | Lần 2 |
+| --- | --- | --- |
+| Thời gian kiểm tra của ứng dụng, giờ Việt Nam | 15/12/2026 22:24:13 | 15/12/2026 22:24:51 |
+| API `/orders/2/payment/check` | HTTP 200 | HTTP 200 |
+| Thanh toán | PAID | PAID |
+| Tổng đơn / số tiền ghi nhận | 2.000 / 2.000 VND | 2.000 / 2.000 VND |
+| Số biên nhận | 1 | 1 |
+| Dấu vết biên nhận | Khớp | Không đổi |
+| Trạng thái xử lý đơn | PENDING | PENDING |
+
+Hai lần kiểm tra cách nhau **37,92 giây**, vượt khoảng chờ 15 giây của ứng dụng; timestamp kiểm tra phía ứng dụng đã thay đổi. Biên nhận và tổng tiền không tăng trùng. Truy vấn database trước/sau lần kiểm tra lại đều có 1 biên nhận, tổng 2.000 VND và 2 dòng lịch sử đơn. Đơn SUNI-1 cũ vẫn CANCELLED, nhận 0 VND. Lần truy vấn phụ đầu tiên dùng nhầm tên bảng lịch sử; đã sửa truy vấn đọc và xác minh lại, không sửa mã ứng dụng hay dữ liệu thanh toán.
+
+Trên Safari thật, trang `/orders/2/payment/success` hiển thị **Thanh toán thành công**, SUNI-2, 2.000 đồng. PAID là trạng thái thanh toán; trạng thái xử lý đơn vẫn PENDING, chưa xác nhận giao hàng.
+
+[Bằng chứng HTTP/database đã loại dữ liệu riêng](verification/integrations-20261215/sepay-paid.json) · [Trích đoạn UI](verification/integrations-20261215/sepay-ui-excerpts.txt). Bản SQL của database kiểm thử sau thanh toán được giữ private trong `.runtime/sepay-acceptance-20261215/acceptance-after-payment.sql`; không đưa số tài khoản, mã tham chiếu giao dịch, cookie hoặc khóa API lên Git. Dấu vết SHA-256 của bản sao nằm trong JSON.
+
+Phạm vi nghiệm thu: **một giao dịch thật đúng số tiền và một lần kiểm tra lặp tuần tự**. Chưa kiểm chứng giao dịch thừa/thiếu, chuyển sai nội dung, hoàn tiền hoặc kiểm tra đồng thời bằng tiền thật. Người dùng không cần chuyển thêm tiền cho lượt thử này.

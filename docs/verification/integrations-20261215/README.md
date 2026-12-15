@@ -6,6 +6,8 @@
 - `google-ui-excerpts.txt`: trích đoạn UI đã loại thông tin cá nhân và query chứa token.
 - `smtp-latest-status.json`: lỗi 535 của lượt thử trước; ngày 15 không thử lại khi file chưa thay đổi.
 - `sepay-prepared.json`: bản chuẩn bị đơn cũ 1.000 VND, đã được thay thế.
-- `sepay-2000-prepared.json`: đơn mới SUNI-2, 2.000 VND; đơn SUNI-1 đã hủy. Chưa chuyển tiền/đối soát thật.
+- `sepay-2000-prepared.json`: trạng thái chuẩn bị SUNI-2 trước chuyển tiền; SUNI-1 đã hủy.
+- `sepay-paid.json`: SUNI-2 đã nhận đủ 2.000 VND qua SePay live; kiểm tra lại không tăng trùng.
+- `sepay-ui-excerpts.txt`: trích đoạn trang Thanh toán thành công trên Safari.
 
-Không suy rộng Google thành cả ba tích hợp đã hoàn tất. Không có bí mật hoặc thông tin tài khoản ngân hàng trong thư mục này.
+Đã có luồng thật Google OAuth và một giao dịch SePay; SMTP chưa hoàn tất. Không có bí mật hoặc thông tin tài khoản ngân hàng trong thư mục này.

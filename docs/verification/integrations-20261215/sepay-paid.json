@@ -1,0 +1,98 @@
+{
+  "recorded_at": "2026-12-15T15:26:25.179199+00:00",
+  "application_commit": "c751a0fae82fa7b3893627c2e16734aa8009be07",
+  "jar_sha256": "8e71c10df7bd7eb4173408e0ad64e64f3528669ee4f0c29bb6cb79e4d4b80e93",
+  "provider": "SePay live, real user transfer",
+  "environment": "Same application JAR on isolated acceptance database, http://127.0.0.1:18092",
+  "order_id": 2,
+  "amount_vnd": 2000,
+  "user_reported_transfer": true,
+  "bank_transfer_performed_by": "User, outside assistant tools",
+  "before_transfer": {
+    "status": "UNPAID",
+    "received_vnd": 0,
+    "receipt_count": 0
+  },
+  "checks": [
+    {
+      "checked_at": "2026-12-15T15:24:13.812329+00:00",
+      "http_status": 200,
+      "order_id": 2,
+      "expected_amount_vnd": 2000,
+      "payment_status": "PAID",
+      "received_vnd": 2000,
+      "total_vnd": 2000,
+      "receipt_count": 1,
+      "sandbox": false,
+      "provider_checked_at": "2026-12-15T22:24:13.373166",
+      "payment_code_matches": true,
+      "receipt_fingerprints": [
+        "b20a3e821f013f5a7b08a75c30252312fc545525be615f2567081f6b4a7bc207"
+      ],
+      "database_query_success": false,
+      "database_summary_lines": [
+        "PAID\t2000\t2000\tPENDING",
+        "1\t2000"
+      ]
+    },
+    {
+      "checked_at": "2026-12-15T15:24:51.792214+00:00",
+      "http_status": 200,
+      "order_id": 2,
+      "expected_amount_vnd": 2000,
+      "payment_status": "PAID",
+      "received_vnd": 2000,
+      "total_vnd": 2000,
+      "receipt_count": 1,
+      "sandbox": false,
+      "provider_checked_at": "2026-12-15T22:24:51.2908",
+      "payment_code_matches": true,
+      "receipt_fingerprints": [
+        "b20a3e821f013f5a7b08a75c30252312fc545525be615f2567081f6b4a7bc207"
+      ],
+      "database_query_success": true,
+      "database_summary_lines": [
+        "PAID\t2000\t2000\tPENDING",
+        "1\t2000",
+        "2"
+      ]
+    }
+  ],
+  "repeat_check_gap_seconds": 37.917634,
+  "database_before_repeat": {
+    "checked_at": "2026-12-15T15:24:46.418825+00:00",
+    "lines": [
+      "PAID\t2000\t2000\tPENDING",
+      "1\t2000",
+      "2",
+      "CANCELLED\t0"
+    ],
+    "note": "Corrected diagnostic table name from order_history to order_events; no application or database data changed."
+  },
+  "verification": {
+    "payment_paid": true,
+    "received_exact_total": true,
+    "receipt_count_remains_one": true,
+    "same_receipt_fingerprint": true,
+    "order_event_count_unchanged": true,
+    "repeat_exceeds_15_second_cache_window": true,
+    "old_order_cancelled_and_unpaid": true,
+    "ui_success_page_observed": true
+  },
+  "ui_observation": {
+    "browser": "Safari 26.0.1",
+    "path": "/orders/2/payment/success",
+    "title": "Thanh toán thành công · SuniCoffee",
+    "heading": "Thanh toán thành công",
+    "order_label": "SUNI-2",
+    "amount_displayed": "2.000 ₫"
+  },
+  "private_database_backup_sha256": "3df9460b6a08c67c3b63971cced3a8f02cc39ba3318d25d4cc5cd68068a3ddb0",
+  "successful_flow": true,
+  "limitations": [
+    "Single exact-amount real transfer and sequential recheck only; not concurrent duplicate processing or all bank failure cases",
+    "Order fulfillment status remains PENDING; payment success does not mean goods delivered",
+    "Initial auxiliary SQL query used wrong history table name and failed after reading order/receipt counts; corrected read-only query and repeat query both succeeded",
+    "Bank account, transfer reference, provider transaction identifier, cookies and secrets excluded from public evidence; backup remains private"
+  ]
+}

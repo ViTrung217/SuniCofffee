@@ -1,0 +1,8 @@
+Selected Safari accessibility observations, 15/12/2026; no bank details or transfer references.
+Window: Thanh toán thành công · SuniCoffee
+URL: http://127.0.0.1:18092/orders/2/payment/success
+Heading: Thanh toán thành công
+Text: Hệ thống đã xác nhận đủ tiền cho đơn hàng.
+Order: SUNI-2
+Amount: 2.000 ₫
+Text: Đơn hàng đang được cửa hàng xử lý.
