@@ -1,0 +1,21 @@
+{
+  "prepared_at": "2026-12-15T08:49:59.627148+00:00",
+  "base_url": "http://127.0.0.1:18092",
+  "old_order_id": 1,
+  "old_amount_vnd": 1000,
+  "old_order_status": "CANCELLED",
+  "old_received_vnd": 0,
+  "new_order_id": 2,
+  "amount_vnd": 2000,
+  "shipping_fee_vnd": 0,
+  "sandbox": false,
+  "status_before_transfer": "UNPAID",
+  "received_before_transfer_vnd": 0,
+  "receipts_before_transfer": 0,
+  "qr_amount_verified": true,
+  "payment_code_sha256": "4a465c4ab7465bc2a3da6998209dada33f8d8d25f93550756ef608f188f6dafe",
+  "reason": "User reports bank minimum transfer is 2000 VND",
+  "transfer_performed": false,
+  "end_to_end_accepted": false,
+  "environment": "Isolated acceptance database only; old order cancelled through application, new order checked through live provider backend"
+}

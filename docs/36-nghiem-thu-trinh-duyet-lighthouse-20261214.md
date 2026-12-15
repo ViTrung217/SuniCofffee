@@ -10,7 +10,7 @@ Cập nhật tích hợp gần nhất: **15/12/2026**. Giữ nguyên số đo ng
 | Chrome và Firefox | Hoàn tất 54 lượt kiểm tra, 0 lỗi kiểm tra, 0 ngoại lệ JavaScript chưa xử lý; hai kích thước màn hình. Firefox là bản Playwright, không phải bản retail. |
 | Safari | Đã kiểm tra sơ bộ 4 thao tác công khai trên Safari thật bằng điều khiển UI macOS; chưa kiểm thử mua hàng/quản trị hoặc mobile. SafariDriver chưa được chạy lại; WebKit Playwright trước đó lỗi khởi động. |
 | Lighthouse | Đã chạy đủ 12 lượt, có JSON/HTML gốc. Có các hạn chế hiệu năng và accessibility cần công bố bên dưới. Không có ngưỡng điểm nghiệm thu được khai trước nên không tự kết luận đạt. |
-| SePay thật | Đã tạo đơn 1.000 VND trên database kiểm thử riêng và gọi kiểm tra SePay live qua backend; hiện UNPAID, nhận 0 VND. Đã mở QR để người dùng tự kiểm tra và chuyển tiền nếu đồng ý. **Chưa nghiệm thu đối soát tiền thật**; [bằng chứng chuẩn bị](verification/integrations-20261215/sepay-prepared.json). |
+| SePay thật | Đã thay bằng đơn **2.000 VND** trên database kiểm thử riêng (đơn cũ 1.000 VND đã hủy) và gọi kiểm tra SePay live qua backend; hiện UNPAID, nhận 0 VND. Đã mở QR để người dùng tự kiểm tra và chuyển tiền nếu đồng ý. **Chưa nghiệm thu đối soát tiền thật**; [bằng chứng đơn mới](verification/integrations-20261215/sepay-2000-prepared.json). |
 | SMTP thật | Đã thử Gmail với thông tin người dùng lưu local; SMTP LOGIN trả 535 (không chấp nhận xác thực). Chưa gửi thư, chưa nghiệm thu. |
 | Google OAuth thật | **Đã hoàn tất luồng thật ngày 15/12:** Google → phiên khách hàng SuniCoffee → trang cá nhân → đăng xuất → trang cá nhân chuyển về login. Phạm vi: một tài khoản khách hàng đã liên kết; [bằng chứng](verification/integrations-20261215/google-oauth.json). |
 
@@ -119,3 +119,11 @@ Trên Safari thật, đã chọn tài khoản Google được người dùng ch�
 **SePay:** chuẩn bị một schema MySQL kiểm thử riêng và chạy cùng JAR tại `http://127.0.0.1:18092`. Sản phẩm kiểm thử có giá 1.000 VND, phí giao hàng 0; tài khoản và thông tin nhận hàng giả, không giao hàng. Chỉ SePay live được bật; không sao chép dữ liệu khách vận hành. Đặt đơn qua API web hiện có và gọi `/orders/1/payment/check` thành công: UNPAID, nhận 0 VND, chưa có biên nhận. QR đã mở trên Safari; người dùng tự kiểm tra người nhận và quyết định chuyển đúng một lần. Chưa chuyển khoản thay người dùng, chưa có bằng chứng nhận tiền/đối soát trùng.
 
 Đơn/schema/cookie kiểm thử và dữ liệu ngân hàng chỉ lưu private tại `.runtime/sepay-acceptance-20261215/`, không đưa vào Git. [Bằng chứng công khai](verification/integrations-20261215/sepay-prepared.json) chỉ giữ số tiền, trạng thái, dấu vết mã thanh toán và môi trường. Khi người dùng báo đã chuyển, tiếp tục kiểm tra backend nhận đủ tiền và kiểm tra lại sau khoảng chờ của provider để đối chiếu số biên nhận không tăng trùng.
+
+## 10. Đổi mức thanh toán thử thành 2.000 VND
+
+Theo yêu cầu người dùng do ngân hàng yêu cầu số tiền chuyển tối thiểu 2.000 VND, đã kiểm tra đơn SUNI-1 chưa nhận tiền và hủy qua chức năng ứng dụng. Sau đó cập nhật giá sản phẩm fixture trong database kiểm thử riêng thành 2.000 VND và tạo đơn mới **SUNI-2** qua checkout; không sửa số tiền của đơn đã tạo.
+
+Đơn mới: tổng 2.000 VND, phí vận chuyển 0, SePay live, UNPAID, đã nhận 0 VND, chưa có biên nhận. Đã kiểm tra trường amount của URL QR là 2000 và giao diện Safari hiển thị SUNI-2, 2.000 đồng, Chưa thanh toán. Dùng **QR mới tại `http://127.0.0.1:18092/orders/2/payment`**, không dùng QR đơn SUNI-1 đã hủy. Chưa thực hiện chuyển khoản hoặc xác nhận đối soát thành công.
+
+[Bản ghi đổi đơn](verification/integrations-20261215/sepay-2000-prepared.json). Bản ghi chuẩn bị 1.000 VND ở mục 9 được giữ làm lịch sử; số tiền cần chuyển cho lượt nghiệm thu hiện tại là **2.000 VND**.
