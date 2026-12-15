@@ -1,0 +1,18 @@
+{
+  "prepared_at": "2026-12-15T08:45:08.383814+00:00",
+  "application_commit": "c751a0fae82fa7b3893627c2e16734aa8009be07",
+  "jar_sha256": "8e71c10df7bd7eb4173408e0ad64e64f3528669ee4f0c29bb6cb79e4d4b80e93",
+  "environment": "Isolated acceptance schema, same application JAR; live SePay provider, all shipping details synthetic",
+  "base_url": "http://127.0.0.1:18092",
+  "amount_vnd": 1000,
+  "shipping_fee_vnd": 0,
+  "sandbox": false,
+  "status_before_transfer": "UNPAID",
+  "received_before_transfer_vnd": 0,
+  "receipts_before_transfer": 0,
+  "backend_live_provider_check": "HTTP 200, UNPAID, no receipts",
+  "payment_code_sha256": "c90e49c1408167b08bc32462b04fc735dd21dbeea73b433519cd3b3b8ecba5c4",
+  "transfer_performed": false,
+  "end_to_end_accepted": false,
+  "bank_details_and_code": "Private local payment page only; excluded from published evidence"
+}

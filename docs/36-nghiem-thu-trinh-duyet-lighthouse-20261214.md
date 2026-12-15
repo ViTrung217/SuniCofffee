@@ -1,5 +1,7 @@
 # Nghiệm thu trình duyệt, Lighthouse và tích hợp ngoài — 14/12/2026
 
+Cập nhật tích hợp gần nhất: **15/12/2026**. Giữ nguyên số đo ngày 14/12; không gắn ngày mới cho kết quả cũ.
+
 ## 1. Kết luận và phần còn thiếu
 
 | Hạng mục | Trạng thái có bằng chứng |
@@ -8,9 +10,9 @@
 | Chrome và Firefox | Hoàn tất 54 lượt kiểm tra, 0 lỗi kiểm tra, 0 ngoại lệ JavaScript chưa xử lý; hai kích thước màn hình. Firefox là bản Playwright, không phải bản retail. |
 | Safari | Đã kiểm tra sơ bộ 4 thao tác công khai trên Safari thật bằng điều khiển UI macOS; chưa kiểm thử mua hàng/quản trị hoặc mobile. SafariDriver chưa được chạy lại; WebKit Playwright trước đó lỗi khởi động. |
 | Lighthouse | Đã chạy đủ 12 lượt, có JSON/HTML gốc. Có các hạn chế hiệu năng và accessibility cần công bố bên dưới. Không có ngưỡng điểm nghiệm thu được khai trước nên không tự kết luận đạt. |
-| SePay thật | API live trả HTTP 200, `status=success` cho truy vấn chỉ đọc có mã kiểm thử duy nhất; **chưa có chuyển khoản thật và đối soát đơn end-to-end**. |
+| SePay thật | Đã tạo đơn 1.000 VND trên database kiểm thử riêng và gọi kiểm tra SePay live qua backend; hiện UNPAID, nhận 0 VND. Đã mở QR để người dùng tự kiểm tra và chuyển tiền nếu đồng ý. **Chưa nghiệm thu đối soát tiền thật**; [bằng chứng chuẩn bị](verification/integrations-20261215/sepay-prepared.json). |
 | SMTP thật | Đã thử Gmail với thông tin người dùng lưu local; SMTP LOGIN trả 535 (không chấp nhận xác thực). Chưa gửi thư, chưa nghiệm thu. |
-| Google OAuth thật | Đã đi qua Google thật và callback về form liên kết của SuniCoffee. Tài khoản local cùng email cần người dùng xác nhận mật khẩu; chưa có phiên đăng nhập ứng dụng hoàn chỉnh. |
+| Google OAuth thật | **Đã hoàn tất luồng thật ngày 15/12:** Google → phiên khách hàng SuniCoffee → trang cá nhân → đăng xuất → trang cá nhân chuyển về login. Phạm vi: một tài khoản khách hàng đã liên kết; [bằng chứng](verification/integrations-20261215/google-oauth.json). |
 
 **Chưa đủ để tuyên bố cả ba tích hợp ngoài đã nghiệm thu thật.** Không dùng kiểm thử mô phỏng, cấu hình có sẵn hoặc HTTP 200 của SePay để thay cho giao dịch thực tế.
 
@@ -66,7 +68,7 @@ Các vấn đề phát hiện:
 ## 5. Hoàn tất tích hợp thật
 
 1. **SMTP:** người dùng chỉ định nhà cung cấp và email nhận; điền cấu hình gửi vào `.runtime/mail.properties` (đã chuẩn bị mẫu tắt sẵn, bị Git ignore). Sau đó bật chức năng, gửi yêu cầu quên mật khẩu từ ứng dụng, xác nhận email đến, mở link để đặt lại mật khẩu, kiểm tra link dùng lần hai bị từ chối. Bằng chứng chỉ giữ kết quả và thời gian; che email, token, mật khẩu. Chưa gửi email trong đợt này.
-2. **Google OAuth:** [bước redirect đã được kiểm tra](verification/browser-lighthouse-20261214/google-readiness.json). Công cụ điều khiển trình duyệt hiện báo `browser access host is unavailable`, nên chưa mở được phiên đăng nhập để bàn giao thao tác. Người dùng có thể mở `http://localhost:8080/login`, chọn đăng nhập Google trên trình duyệt thật, hoàn tất đồng ý/OTP nếu có. Sau callback, kiểm tra phiên SuniCoffee, vai trò và đăng xuất. Không cung cấp mật khẩu/OTP cho công cụ; ảnh bàn giao che email/avatar. Chỉ đến trang Google chưa đủ kết luận đăng nhập thành công.
+2. **Google OAuth:** đã hoàn tất lượt đăng nhập/đăng xuất thật ngày 15/12 bằng điều khiển Safari native, sau khi người dùng tự xác nhận liên kết. Xem mục 9. Kết quả kiểm tra redirect và lỗi kết nối công cụ ban đầu được giữ làm lịch sử; không dùng chúng thay cho lượt đăng nhập thành công.
 3. **SePay:** tạo đơn kiểm thử với số tiền/mã thanh toán xác định; người dùng kiểm tra người nhận và tự chuyển khoản. Backend kiểm tra đối soát, tiền nhận/trạng thái đơn và gọi kiểm tra lại để xác nhận không ghi nhận trùng. Giữ bằng chứng đã che số tài khoản, mã giao dịch riêng và thông tin cá nhân. Chưa thực hiện chuyển tiền trong đợt này.
 
 [Kiểm tra kết nối SePay](verification/browser-lighthouse-20261214/sepay-connectivity.json) là truy vấn trực tiếp read-only đến provider, không phải lượt gọi từ luồng thanh toán ứng dụng và không chứng minh đối soát thành công.
@@ -96,7 +98,7 @@ Không chạy Lighthouse đồng thời với runner trình duyệt. Script kh�
 
 [Bản ghi quan sát Safari](verification/browser-lighthouse-20261214/safari-native-smoke.json) do công cụ tổng hợp từ thao tác UI, không phải log assertion tự động hoặc ảnh gốc. Trạng thái Safari chưa chạy trong `runner-status.json` là của lượt Playwright trước; bản ghi bổ sung này không thay đổi dữ liệu lịch sử.
 
-Người dùng đã chỉ định Gmail và địa chỉ nhận thử. Cấu hình Gmail STARTTLS được chuẩn bị tại `.runtime/mail.properties`, vẫn tắt chức năng gửi và để trống mật khẩu ứng dụng. Chưa gửi thư hoặc nghiệm thu SMTP. Địa chỉ cá nhân và mật khẩu không đưa vào bằng chứng Git.
+Ở bước chuẩn bị ban đầu, người dùng đã chỉ định Gmail và địa chỉ nhận thử. Cấu hình Gmail STARTTLS tại `.runtime/mail.properties` khi đó tắt chức năng gửi và để trống mật khẩu ứng dụng; trạng thái các lượt sau được ghi tại mục 8–9. Chưa gửi thư hoặc nghiệm thu SMTP. Địa chỉ cá nhân và mật khẩu không đưa vào bằng chứng Git.
 
 ## 8. Tiến độ nghiệm thu tích hợp — lượt tiếp theo
 
@@ -105,3 +107,15 @@ Người dùng đã chỉ định Gmail và địa chỉ nhận thử. Cấu hì
 Trên Safari thật, đã chọn tài khoản Google được người dùng chỉ định và tiếp tục đăng nhập lại vào SuniCoffee. Google callback về ứng dụng, ứng dụng xác minh danh tính và yêu cầu mật khẩu SuniCoffee để liên kết với tài khoản local đã có. Người dùng cần tự xác nhận bước này; chưa được tính là nghiệm thu đăng nhập end-to-end. Bản kiểm tra redirect trước đó vẫn được giữ nguyên.
 
 Đã xác nhận thêm thao tác Escape đóng ảnh phóng to và trả focus về nút mở ảnh. Không thay số liệu 54 kiểm tra Chrome/Firefox hoặc 12 lượt Lighthouse.
+
+## 9. Hoàn tất Google OAuth và chuẩn bị SePay — 15/12/2026
+
+**Google OAuth:** người dùng đã hoàn tất liên kết với tài khoản local. Lượt kiểm tra mới bắt đầu từ trang login của ứng dụng, chọn Google rồi chọn đúng tài khoản được người dùng chỉ định. Google trả về SuniCoffee với menu Tài khoản; mở trang `/account` thành công. Bấm Đăng xuất trên giao diện đưa về `/?logout`; truy cập `/account` sau đó chuyển về `/login`. Như vậy đã có một luồng tích hợp Google thật hoàn chỉnh trên Safari 26.0.1, không sử dụng mock.
+
+[Bản ghi sáu bước](verification/integrations-20261215/google-oauth.json) · [Trích đoạn UI đã lược thông tin riêng](verification/integrations-20261215/google-ui-excerpts.txt). Đây là bằng chứng quan sát UI do công cụ thực hiện, không phải HAR hay video; không lưu email, Google subject, cookie, token hoặc thông tin hồ sơ. Phạm vi kết luận chỉ gồm một tài khoản khách hàng đã liên kết, chưa bao phủ tài khoản Google mới, admin, thiết bị di động hoặc lỗi phía nhà cung cấp. JAR Docker vẫn khớp SHA-256 nêu tại mục 2.
+
+**SMTP:** lượt thử lại trước đó vẫn nhận SMTP 535. Ngày 15/12 kiểm tra thấy file cấu hình chưa đổi kể từ lần thử này nên không tiếp tục gửi cùng thông tin xác thực. Chưa gửi email, chưa bật chức năng quên mật khẩu. [Trạng thái gần nhất](verification/integrations-20261215/smtp-latest-status.json).
+
+**SePay:** chuẩn bị một schema MySQL kiểm thử riêng và chạy cùng JAR tại `http://127.0.0.1:18092`. Sản phẩm kiểm thử có giá 1.000 VND, phí giao hàng 0; tài khoản và thông tin nhận hàng giả, không giao hàng. Chỉ SePay live được bật; không sao chép dữ liệu khách vận hành. Đặt đơn qua API web hiện có và gọi `/orders/1/payment/check` thành công: UNPAID, nhận 0 VND, chưa có biên nhận. QR đã mở trên Safari; người dùng tự kiểm tra người nhận và quyết định chuyển đúng một lần. Chưa chuyển khoản thay người dùng, chưa có bằng chứng nhận tiền/đối soát trùng.
+
+Đơn/schema/cookie kiểm thử và dữ liệu ngân hàng chỉ lưu private tại `.runtime/sepay-acceptance-20261215/`, không đưa vào Git. [Bằng chứng công khai](verification/integrations-20261215/sepay-prepared.json) chỉ giữ số tiền, trạng thái, dấu vết mã thanh toán và môi trường. Khi người dùng báo đã chuyển, tiếp tục kiểm tra backend nhận đủ tiền và kiểm tra lại sau khoảng chờ của provider để đối chiếu số biên nhận không tăng trùng.

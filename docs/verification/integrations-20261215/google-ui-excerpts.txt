@@ -1,0 +1,9 @@
+Selected UI observations; sensitive text and provider query strings omitted.
+
+Start: Đăng nhập · SuniCoffee; /login; Tiếp tục với Google
+Provider: Đăng nhập - Tài khoản Google; Chọn tài khoản
+After selecting authorized linked account: Cửa hàng · SuniCoffee; Tài khoản
+Account menu: Thông tin cá nhân; Đơn hàng của tôi; Đăng xuất
+Protected page: Thông tin cá nhân · SuniCoffee; Tài khoản của tôi
+Logout: Cửa hàng · SuniCoffee; localhost:8080/?logout; Đăng nhập
+Access /account after logout: Đăng nhập · SuniCoffee; localhost:8080/login

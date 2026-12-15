@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-14T15:37:48.280409+00:00",
+  "host": "smtp.gmail.com",
+  "port": 587,
+  "authenticated": false,
+  "email_sent": false,
+  "error_type": "SMTPAuthenticationError",
+  "smtp_status": 535,
+  "stage": "authenticate",
+  "file_changed_since_last_attempt": false,
+  "new_attempt_on_20261215": false
+}

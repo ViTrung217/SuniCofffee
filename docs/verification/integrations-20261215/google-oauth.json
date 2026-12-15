@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-12-15T08:44:33.766573+00:00",
+  "application_commit": "c751a0fae82fa7b3893627c2e16734aa8009be07",
+  "repository_commit_at_start": "bea0cfaa4a67ac8e74b87c5344dff052d485e443",
+  "running_jar_sha256": "8e71c10df7bd7eb4173408e0ad64e64f3528669ee4f0c29bb6cb79e4d4b80e93",
+  "provider": "Google OIDC, real accounts.google.com",
+  "base_url": "http://localhost:8080",
+  "browser": "Safari 26.0.1",
+  "method": "Native UI automation with CUA, observed accessibility state; not mocked OAuth",
+  "account_link_precondition": "User completed local-account password verification; a read-only database check confirmed google_accounts binding exists without exporting identity data.",
+  "checks": [
+    {
+      "name": "Start from application login",
+      "passed": true,
+      "observed": "/login contains Tiếp tục với Google link"
+    },
+    {
+      "name": "Real provider account chooser",
+      "passed": true,
+      "observed": "Google account chooser displayed; selected only the account explicitly authorized by user"
+    },
+    {
+      "name": "Callback establishes application session",
+      "passed": true,
+      "observed": "Returned to SuniCoffee storefront with Tài khoản menu, no linking/password prompt"
+    },
+    {
+      "name": "Protected account page",
+      "passed": true,
+      "observed": "Click Thông tin cá nhân opened /account with Tài khoản của tôi heading"
+    },
+    {
+      "name": "Logout",
+      "passed": true,
+      "observed": "Returned to /?logout with Đăng nhập link"
+    },
+    {
+      "name": "Protected page denied after logout",
+      "passed": true,
+      "observed": "Navigating to /account redirected to /login"
+    }
+  ],
+  "successful_flow": true,
+  "scope": "One real sign-in/sign-out flow for an existing linked customer account. Does not cover new-account onboarding, admin Google login, provider outage, mobile or all OAuth security edge cases.",
+  "evidence_limits": "Agent-recorded observations from native accessibility tree, no raw provider token, network capture, identity data or screenshot stored."
+}
